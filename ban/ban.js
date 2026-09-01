@@ -156,6 +156,7 @@ function generateTable(todayStr) {
     const targetDate1 = new Date("2026-06-16T00:00:00+09:00"); // JST固定
     const targetDate2 = new Date("2026-07-16T00:00:00+09:00"); // JST固定
     const targetDate3 = new Date("2026-08-17T00:00:00+09:00"); // JST固定
+    const targetDate4 = new Date("2026-09-01T00:00:00+09:00"); // JST固定
     const today = new Date();
 
     // JSTで比較したい場合（おすすめ）
@@ -173,6 +174,9 @@ function generateTable(todayStr) {
     }
     if (todayJST >= targetDate3) {
       data = data3;
+    }
+    if (todayJST >= targetDate4) {
+      data = data1;
     }
 
     if (data[index][0] === "宴会") {
