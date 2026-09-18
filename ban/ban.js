@@ -1,22 +1,23 @@
-const baseDate = createJSTDate("2026-01-29");
-
-// JST日付生成（重要）
+// JST日付生成
 function createJSTDate(dateStr) {
-  const date = new Date(dateStr + "T00:00:00+09:00");
-  return date;
+  return new Date(dateStr + "T00:00:00+09:00");
 }
 
 // JSTの今日取得
 function getTodayJST() {
   const now = new Date();
 
-  // UTCからJSTに変換
-  const jst = new Date(now.getTime());
-
-  return new Date(jst.getFullYear(), jst.getMonth(), jst.getDate());
+  return new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
 }
 
-// データ配列
+// =====================
+// 番付データ
+// =====================
+
 const data1 = [
 ["親密","後継","-"],
 ["宴会","酒坊","元宝"],
@@ -116,20 +117,99 @@ const data3 = [
 ["家来","商戦","-"]
 ];
 
-// 日付フォーマット M/D（JSTで扱う）
+// =====================
+// 基準日変更ルール
+// 上から古い順に追加
+// =====================
+
+const baseDateRules = [
+  {
+    from: "2026-09-16",
+    baseDate: "2026-01-28"
+  }
+];
+
+// =====================
+// 番付切替ルール
+// 上から古い順に追加
+// =====================
+
+const dataRules = [
+  {
+    from: "2026-06-16",
+    data: data2
+  },
+  {
+    from: "2026-07-16",
+    data: data1
+  },
+  {
+    from: "2026-08-17",
+    data: data3
+  },
+  {
+    from: "2026-09-01",
+    data: data1
+  }
+];
+
+// =====================
+// 基準日取得
+// =====================
+
+function getBaseDate(today) {
+
+  let result = "2026-01-29";
+
+  for (const rule of baseDateRules) {
+    if (today >= createJSTDate(rule.from)) {
+      result = rule.baseDate;
+    }
+  }
+
+  return createJSTDate(result);
+}
+
+// =====================
+// 番付データ取得
+// =====================
+
+function getDataByDate(todayJST) {
+
+  let result = data1;
+
+  for (const rule of dataRules) {
+    if (todayJST >= createJSTDate(rule.from)) {
+      result = rule.data;
+    }
+  }
+
+  return result;
+}
+
+// =====================
+// 日付表示
+// =====================
+
 function formatDate(date) {
   return `${date.getMonth() + 1}/${date.getDate()}`;
 }
 
+// =====================
+// テーブル生成
+// =====================
+
 function generateTable(todayStr) {
+
   const tbody = document.getElementById("tableBody");
   tbody.innerHTML = "";
 
-  const base = new Date(baseDate);
   const today = createJSTDate(todayStr);
 
-  base.setHours(0,0,0,0);
-  today.setHours(0,0,0,0);
+  const base = getBaseDate(today);
+
+  base.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
 
   const diffDays = Math.floor((today - base) / 86400000);
 
@@ -137,47 +217,26 @@ function generateTable(todayStr) {
   const B = A % 30;
 
   const remainder = diffDays % 3;
+
   let baseStartDate = new Date(today);
   baseStartDate.setDate(today.getDate() - remainder);
 
   let currentDate = new Date(baseStartDate);
 
+  // 番付切替は現在日付基準（仕様）
+  const now = getTodayJST();
+  const data = getDataByDate(now);
+
   for (let i = 0; i < 30; i++) {
 
-    let start = new Date(currentDate);
-    let end = new Date(currentDate);
+    const start = new Date(currentDate);
+
+    const end = new Date(currentDate);
     end.setDate(start.getDate() + 2);
 
-    let index = (B + i) % 30;
-    let row = document.createElement("tr");
-    
-    let data = data1;
-    
-    const targetDate1 = new Date("2026-06-16T00:00:00+09:00"); // JST固定
-    const targetDate2 = new Date("2026-07-16T00:00:00+09:00"); // JST固定
-    const targetDate3 = new Date("2026-08-17T00:00:00+09:00"); // JST固定
-    const targetDate4 = new Date("2026-09-01T00:00:00+09:00"); // JST固定
-    const today = new Date();
+    const index = (B + i) % 30;
 
-    // JSTで比較したい場合（おすすめ）
-    const todayJST = new Date(
-      today.getFullYear(),
-      today.getMonth(),
-      today.getDate()
-    );
-
-    if (todayJST >= targetDate1) {
-      data = data2;
-    }
-    if (todayJST >= targetDate2) {
-      data = data1;
-    }
-    if (todayJST >= targetDate3) {
-      data = data3;
-    }
-    if (todayJST >= targetDate4) {
-      data = data1;
-    }
+    const row = document.createElement("tr");
 
     if (data[index][0] === "宴会") {
       row.classList.add("highlight");
@@ -197,22 +256,23 @@ function generateTable(todayStr) {
   }
 }
 
-// 初期設定（JST基準）
+// =====================
+// 初期表示
+// =====================
+
 const todayInput = document.getElementById("todayInput");
+
 const nowJST = getTodayJST();
 
-// yyyy-mm-dd形式
 const yyyy = nowJST.getFullYear();
-const mm = String(nowJST.getMonth() + 1).padStart(2, '0');
-const dd = String(nowJST.getDate()).padStart(2, '0');
+const mm = String(nowJST.getMonth() + 1).padStart(2, "0");
+const dd = String(nowJST.getDate()).padStart(2, "0");
 
 todayInput.value = `${yyyy}-${mm}-${dd}`;
 
-// 初回描画
 generateTable(todayInput.value);
 
 // 日付変更
 todayInput.addEventListener("change", () => {
   generateTable(todayInput.value);
 });
-``
