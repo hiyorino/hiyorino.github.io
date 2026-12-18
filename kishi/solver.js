@@ -2,7 +2,21 @@
 
 const W = 8, H = 9;
 const SCORE = { "卒": 8, "士": 8, "象": 15, "砲": 20, "馬": 20, "車": 30, "将": 100 };
-const BEAM = 50, DEPTH = 6, DEATH = 10000, DANGER = 20;
+const BEAM = 50, DEPTH = 10, DANGER = 20;
+/* 1ターンあたりの将来得点の目安（実戦のルートは6〜10点/手くらい）。
+   死のペナルティ = この目安 × 残りターン数。
+   残りが多いほど死は重く（先の得点を失う）、終盤ほど「点を取って死ぬ」手を許す。
+   死亡時はそれまでに稼いだ点は残る（2026-12-18 ひより確認）。 */
+const POINTS_PER_TURN = 10;
+/* 駒を減らすボーナス（2026-12-18 ひより決定）。
+   取った駒1つにつき評価に +3。表示する得点（score）には含めない。
+   どの駒を取っても同じ +3 なので、取る駒の順番（将100＞車30＞卒8）は
+   変わらず、「取るか取らないか」の判断だけ取る方に少し傾く。
+   一番安い駒でも8点なので、+3 では点の大小はひっくり返らない。
+   死のペナルティ（10×残りターン）や危険−20よりずっと小さいので、
+   生き残りを犠牲にする手は選ばれない。駒が減ると敵の攻撃範囲も減る
+   ので、生き残りやすい方向のボーナスでもある。 */
+const COUNT_BONUS = 3;
 const DIRS4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const DIAG1 = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
 const DIAG2 = [[2, 2], [2, -2], [-2, 2], [-2, -2]];
@@ -167,28 +181,34 @@ function step(g, from, to) {
   return { board: resp.board, score: gained, captured: captured, enemy: { piece: resp.piece, from: resp.from, to: resp.to }, dead: false };
 }
 
-function evaluate(st) {
-  let e = st.score;
-  if (st.dead) e -= DEATH;
+function evaluate(st, deathPenalty) {
+  let e = st.score + COUNT_BONUS * (st.capturedCount || 0);
+  if (st.dead) e -= deathPenalty;
   else if (st.inDanger) e -= DANGER;
   return e;
 }
 
-function cmpState(a, b) {
-  const d = evaluate(b) - evaluate(a);
+function cmpState(a, b, deathPenalty) {
+  const d = evaluate(b, deathPenalty) - evaluate(a, deathPenalty);
   if (d) return d;
   if (b.safeMoves !== a.safeMoves) return b.safeMoves - a.safeMoves;
   const fa = a.firstCapture || 99, fb = b.firstCapture || 99;
   return fa - fb;
 }
 
-function solve(inputBoard) {
+function solve(inputBoard, options) {
+  const opts = options || {};
+  let remainingTurns = parseInt(opts.remainingTurns, 10);
+  if (!isFinite(remainingTurns) || remainingTurns < 1) remainingTurns = 200;
+  if (remainingTurns > 200) remainingTurns = 200;
+  const deathPenalty = POINTS_PER_TURN * remainingTurns;
   const g0 = toGrid(inputBoard);
   const self0 = findSelf(g0);
   if (!self0) throw new Error("自が盤面にありません");
   const d0 = dangerSet(g0);
   let beam = [{
     board: g0, score: 0, route: [], dead: false,
+    capturedCount: 0,
     inDanger: d0.has(k(self0.x, self0.y)),
     firstCapture: 0, safeMoves: safeMoveCount(g0)
   }];
@@ -204,6 +224,7 @@ function solve(inputBoard) {
         next.push({
           board: t.board,
           score: st.score + t.score,
+          capturedCount: st.capturedCount + (t.captured ? 1 : 0),
           route: st.route.concat([{ move: { from: m.from, to: m.to }, captured: t.captured || null, enemy: t.enemy, score: st.score + t.score, dead: t.dead }]),
           dead: t.dead,
           inDanger: dangerSet(t.board).has(k(ns.x, ns.y)),
@@ -213,12 +234,12 @@ function solve(inputBoard) {
       }
     }
     if (!next.length) break;
-    next.sort(cmpState);
+    next.sort(function (a, b) { return cmpState(a, b, deathPenalty); });
     beam = next.slice(0, BEAM);
     if (!beam.some(function (s) { return !s.dead; })) break;
   }
   if (!beam.length) return { bestMove: null, score: 0, route: [] };
-  beam.sort(cmpState);
+  beam.sort(function (a, b) { return cmpState(a, b, deathPenalty); });
   const best = beam[0];
   return {
     bestMove: best.route.length ? best.route[0].move : null,
@@ -235,6 +256,6 @@ function transition(inputBoard, from, to) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     solve: solve,
-    _test: { attackRange: attackRange, selfMoves: selfMoves, dangerSet: dangerSet, transition: transition, toGrid: toGrid }
+    _test: { attackRange: attackRange, selfMoves: selfMoves, dangerSet: dangerSet, transition: transition, toGrid: toGrid, evaluate: evaluate }
   };
 }
