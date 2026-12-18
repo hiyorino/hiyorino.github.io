@@ -1,5 +1,39 @@
 /* kishi-solver.html 専用の追加スタイル（kishi.css はそのまま使う） */
 
+/* ===== 画面レイアウト：盤面は固定、計算ボタン以下だけスクロール =====
+   body を縦 flex（100dvh）にし、パレットと盤面は固定、
+   計算ボタン以下（.lower-scroll）だけがスクロールする。
+   body 自体はスクロールしない（overflow: hidden）。
+   盤面のドラッグのため #board は touch-action: none のまま。 */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+#board {
+  touch-action: none;
+}
+
+#palette,
+#board {
+  flex: none;
+}
+
+.lower-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
 .solver-panel {
   max-width: 500px;
   margin: 12px auto;
