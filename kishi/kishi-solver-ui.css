@@ -1,0 +1,134 @@
+/* kishi-solver.html 専用の追加スタイル（kishi.css はそのまま使う） */
+
+.solver-panel {
+  max-width: 500px;
+  margin: 12px auto;
+  padding: 0 2vw;
+}
+
+.solver-panel button {
+  font-size: 16px;
+  padding: 8px 14px;
+  margin-right: 8px;
+}
+
+.solver-panel button:disabled {
+  opacity: 0.4;
+}
+
+.solver-result {
+  color: white;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.solver-result ol {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.solver-note {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* 自動計算のチェックボックス */
+.auto-solve {
+  display: block;
+  color: white;
+  font-size: 14px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.auto-solve input {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* 盤面の保存・読み込み・クリア */
+.board-panel {
+  max-width: 500px;
+  margin: 12px auto;
+  padding: 0 2vw;
+}
+
+.board-panel button {
+  font-size: 17px;
+  padding: 12px 18px;
+  min-height: 44px;
+  margin-right: 8px;
+}
+
+.board-status {
+  color: #aaa;
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+/* 最適解ハイライト：緑＝今の位置、金＝次の位置 */
+.cell.solver-from {
+  outline: 3px solid lime;
+  outline-offset: -3px;
+}
+
+.cell.solver-to {
+  outline: 3px solid gold;
+  outline-offset: -3px;
+}
+
+@media (min-width: 1200px) {
+  .solver-panel {
+    padding: 0;
+  }
+
+  .note {
+    font-size: 15px;
+  }
+}
+
+/* ===== 表示サイズの修正 =====
+   スマホ：viewport指定がないとブラウザがページ全体を縮小表示して
+   ボタンが小さくなるので、kishi.html に viewport を追加済み。
+   PC：.note が基本 30px で、1200px以上の画面でだけ 15px になる
+   決まりだったので、幅が1200px未満のPCでも大きくならないよう基本を小さくした。 */
+
+/* 下の説明文：基本 16px に（元は 30px） */
+.note {
+  font-size: 16px;
+}
+
+/* 駒パレットのボタン：スマホでも押しやすい大きさに */
+.palette button {
+  font-size: clamp(15px, 4.2vw, 18px);
+  padding: 10px 14px;
+  min-width: 48px;
+}
+
+/* ソルバーのボタン：指で押しやすい大きさに */
+.solver-panel button {
+  font-size: 17px;
+  padding: 12px 18px;
+  min-height: 44px;
+}
+
+/* 上の駒ボタン9個を1行に収める（スマホなど幅が狭い画面用）。
+   折り返さず、9個で幅を分け合う。PC（1200px以上）は元のまま。 */
+@media (max-width: 1199px) {
+  .palette {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .palette button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 2px;
+    font-size: clamp(13px, 4vw, 17px);
+  }
+}

@@ -2,14 +2,31 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>棋士メモ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>棋士メモ（ソルバー付き）</title>
   <link rel="stylesheet" href="./kishi.css">
+  <link rel="stylesheet" href="./kishi-solver-ui.css">
 </head>
 <body>
 
 <div id="palette" class="palette"></div>
 
 <div id="board"></div>
+
+<div class="solver-panel">
+  <button id="solve-btn">最適解を計算</button>
+  <button id="apply-btn" disabled>次の手を適用</button>
+  <label class="auto-solve"><input type="checkbox" id="auto-solve" checked> 駒を動かしたら自動で計算する</label>
+  <div id="solver-result" class="solver-result">盤面を作って「最適解を計算」を押してください。</div>
+  <div class="solver-note">※死亡ルールは現行の仮定（敵の攻撃範囲＝ピンクに入ったら即アウト）で計算しています。敵の動きも仮定通りの予測です。</div>
+</div>
+
+<div class="board-panel">
+  <button id="save-btn">保存</button>
+  <button id="load-btn">読み込み</button>
+  <button id="clear-btn">クリア</button>
+  <span id="board-status" class="board-status"></span>
+</div>
 
 <div class="note">
   ・上のボタンを押してから盤面を押すと駒が置けます。<br>
@@ -19,5 +36,7 @@
 </div>
 
 <script src="./kishi.js"></script>
+<script src="./solver.js"></script>
+<script src="./kishi-solver-ui.js"></script>
 </body>
 </html>

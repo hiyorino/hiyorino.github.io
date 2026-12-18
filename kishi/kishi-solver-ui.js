@@ -1,0 +1,243 @@
+"use strict";
+
+/* 盤面エディタ(kishi.js)の形式 → solver.js の board 形式に変換する。
+   getPiece は (x, y) => 駒の文字（空なら ""）を返す関数。
+   返すのは y=1..9、x=1..8 の {x, y, piece} の2次元配列。 */
+function boardToSolverBoard(getPiece) {
+  const board = [];
+  for (let y = 1; y <= 9; y++) {
+    const row = [];
+    for (let x = 1; x <= 8; x++) {
+      row.push({ x: x, y: y, piece: getPiece(x, y) || "" });
+    }
+    board.push(row);
+  }
+  return board;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { boardToSolverBoard: boardToSolverBoard };
+}
+
+if (typeof document !== "undefined") {
+
+  const solveBtn = document.getElementById("solve-btn");
+  const applyBtn = document.getElementById("apply-btn");
+  const resultEl = document.getElementById("solver-result");
+  const boardEl = document.getElementById("board");
+
+  let lastResult = null;
+
+  function coord(p) { return "(" + p.x + "," + p.y + ")"; }
+
+  function cellAt(p) { return document.getElementById(p.x + "_" + p.y); }
+
+  function clearSolverHighlights() {
+    document.querySelectorAll(".solver-from, .solver-to").forEach(function (c) {
+      c.classList.remove("solver-from", "solver-to");
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderResult(r) {
+    let html = "";
+    html += "次の一手： 自 " + coord(r.bestMove.from) + " → " + coord(r.bestMove.to)
+      + "（緑＝今の位置、金＝次の位置）<br>";
+    html += "予想スコア： " + r.score + "点 ／ ルート： " + r.route.length + "手先まで<br>";
+    html += "<ol>";
+    r.route.forEach(function (st, i) {
+      html += "<li>" + (i + 1) + "手目： 自 " + coord(st.move.from) + " → " + coord(st.move.to);
+      html += st.captured ? " 「" + escapeHtml(st.captured) + "」を取る" : "（取る駒なし）";
+      if (st.enemy) {
+        html += " ／ 敵： " + escapeHtml(st.enemy.piece) + " " + coord(st.enemy.from) + " → " + coord(st.enemy.to);
+      } else {
+        html += " ／ 敵： 動かず";
+      }
+      html += " ／ 累計 " + st.score + "点";
+      if (st.dead) html += " ／ この手で死亡";
+      html += "</li>";
+    });
+    html += "</ol>";
+    resultEl.innerHTML = html;
+  }
+
+  function hasSelfPiece() {
+    for (let y = 1; y <= 9; y++) {
+      for (let x = 1; x <= 8; x++) {
+        if (getPiece(x, y) === "自") return true;
+      }
+    }
+    return false;
+  }
+
+  function runSolve(isAuto) {
+    if (typeof solve !== "function") {
+      if (!isAuto) resultEl.textContent = "計算できませんでした: solve is not defined";
+      return;
+    }
+    /* 自動計算で自がないときは静かに案内だけ出す */
+    if (isAuto && !hasSelfPiece()) {
+      clearSolverHighlights();
+      lastResult = null;
+      applyBtn.disabled = true;
+      resultEl.textContent = "自を置くと自動で計算します。";
+      return;
+    }
+    clearSolverHighlights();
+    let r;
+    try {
+      r = solve(boardToSolverBoard(getPiece));
+    } catch (e) {
+      resultEl.textContent = "計算できませんでした: " + e.message;
+      applyBtn.disabled = true;
+      lastResult = null;
+      return;
+    }
+    lastResult = r;
+    if (!r.bestMove) {
+      resultEl.textContent = "動ける手がありませんでした。";
+      applyBtn.disabled = true;
+      return;
+    }
+    const fromCell = cellAt(r.bestMove.from);
+    const toCell = cellAt(r.bestMove.to);
+    if (fromCell) fromCell.classList.add("solver-from");
+    if (toCell) toCell.classList.add("solver-to");
+    renderResult(r);
+    applyBtn.disabled = false;
+  }
+
+  solveBtn.addEventListener("click", function () {
+    runSolve(false);
+  });
+
+  /* 駒を動かしたら自動で計算する（200ms待ってから1回だけ） */
+  const autoSolveBox = document.getElementById("auto-solve");
+  let autoTimer = null;
+  function scheduleAutoSolve() {
+    if (!autoSolveBox || !autoSolveBox.checked) return;
+    if (typeof solve !== "function") return;
+    if (autoTimer) clearTimeout(autoTimer);
+    autoTimer = setTimeout(function () {
+      autoTimer = null;
+      runSolve(true);
+    }, 200);
+  }
+
+  applyBtn.addEventListener("click", function () {
+    if (!lastResult || !lastResult.bestMove) return;
+    const m = lastResult.bestMove;
+    const fromCell = cellAt(m.from);
+    const toCell = cellAt(m.to);
+    if (!fromCell || !toCell) return;
+    setPiece(fromCell, "");
+    setPiece(toCell, "自");
+    updateAllHighlights();
+    clearSolverHighlights();
+    lastResult = null;
+    applyBtn.disabled = true;
+    resultEl.textContent = "適用しました。もう一度「最適解を計算」を押すと次の手を出します。";
+    scheduleAutoSolve();
+  });
+
+  /* 盤面をいじったら古い最適解ハイライトは消す（敵の予測手は適用しない）。
+     駒の配置・移動・削除のたびに自動計算も予約する。 */
+  boardEl.addEventListener("click", function () {
+    clearSolverHighlights();
+    scheduleAutoSolve();
+  });
+  boardEl.addEventListener("drop", function () {
+    clearSolverHighlights();
+    scheduleAutoSolve();
+  });
+  boardEl.addEventListener("touchend", function () {
+    clearSolverHighlights();
+    scheduleAutoSolve();
+  });
+
+  /* ===== 盤面の保存・読み込み・クリア（localStorage） ===== */
+  var SAVE_KEY = "kishi-board-v1";
+  var saveBtn = document.getElementById("save-btn");
+  var loadBtn = document.getElementById("load-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var boardStatus = document.getElementById("board-status");
+
+  function setBoardStatus(msg) {
+    if (boardStatus) boardStatus.textContent = msg;
+  }
+
+  function clearBoard() {
+    for (let y = 1; y <= 9; y++) {
+      for (let x = 1; x <= 8; x++) {
+        const c = document.getElementById(x + "_" + y);
+        if (c) setPiece(c, "");
+      }
+    }
+    updateAllHighlights();
+    clearSolverHighlights();
+    lastResult = null;
+    applyBtn.disabled = true;
+  }
+
+  if (saveBtn) saveBtn.addEventListener("click", function () {
+    try {
+      const data = [];
+      for (let y = 1; y <= 9; y++) {
+        for (let x = 1; x <= 8; x++) {
+          const p = getPiece(x, y);
+          if (p) data.push({ x: x, y: y, piece: p });
+        }
+      }
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      setBoardStatus("保存しました（" + data.length + "駒）。");
+    } catch (e) {
+      setBoardStatus("保存できませんでした: " + e.message);
+    }
+  });
+
+  if (loadBtn) loadBtn.addEventListener("click", function () {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(SAVE_KEY);
+    } catch (e) {
+      setBoardStatus("読み込めませんでした: " + e.message);
+      return;
+    }
+    if (!raw) {
+      setBoardStatus("保存された盤面がありません。");
+      return;
+    }
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      setBoardStatus("保存データが壊れています。");
+      return;
+    }
+    if (!Array.isArray(data)) {
+      setBoardStatus("保存データが壊れています。");
+      return;
+    }
+    clearBoard();
+    let n = 0;
+    data.forEach(function (d) {
+      const c = document.getElementById(d.x + "_" + d.y);
+      if (c && d.piece) {
+        setPiece(c, d.piece);
+        n++;
+      }
+    });
+    updateAllHighlights();
+    setBoardStatus("読み込みました（" + n + "駒）。");
+    scheduleAutoSolve();
+  });
+
+  if (clearBtn) clearBtn.addEventListener("click", function () {
+    if (!confirm("盤面の駒をすべて消しますか？（保存していない内容は戻せません）")) return;
+    clearBoard();
+    setBoardStatus("盤面をクリアしました。");
+  });
+}
