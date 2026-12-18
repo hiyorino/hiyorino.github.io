@@ -51,6 +51,21 @@
   margin-right: 6px;
 }
 
+/* 残りターン数の入力欄 */
+.turns-input {
+  display: block;
+  color: white;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.turns-input input {
+  width: 70px;
+  font-size: 16px;
+  padding: 4px 6px;
+  margin-left: 6px;
+}
+
 /* 盤面の保存・読み込み・クリア */
 .board-panel {
   max-width: 500px;

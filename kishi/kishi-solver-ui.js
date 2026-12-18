@@ -27,6 +27,32 @@ if (typeof document !== "undefined") {
   const boardEl = document.getElementById("board");
 
   let lastResult = null;
+  let lastTurns = 200;
+
+  /* 残りターン数の読み書き（ページを開き直しても残る） */
+  const turnsBox = document.getElementById("remaining-turns");
+  const TURNS_KEY = "kishi-remaining-turns-v1";
+  function readTurns() {
+    let t = turnsBox ? parseInt(turnsBox.value, 10) : 200;
+    if (!isFinite(t) || t < 1) t = 200;
+    if (t > 200) t = 200;
+    return t;
+  }
+  function saveTurns(t) {
+    try { localStorage.setItem(TURNS_KEY, String(t)); } catch (e) { /* 保存できなくても続ける */ }
+  }
+  if (turnsBox) {
+    try {
+      const saved = localStorage.getItem(TURNS_KEY);
+      if (saved !== null) {
+        const t = parseInt(saved, 10);
+        if (isFinite(t) && t >= 1 && t <= 200) turnsBox.value = t;
+      }
+    } catch (e) { /* 読めなくても続ける */ }
+    turnsBox.addEventListener("change", function () {
+      saveTurns(readTurns());
+    });
+  }
 
   function coord(p) { return "(" + p.x + "," + p.y + ")"; }
 
@@ -46,7 +72,7 @@ if (typeof document !== "undefined") {
     let html = "";
     html += "次の一手： 自 " + coord(r.bestMove.from) + " → " + coord(r.bestMove.to)
       + "（緑＝今の位置、金＝次の位置）<br>";
-    html += "予想スコア： " + r.score + "点 ／ ルート： " + r.route.length + "手先まで<br>";
+    html += "予想スコア： " + r.score + "点 ／ ルート： " + r.route.length + "手先まで（残り" + lastTurns + "手で計算）<br>";
     html += "<ol>";
     r.route.forEach(function (st, i) {
       html += "<li>" + (i + 1) + "手目： 自 " + coord(st.move.from) + " → " + coord(st.move.to);
@@ -87,9 +113,11 @@ if (typeof document !== "undefined") {
       return;
     }
     clearSolverHighlights();
+    const turns = readTurns();
+    lastTurns = turns;
     let r;
     try {
-      r = solve(boardToSolverBoard(getPiece));
+      r = solve(boardToSolverBoard(getPiece), { remainingTurns: turns });
     } catch (e) {
       resultEl.textContent = "計算できませんでした: " + e.message;
       applyBtn.disabled = true;
@@ -140,6 +168,12 @@ if (typeof document !== "undefined") {
     lastResult = null;
     applyBtn.disabled = true;
     resultEl.textContent = "適用しました。もう一度「最適解を計算」を押すと次の手を出します。";
+    /* 1手使ったので残りターン数を1減らす（1で止まる）。減らした数も記録する。 */
+    if (turnsBox) {
+      const t = Math.max(1, readTurns() - 1);
+      turnsBox.value = t;
+      saveTurns(t);
+    }
     scheduleAutoSolve();
   });
 
@@ -191,8 +225,10 @@ if (typeof document !== "undefined") {
           if (p) data.push({ x: x, y: y, piece: p });
         }
       }
-      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-      setBoardStatus("保存しました（" + data.length + "駒）。");
+      const turns = readTurns();
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, pieces: data, remainingTurns: turns }));
+      saveTurns(turns);
+      setBoardStatus("保存しました（" + data.length + "駒、残り" + turns + "手）。");
     } catch (e) {
       setBoardStatus("保存できませんでした: " + e.message);
     }
@@ -217,13 +253,20 @@ if (typeof document !== "undefined") {
       setBoardStatus("保存データが壊れています。");
       return;
     }
-    if (!Array.isArray(data)) {
+    /* 新形式 {version, pieces, remainingTurns} と旧形式（駒の配列だけ）の両方に対応 */
+    let pieces, savedTurns = null;
+    if (Array.isArray(data)) {
+      pieces = data;
+    } else if (data && Array.isArray(data.pieces)) {
+      pieces = data.pieces;
+      if (typeof data.remainingTurns === "number" && isFinite(data.remainingTurns)) savedTurns = data.remainingTurns;
+    } else {
       setBoardStatus("保存データが壊れています。");
       return;
     }
     clearBoard();
     let n = 0;
-    data.forEach(function (d) {
+    pieces.forEach(function (d) {
       const c = document.getElementById(d.x + "_" + d.y);
       if (c && d.piece) {
         setPiece(c, d.piece);
@@ -231,7 +274,15 @@ if (typeof document !== "undefined") {
       }
     });
     updateAllHighlights();
-    setBoardStatus("読み込みました（" + n + "駒）。");
+    let msg = "読み込みました（" + n + "駒";
+    if (savedTurns !== null && turnsBox) {
+      const t = Math.max(1, Math.min(200, Math.floor(savedTurns)));
+      turnsBox.value = t;
+      saveTurns(t);
+      msg += "、残り" + t + "手";
+    }
+    msg += "）。";
+    setBoardStatus(msg);
     scheduleAutoSolve();
   });
 
