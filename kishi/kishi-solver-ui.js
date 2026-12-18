@@ -54,6 +54,58 @@ if (typeof document !== "undefined") {
     });
   }
 
+  /* 衣装のオン・オフ（駒ごと。ページを開き直しても残る。切替えたら再計算する） */
+  const COSTUME_KEY = "kishi-costume-v1";
+  const costumeBoxes = Array.prototype.slice.call(document.querySelectorAll(".costume-piece"));
+  const costumeScoresEl = document.getElementById("costume-scores");
+  function readCostume() {
+    if (!costumeBoxes.length) return undefined;
+    const map = {};
+    costumeBoxes.forEach(function (box) {
+      map[box.getAttribute("data-piece")] = box.checked;
+    });
+    return map;
+  }
+  /* 今の衣装の状態での実効得点を横に表示する（象の端数など確認用） */
+  function updateCostumeScores() {
+    if (!costumeScoresEl) return;
+    if (typeof scoreTable !== "function") return;
+    const t = scoreTable(readCostume());
+    const order = ["卒", "士", "象", "砲", "馬", "車", "将"];
+    costumeScoresEl.textContent = "（" + order.map(function (p) { return p + t[p]; }).join("・") + "）";
+  }
+  function saveCostume() {
+    try { localStorage.setItem(COSTUME_KEY, JSON.stringify(readCostume())); } catch (e) { /* 保存できなくても続ける */ }
+  }
+  if (costumeBoxes.length) {
+    try {
+      const saved = localStorage.getItem(COSTUME_KEY);
+      if (saved !== null) {
+        let map = null;
+        try { map = JSON.parse(saved); } catch (e) { map = null; }
+        if (map && typeof map === "object") {
+          costumeBoxes.forEach(function (box) {
+            const p = box.getAttribute("data-piece");
+            if (typeof map[p] === "boolean") box.checked = map[p];
+          });
+        } else if (saved === "true" || saved === "false") {
+          // 旧形式（卒1つだけのオン・オフ）
+          costumeBoxes.forEach(function (box) {
+            box.checked = box.getAttribute("data-piece") === "卒" ? saved === "true" : false;
+          });
+        }
+      }
+    } catch (e) { /* 読めなくても続ける */ }
+    costumeBoxes.forEach(function (box) {
+      box.addEventListener("change", function () {
+        saveCostume();
+        updateCostumeScores();
+        runSolve(true);
+      });
+    });
+    updateCostumeScores();
+  }
+
   function coord(p) { return "(" + p.x + "," + p.y + ")"; }
 
   function cellAt(p) { return document.getElementById(p.x + "_" + p.y); }
@@ -117,7 +169,7 @@ if (typeof document !== "undefined") {
     lastTurns = turns;
     let r;
     try {
-      r = solve(boardToSolverBoard(getPiece), { remainingTurns: turns });
+      r = solve(boardToSolverBoard(getPiece), { remainingTurns: turns, costume: readCostume() });
     } catch (e) {
       resultEl.textContent = "計算できませんでした: " + e.message;
       applyBtn.disabled = true;

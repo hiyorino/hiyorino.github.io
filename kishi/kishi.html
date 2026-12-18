@@ -18,6 +18,16 @@
   <button id="solve-btn">最適解を計算</button>
   <button id="apply-btn" disabled>次の手を適用</button>
   <label class="auto-solve"><input type="checkbox" id="auto-solve" checked> 駒を動かしたら自動で計算する</label>
+  <div class="costume-group">衣装（+50%）：
+    <label><input type="checkbox" class="costume-piece" data-piece="卒" checked> 卒</label>
+    <label><input type="checkbox" class="costume-piece" data-piece="士"> 士</label>
+    <label><input type="checkbox" class="costume-piece" data-piece="象"> 象</label>
+    <label><input type="checkbox" class="costume-piece" data-piece="砲"> 砲</label>
+    <label><input type="checkbox" class="costume-piece" data-piece="馬"> 馬</label>
+    <label><input type="checkbox" class="costume-piece" data-piece="車"> 車</label>
+    <label><input type="checkbox" class="costume-piece" data-piece="将"> 将</label>
+    <span id="costume-scores" class="costume-scores"></span>
+  </div>
   <label class="turns-input">残りターン数 <input type="number" id="remaining-turns" value="200" min="1" max="200"></label>
   <div id="solver-result" class="solver-result">盤面を作って「最適解を計算」を押してください。</div>
   <div class="solver-note">※死亡ルールは現行の仮定（敵の攻撃範囲＝ピンクに入ったら即アウト）で計算しています。敵の動きも仮定通りの予測です。残りターン数が少ないほど死のペナルティが小さくなり、終盤は点を取る方を優先します。</div>

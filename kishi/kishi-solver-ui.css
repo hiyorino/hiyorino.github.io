@@ -85,6 +85,33 @@ body {
   margin-right: 6px;
 }
 
+/* 衣装のチェックボックス（駒ごと） */
+.costume-group {
+  display: block;
+  color: white;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.costume-group label {
+  display: inline-block;
+  cursor: pointer;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.costume-group input {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+
+.costume-scores {
+  color: #ccc;
+  font-size: 13px;
+}
+
 /* 残りターン数の入力欄 */
 .turns-input {
   display: block;

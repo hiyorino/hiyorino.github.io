@@ -1,7 +1,31 @@
 "use strict";
 
 const W = 8, H = 9;
-const SCORE = { "卒": 8, "士": 8, "象": 15, "砲": 20, "馬": 20, "車": 30, "将": 100 };
+/* 駒の基本得点（wikiの値。卒は実戦では12点だが、これは卒の衣装の+50%
+   がかかった実効値。基本値は8点）。
+   衣装の補正は COSTUME_RATE（どの駒も同じ+50%）で、駒ごとにオン・オフする。
+   象・砲・馬・車・将は実戦で取れていないのでwikiの値のまま
+   （衣装などで補正がかかっている可能性もあるため未検証）。 */
+const BASE_SCORE = { "卒": 8, "士": 8, "象": 15, "砲": 20, "馬": 20, "車": 30, "将": 100 };
+/* 衣装による得点倍率。どの駒の衣装も同じ+50%（2026-12-19 ひより確認）。
+   卒 8点 × 1.5 = 12点が実戦28手の捕獲10回すべてと一致。
+   象 15点 × 1.5 = 22.5点になるが、ゲーム側の端数処理は未確認。
+   ここでは四捨五入（23点）にしている。 */
+const COSTUME_RATE = 1.5;
+/* 初期値の衣装の状態：卒だけ装備中（2026-12-19 ひより確認）。 */
+const DEFAULT_COSTUME = { "卒": true };
+/* 衣装の状態に応じた実効得点表を作る。
+   costume は true（全部オン）、false（全部オフ）、
+   または {卒:true, 士:false, ...} の駒ごとの指定。省略時は DEFAULT_COSTUME。 */
+function scoreTable(costume) {
+  const map = costume === undefined ? DEFAULT_COSTUME : costume;
+  const t = {};
+  for (const p in BASE_SCORE) {
+    const on = map === true ? true : map === false ? false : !!map[p];
+    t[p] = on ? Math.round(BASE_SCORE[p] * COSTUME_RATE) : BASE_SCORE[p];
+  }
+  return t;
+}
 const BEAM = 50, DEPTH = 10, DANGER = 20;
 /* 1ターンあたりの将来得点の目安（実戦のルートは6〜10点/手くらい）。
    死のペナルティ = この目安 × 残りターン数。
@@ -10,7 +34,7 @@ const BEAM = 50, DEPTH = 10, DANGER = 20;
 const POINTS_PER_TURN = 10;
 /* 駒を減らすボーナス（2026-12-18 ひより決定）。
    取った駒1つにつき評価に +3。表示する得点（score）には含めない。
-   どの駒を取っても同じ +3 なので、取る駒の順番（将100＞車30＞卒8）は
+   どの駒を取っても同じ +3 なので、取る駒の順番（将100＞車30＞卒12）は
    変わらず、「取るか取らないか」の判断だけ取る方に少し傾く。
    一番安い駒でも8点なので、+3 では点の大小はひっくり返らない。
    死のペナルティ（10×残りターン）や危険−20よりずっと小さいので、
@@ -156,6 +180,18 @@ function enemyResponse(g) {
       }
     }
   }
+  // 逃げ場がない場合（2026-12-19 実戦：士(1,3)は逃げ先が(2,2)(2,4)しかなく
+  // どちらも自の攻撃範囲だったが、それでも(2,4)へ動いた）。
+  // 逃げ場がないからといって敵が動かないわけではないので、脅かされた駒の
+  // 合法手（自の攻撃範囲内でもよい）を候補にする。
+  if (threatened.length && !cands.length) {
+    for (const t of threatened) {
+      for (const a of attackRange(g, t.x, t.y)) {
+        if (!g[a[1] - 1][a[0] - 1])
+          cands.push({ piece: t.piece, from: { x: t.x, y: t.y }, to: { x: a[0], y: a[1] } });
+      }
+    }
+  }
   if (!cands.length) return null;
   let best = null, bestKey = null;
   for (const c of cands) {
@@ -168,12 +204,12 @@ function enemyResponse(g) {
   return best;
 }
 
-function step(g, from, to) {
+function step(g, from, to, score) {
   const ng = clone(g);
   const captured = ng[to.y - 1][to.x - 1] || "";
   ng[to.y - 1][to.x - 1] = "自";
   ng[from.y - 1][from.x - 1] = "";
-  const gained = SCORE[captured] || 0;
+  const gained = (score || scoreTable(true))[captured] || 0;
   if (dangerSet(ng).has(k(to.x, to.y)))
     return { board: ng, score: gained, captured: captured, enemy: null, dead: true };
   const resp = enemyResponse(ng);
@@ -202,6 +238,9 @@ function solve(inputBoard, options) {
   if (!isFinite(remainingTurns) || remainingTurns < 1) remainingTurns = 200;
   if (remainingTurns > 200) remainingTurns = 200;
   const deathPenalty = POINTS_PER_TURN * remainingTurns;
+  /* 衣装の状態（省略時は卒だけオン。solve(board, {costume:false}) で全部基本値、
+     solve(board, {costume:{士:true}}) のように駒ごとに指定もできる） */
+  const score = scoreTable(opts.costume);
   const g0 = toGrid(inputBoard);
   const self0 = findSelf(g0);
   if (!self0) throw new Error("自が盤面にありません");
@@ -219,7 +258,7 @@ function solve(inputBoard, options) {
       const moves = selfMoves(st.board);
       if (!moves.length) { next.push({ ...st, dead: true }); continue; }
       for (const m of moves) {
-        const t = step(st.board, m.from, m.to);
+        const t = step(st.board, m.from, m.to, score);
         const ns = findSelf(t.board);
         next.push({
           board: t.board,
@@ -248,8 +287,9 @@ function solve(inputBoard, options) {
   };
 }
 
-function transition(inputBoard, from, to) {
-  const t = step(toGrid(inputBoard), from, to);
+function transition(inputBoard, from, to, options) {
+  const opts = options || {};
+  const t = step(toGrid(inputBoard), from, to, scoreTable(opts.costume));
   return { board: fromGrid(t.board), score: t.score, captured: t.captured, enemy: t.enemy, dead: t.dead };
 }
 
