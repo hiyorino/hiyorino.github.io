@@ -114,6 +114,32 @@ function findSelf(g) {
   return null;
 }
 
+/* 敵の駒の「動ける範囲」（攻撃範囲とは別）。
+   砲だけ違う：攻撃範囲は rocketScan（遮蔽物の先）だが、実際の動きは
+   車と同じ直交スライド（2026-12-19 3局目で確認。砲の予測11回中、完全一致は0回で、
+   実際の砲は(7,2)→(4,2)・(5,2)、(4,2)→(7,2)、(3,1)→(3,2)、(1,5)→(1,3)のように
+   近くの空きマスへスライドする）。他の駒は動き＝攻撃範囲。
+   なお砲はスライドでは取れない（3局目で確認：自が砲のスライド経路上の最初の駒に
+   なった盤面が7回あり、敵はその砲で自を取らず別の駒を動かした。
+   例：134手で自(6,3)が砲(7,3)の隣にいても取られず、100手で自(2,5)が砲(3,5)の
+   隣にいても敵は別の砲を動かした）。砲が取れるのは遮蔽物の先（rocketScan）だけ。 */
+function moveRange(g, x, y) {
+  const p = g[y - 1][x - 1];
+  if (p === "砲") {
+    const out = [];
+    for (const d of DIRS4) {
+      let nx = x + d[0], ny = y + d[1];
+      while (inB(nx, ny)) {
+        out.push([nx, ny]);
+        if (g[ny - 1][nx - 1]) break;
+        nx += d[0]; ny += d[1];
+      }
+    }
+    return out;
+  }
+  return attackRange(g, x, y);
+}
+
 function dangerSet(g) {
   const s = new Set();
   for (let y = 1; y <= H; y++) for (let x = 1; x <= W; x++) {
@@ -165,7 +191,7 @@ function enemyResponse(g) {
   let cands = [];
   if (threatened.length) {
     for (const t of threatened) {
-      for (const a of attackRange(g, t.x, t.y)) {
+      for (const a of moveRange(g, t.x, t.y)) {
         if (!g[a[1] - 1][a[0] - 1] && !selfRange.has(k(a[0], a[1])))
           cands.push({ piece: t.piece, from: { x: t.x, y: t.y }, to: { x: a[0], y: a[1] } });
       }
@@ -174,7 +200,7 @@ function enemyResponse(g) {
     for (let y = 1; y <= H; y++) for (let x = 1; x <= W; x++) {
       const p = g[y - 1][x - 1];
       if (!p || p === "自") continue;
-      for (const a of attackRange(g, x, y)) {
+      for (const a of moveRange(g, x, y)) {
         if (!g[a[1] - 1][a[0] - 1])
           cands.push({ piece: p, from: { x: x, y: y }, to: { x: a[0], y: a[1] } });
       }
@@ -186,7 +212,7 @@ function enemyResponse(g) {
   // 合法手（自の攻撃範囲内でもよい）を候補にする。
   if (threatened.length && !cands.length) {
     for (const t of threatened) {
-      for (const a of attackRange(g, t.x, t.y)) {
+      for (const a of moveRange(g, t.x, t.y)) {
         if (!g[a[1] - 1][a[0] - 1])
           cands.push({ piece: t.piece, from: { x: t.x, y: t.y }, to: { x: a[0], y: a[1] } });
       }
@@ -210,6 +236,11 @@ function step(g, from, to, score) {
   ng[to.y - 1][to.x - 1] = "自";
   ng[from.y - 1][from.x - 1] = "";
   const gained = (score || scoreTable(true))[captured] || 0;
+  /* 敵は取れるなら取る（2026-12-19 3局目で決着）。自が敵の攻撃範囲（ピンク）に
+     入ったら、脅かされた駒がいても敵は逃げずに自を取る。だからこの危険判定を
+     敵の応手より先に行う：ピンクに着地した手はここで死ぬ。砲がスライドで
+     取れないことは3局目のデータで確認済みなので、この判定は完全（砲の取りは
+     rocketScanの範囲だけ）。 */
   if (dangerSet(ng).has(k(to.x, to.y)))
     return { board: ng, score: gained, captured: captured, enemy: null, dead: true };
   const resp = enemyResponse(ng);
@@ -296,6 +327,6 @@ function transition(inputBoard, from, to, options) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     solve: solve,
-    _test: { attackRange: attackRange, selfMoves: selfMoves, dangerSet: dangerSet, transition: transition, toGrid: toGrid, evaluate: evaluate }
+    _test: { attackRange: attackRange, moveRange: moveRange, selfMoves: selfMoves, dangerSet: dangerSet, transition: transition, toGrid: toGrid, evaluate: evaluate }
   };
 }
