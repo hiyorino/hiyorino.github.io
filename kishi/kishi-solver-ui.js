@@ -55,7 +55,8 @@ if (typeof document !== "undefined") {
   }
 
   /* 衣装のオン・オフ（駒ごと。ページを開き直しても残る。切替えたら再計算する） */
-  const COSTUME_KEY = "kishi-costume-v1";
+  /* 2026-12-19：デフォルトを全部オフにしたのでキーを v2 にした（v1 に残った卒オンの設定は読まない） */
+  const COSTUME_KEY = "kishi-costume-v2";
   const costumeBoxes = Array.prototype.slice.call(document.querySelectorAll(".costume-piece"));
   const costumeScoresEl = document.getElementById("costume-scores");
   function readCostume() {
@@ -286,7 +287,7 @@ if (typeof document !== "undefined") {
     }
   });
 
-  if (loadBtn) loadBtn.addEventListener("click", function () {
+  function loadBoard() {
     let raw = null;
     try {
       raw = localStorage.getItem(SAVE_KEY);
@@ -336,11 +337,26 @@ if (typeof document !== "undefined") {
     msg += "）。";
     setBoardStatus(msg);
     scheduleAutoSolve();
-  });
+  }
+  if (loadBtn) loadBtn.addEventListener("click", loadBoard);
 
   if (clearBtn) clearBtn.addEventListener("click", function () {
-    if (!confirm("盤面の駒をすべて消しますか？（保存していない内容は戻せません）")) return;
+    if (!confirm("盤面の駒をすべて消し、残りターン数を200に戻しますか？（保存していない内容は戻せません）")) return;
     clearBoard();
-    setBoardStatus("盤面をクリアしました。");
+    /* 新しい1局の準備として残りターン数も200に戻す */
+    if (turnsBox) {
+      turnsBox.value = 200;
+      saveTurns(200);
+    }
+    setBoardStatus("盤面をクリアしました（残りターン数を200に戻しました）。");
   });
+
+  /* 取り込みツールから ?from=import で開いたときは、保存された盤面を自動で読み込む
+     （読み込みと同時に自動計算も走るので、最適解がすぐ出る。URLのパラメータは消す） */
+  try {
+    if (new URLSearchParams(location.search).get("from") === "import") {
+      loadBoard();
+      history.replaceState(null, "", location.pathname);
+    }
+  } catch (e) { /* パラメータが読めなくても通常通り使う */ }
 }

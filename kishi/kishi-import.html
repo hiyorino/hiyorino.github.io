@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棋士との遭遇 盤面取り込み</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: #222;
+    color: white;
+    font-size: 20px;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 12px;
+  }
+  h1 { font-size: 22px; margin: 8px 0 12px; }
+  .panel { max-width: 600px; margin: 0 auto; }
+  button {
+    font-size: 18px;
+    padding: 12px 20px;
+    min-height: 48px;
+    margin: 6px 6px 6px 0;
+    border-radius: 8px;
+    border: none;
+    background: #4a90d9;
+    color: white;
+    cursor: pointer;
+  }
+  button:disabled { background: #555; color: #aaa; cursor: default; }
+  button.secondary { background: #666; }
+  input[type="file"] { font-size: 16px; color: white; margin: 6px 0; }
+  input[type="number"] {
+    font-size: 18px;
+    width: 90px;
+    padding: 6px 8px;
+    margin-left: 6px;
+  }
+  .hint { color: #bbb; font-size: 15px; line-height: 1.5; margin: 8px 0; }
+  .nav-link { color: #9fc6ee; font-size: 16px; }
+  .status { color: #9fd6a4; font-size: 16px; margin: 10px 0; min-height: 24px; }
+  #board-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px 0;
+    background: #000;
+    touch-action: manipulation;
+  }
+  #result-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+    max-width: 480px;
+    margin: 10px 0;
+  }
+  #result-grid button {
+    margin: 0;
+    padding: 0;
+    min-height: 40px;
+    font-size: 20px;
+    background: #eee;
+    color: #222;
+    border-radius: 4px;
+  }
+  #result-grid button.piece-self { background: #f0c040; }
+  #result-grid button.piece-enemy { background: #7fb069; }
+  #result-grid button.piece-unknown { background: #e08a3c; }
+  label { display: block; margin: 12px 0; }
+  .step { font-weight: bold; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <h1>棋士との遭遇 盤面取り込み</h1>
+  <div><a class="nav-link" href="./kishi.html">← ソルバーのページに戻る</a></div>
+
+  <div class="step">1. ゲーム画面のスクリーンショットを選ぶ</div>
+  <input type="file" id="file-input" accept="image/*">
+  <div class="hint">敵7種（卒・士・象・砲・馬・車・将）に対応。自は赤い提灯です。分からなかった駒は「？」になります。</div>
+
+  <div class="step">2. 盤面の角を2か所タップする</div>
+  <div class="hint">左上の交点（駒が置ける一番端）→ 右下の交点の順にタップします。外枠ではなく交点です。タップし直すときは「角を選び直す」を押してください。</div>
+  <canvas id="board-canvas"></canvas>
+  <div>
+    <button id="reset-corners-btn" class="secondary" disabled>角を選び直す</button>
+    <button id="recognize-btn" disabled>認識する</button>
+  </div>
+
+  <div class="step">3. 認識結果を確認する（タップで 空→自→卒→士→象→砲→馬→車→将→空 と切り替え、「？」もタップで設定）</div>
+  <div id="result-grid"></div>
+
+  <label>残りターン数 <input type="number" id="turns-input" value="200" min="1" max="200"></label>
+
+  <div>
+    <button id="apply-btn" disabled>盤面に反映</button>
+    <button id="goto-solver-btn" class="secondary" disabled onclick="location.href='./kishi.html?from=import'">ソルバーのページへ</button>
+  </div>
+  <div id="status" class="status"></div>
+  <div class="hint">「盤面に反映」を押したら「ソルバーのページへ」を押すと、盤面と残りターン数が自動で入って最適解も自動で計算されます。</div>
+</div>
+<script src="kishi-import.js"></script>
+</body>
+</html>
