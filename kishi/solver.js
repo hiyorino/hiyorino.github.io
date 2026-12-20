@@ -40,6 +40,15 @@ const POINTS_PER_TURN = 10;
    死のペナルティ（10×残りターン）や危険−20よりずっと小さいので、
    生き残りを犠牲にする手は選ばれない。駒が減ると敵の攻撃範囲も減る
    ので、生き残りやすい方向のボーナスでもある。 */
+/* 備考（2026-12-20）：4局目の分析で「敵依存の2手目の取りを信じすぎる」問題があり、
+   Fix 3 として「敵依存の捕獲を評価で半分に割り引く」変更を試した（定数
+   ENEMY_DEPENDENT_DISCOUNT = 0.5、開始時の盤面に同じ駒がない捕獲を敵依存と判定）。
+   しかし一致率が game3 97→74、game4 115→98 に大きく下がり、悪い遅延5回のうち
+   直ったのは1回（163手）だけで、良い遅延は維持されたものの、割引率を変えても
+   結果が単調に変わらず（0.75・0.9では136手が直るが0.5では直らない等）、
+   割引がルート全体に累積してソルバーを過度に慎重にし、低得点の手を推奨する
+   場面が出た。よって Fix 3 は取り下げ、割引なしに戻す。遅延の問題は、深さ10の
+   まま、ルートの2手目を疑って見る運用（毎手再計算）で対応する。 */
 const COUNT_BONUS = 3;
 const DIRS4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const DIAG1 = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -183,6 +192,16 @@ function enemyResponse(g) {
   const self = findSelf(g);
   if (!self) return null;
   const selfRange = new Set(attackRange(g, self.x, self.y).map(function (a) { return k(a[0], a[1]); }));
+  // 脅かされた駒は自の攻撃範囲の外へ逃げる。逃げる駒・逃げ先は「最も追い詰める」
+  // もの（自の安全手を最少にするもの）を選ぶ。
+  // 備考（2026-12-20）：4局目の分析で「脅かされた駒がピンクのマスにいるときは
+  // 敵は逃がさない」という所見があり、Fix 2 として「安全に取れる駒だけを逃がす」
+  // 変更を2通り試したが、いずれもソルバーを壊した（一致率 game3 97→52・57、
+  // game4 115→61・74 に崩壊し、死ぬ推奨手まで出た）。原因は、ピンクの駒が逃げずに
+  // 残ると敵の応手の予測が大きく変わり、「最も追い詰める」選択が敵を強く見積もり
+  // すぎること。実戦の敵の選択はランダムに近く、「常に逃げる」という単純なモデルの
+  // 方がビーム探索には合っている。よって Fix 2 は取り下げ、旧モデルに戻す。
+  // ピンクの駒の所見自体は正しいが、ソルバーのモデルには入れない。
   const threatened = [];
   for (let y = 1; y <= H; y++) for (let x = 1; x <= W; x++) {
     const p = g[y - 1][x - 1];
@@ -230,22 +249,60 @@ function enemyResponse(g) {
   return best;
 }
 
-function step(g, from, to, score) {
+/* 剣気八方（2026-12-20 4局目で2回確認、ひよりのルール）。
+   将を取った次の自の手で発動：移動した直後に、着手先の行と列の敵を全て消去し、
+   その得点を加える。消去は敵の手番の前に行われるので、着手先を攻撃している敵が
+   全て十字（着手先の行・列）の中にいれば、その敵は消えて自は安全（ピンクの着手先
+   でも移動できる）。十字の外に攻撃者がいれば、その敵は生き残って自を取る（死）。
+   危険判定は消去後の盤面で行う：十字の中の攻撃者は消えているので残らず、
+   十字の外の攻撃者だけが残る。なお直交の攻撃者（車・砲・卒・将）は必ず十字の中に
+   いるので、十字の外から着手先を攻撃できるのは士・象・馬（斜め・桂）だけ。
+   将を取った手（直接でも十字消去でも）の次の手にも剣気八方がつく（連鎖）。 */
+function step(g, from, to, score, swordArmed) {
   const ng = clone(g);
   const captured = ng[to.y - 1][to.x - 1] || "";
   ng[to.y - 1][to.x - 1] = "自";
   ng[from.y - 1][from.x - 1] = "";
-  const gained = (score || scoreTable(true))[captured] || 0;
+  const table = score || scoreTable(true);
+  let gained = table[captured] || 0;
+  let swordCleared = null;
+  let swordNext = false;
+  if (swordArmed) {
+    swordCleared = [];
+    for (let x = 1; x <= W; x++) {
+      if (x === to.x) continue;
+      const p = ng[to.y - 1][x - 1];
+      if (p && p !== "自") {
+        gained += table[p] || 0;
+        swordCleared.push({ piece: p, x: x, y: to.y });
+        ng[to.y - 1][x - 1] = "";
+        if (p === "将") swordNext = true;
+      }
+    }
+    for (let y = 1; y <= H; y++) {
+      if (y === to.y) continue;
+      const p = ng[y - 1][to.x - 1];
+      if (p && p !== "自") {
+        gained += table[p] || 0;
+        swordCleared.push({ piece: p, x: to.x, y: y });
+        ng[y - 1][to.x - 1] = "";
+        if (p === "将") swordNext = true;
+      }
+    }
+  }
+  if (captured === "将") swordNext = true;
+  const nCaptured = (captured ? 1 : 0) + (swordCleared ? swordCleared.length : 0);
   /* 敵は取れるなら取る（2026-12-19 3局目で決着）。自が敵の攻撃範囲（ピンク）に
      入ったら、脅かされた駒がいても敵は逃げずに自を取る。だからこの危険判定を
      敵の応手より先に行う：ピンクに着地した手はここで死ぬ。砲がスライドで
      取れないことは3局目のデータで確認済みなので、この判定は完全（砲の取りは
-     rocketScanの範囲だけ）。 */
+     rocketScanの範囲だけ）。剣気八方の手では消去後の盤面で判定する（十字の中の
+     攻撃者は消えているので、残る攻撃者は十字の外のものだけ）。 */
   if (dangerSet(ng).has(k(to.x, to.y)))
-    return { board: ng, score: gained, captured: captured, enemy: null, dead: true };
+    return { board: ng, score: gained, captured: captured, enemy: null, dead: true, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured };
   const resp = enemyResponse(ng);
-  if (!resp) return { board: ng, score: gained, captured: captured, enemy: null, dead: false };
-  return { board: resp.board, score: gained, captured: captured, enemy: { piece: resp.piece, from: resp.from, to: resp.to }, dead: false };
+  if (!resp) return { board: ng, score: gained, captured: captured, enemy: null, dead: false, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured };
+  return { board: resp.board, score: gained, captured: captured, enemy: { piece: resp.piece, from: resp.from, to: resp.to }, dead: false, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured };
 }
 
 function evaluate(st, deathPenalty) {
@@ -272,6 +329,10 @@ function solve(inputBoard, options) {
   /* 衣装の状態（省略時は卒だけオン。solve(board, {costume:false}) で全部基本値、
      solve(board, {costume:{士:true}}) のように駒ごとに指定もできる） */
   const score = scoreTable(opts.costume);
+  /* 剣気八方の有無：直前の手で将を取った場合、solve(board, {sword:true}) で
+     最初の一手に十字消去をつける。省略時は false（将を取っていない通常の手）。
+     ルートの中で将を取った場合は、その次の手に自動でつく（step の swordNext）。 */
+  const sword0 = !!opts.sword;
   const g0 = toGrid(inputBoard);
   const self0 = findSelf(g0);
   if (!self0) throw new Error("自が盤面にありません");
@@ -279,6 +340,7 @@ function solve(inputBoard, options) {
   let beam = [{
     board: g0, score: 0, route: [], dead: false,
     capturedCount: 0,
+    sword: sword0,
     inDanger: d0.has(k(self0.x, self0.y)),
     firstCapture: 0, safeMoves: safeMoveCount(g0)
   }];
@@ -289,16 +351,17 @@ function solve(inputBoard, options) {
       const moves = selfMoves(st.board);
       if (!moves.length) { next.push({ ...st, dead: true }); continue; }
       for (const m of moves) {
-        const t = step(st.board, m.from, m.to, score);
+        const t = step(st.board, m.from, m.to, score, st.sword);
         const ns = findSelf(t.board);
         next.push({
           board: t.board,
           score: st.score + t.score,
-          capturedCount: st.capturedCount + (t.captured ? 1 : 0),
-          route: st.route.concat([{ move: { from: m.from, to: m.to }, captured: t.captured || null, enemy: t.enemy, score: st.score + t.score, dead: t.dead }]),
+          capturedCount: st.capturedCount + t.nCaptured,
+          sword: t.swordNext,
+          route: st.route.concat([{ move: { from: m.from, to: m.to }, captured: t.captured || null, enemy: t.enemy, score: st.score + t.score, dead: t.dead, sword: t.sword }]),
           dead: t.dead,
           inDanger: dangerSet(t.board).has(k(ns.x, ns.y)),
-          firstCapture: st.firstCapture || (t.captured ? ply : 0),
+          firstCapture: st.firstCapture || (t.score > 0 ? ply : 0),
           safeMoves: t.dead ? 0 : safeMoveCount(t.board)
         });
       }
@@ -320,8 +383,8 @@ function solve(inputBoard, options) {
 
 function transition(inputBoard, from, to, options) {
   const opts = options || {};
-  const t = step(toGrid(inputBoard), from, to, scoreTable(opts.costume));
-  return { board: fromGrid(t.board), score: t.score, captured: t.captured, enemy: t.enemy, dead: t.dead };
+  const t = step(toGrid(inputBoard), from, to, scoreTable(opts.costume), opts.sword);
+  return { board: fromGrid(t.board), score: t.score, captured: t.captured, enemy: t.enemy, dead: t.dead, sword: t.sword, swordNext: t.swordNext, nCaptured: t.nCaptured };
 }
 
 if (typeof module !== "undefined" && module.exports) {

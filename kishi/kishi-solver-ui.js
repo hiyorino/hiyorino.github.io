@@ -28,6 +28,9 @@ if (typeof document !== "undefined") {
 
   let lastResult = null;
   let lastTurns = 200;
+  /* 剣気八方：直前の適用で将を取った場合、次の1手だけ十字消去がつく。
+     solve(board, {sword:true}) で渡す。手動で盤面をいじると消える。 */
+  let swordArmed = false;
 
   /* 残りターン数の読み書き（ページを開き直しても残る） */
   const turnsBox = document.getElementById("remaining-turns");
@@ -168,9 +171,13 @@ if (typeof document !== "undefined") {
     clearSolverHighlights();
     const turns = readTurns();
     lastTurns = turns;
+    /* 剣気八方：直前の適用で将を取っていたら次の1手だけ十字消去をつける。
+       1手限定なので、この計算で消費する（使っても使わなくても消える）。 */
+    const useSword = swordArmed;
+    swordArmed = false;
     let r;
     try {
-      r = solve(boardToSolverBoard(getPiece), { remainingTurns: turns, costume: readCostume() });
+      r = solve(boardToSolverBoard(getPiece), { remainingTurns: turns, costume: readCostume(), sword: useSword });
     } catch (e) {
       resultEl.textContent = "計算できませんでした: " + e.message;
       applyBtn.disabled = true;
@@ -211,6 +218,8 @@ if (typeof document !== "undefined") {
   applyBtn.addEventListener("click", function () {
     if (!lastResult || !lastResult.bestMove) return;
     const m = lastResult.bestMove;
+    /* 適用する手で将を取ったら、次の1手に剣気八方（十字消去）がつく。 */
+    const captured = lastResult.route && lastResult.route[0] ? lastResult.route[0].captured : null;
     const fromCell = cellAt(m.from);
     const toCell = cellAt(m.to);
     if (!fromCell || !toCell) return;
@@ -218,6 +227,7 @@ if (typeof document !== "undefined") {
     setPiece(toCell, "自");
     updateAllHighlights();
     clearSolverHighlights();
+    if (captured === "将") swordArmed = true;
     lastResult = null;
     applyBtn.disabled = true;
     resultEl.textContent = "適用しました。もう一度「最適解を計算」を押すと次の手を出します。";
@@ -231,16 +241,20 @@ if (typeof document !== "undefined") {
   });
 
   /* 盤面をいじったら古い最適解ハイライトは消す（敵の予測手は適用しない）。
-     駒の配置・移動・削除のたびに自動計算も予約する。 */
+     駒の配置・移動・削除のたびに自動計算も予約する。
+     手動で盤面をいじると対局の流れが切れるので、剣気八方も消える。 */
   boardEl.addEventListener("click", function () {
+    swordArmed = false;
     clearSolverHighlights();
     scheduleAutoSolve();
   });
   boardEl.addEventListener("drop", function () {
+    swordArmed = false;
     clearSolverHighlights();
     scheduleAutoSolve();
   });
   boardEl.addEventListener("touchend", function () {
+    swordArmed = false;
     clearSolverHighlights();
     scheduleAutoSolve();
   });
@@ -265,6 +279,7 @@ if (typeof document !== "undefined") {
     }
     updateAllHighlights();
     clearSolverHighlights();
+    swordArmed = false;
     lastResult = null;
     applyBtn.disabled = true;
   }
