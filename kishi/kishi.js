@@ -30,12 +30,17 @@ pieces.forEach(p => {
 
 /* 駒 */
 function setPiece(cell, piece) {
+  /* 空白マスからドラッグしたときに piece が undefined になり、dataset に
+     文字列 "undefined" が入って空白扱いされなくなるバグを防ぐ（2026-12-20）。
+     "DEL" も保存しない。 */
+  if (!piece || piece === "undefined" || piece === "DEL") piece = "";
   cell.dataset.piece = piece;
-  cell.textContent = piece === "DEL" ? "" : piece;
+  cell.textContent = piece;
 }
 
 function getPiece(x, y) {
-  return document.getElementById(`${x}_${y}`)?.dataset.piece || "";
+  const p = document.getElementById(`${x}_${y}`)?.dataset.piece || "";
+  return p === "undefined" ? "" : p;
 }
 
 /* 盤生成 */
@@ -61,12 +66,21 @@ for (let y = 1; y <= 9; y++) {
     cell.draggable = true;
 
     cell.ondragstart = e => {
+      /* 空白マスからのドラッグは消しゴムとして使う（行き先の駒を消す）ので許可する。 */
       e.dataTransfer.setData("id", cell.id);
     };
 
     cell.ondrop = e => {
       const from = document.getElementById(e.dataTransfer.getData("id"));
-      setPiece(cell, from.dataset.piece);
+      if (!from) return;
+      const p = from.dataset.piece;
+      if (!p || p === "undefined") {
+        /* 空白マスからのドラッグは消しゴム：行き先の駒を消す（2026-12-20）。 */
+        setPiece(cell, "");
+        updateAllHighlights();
+        return;
+      }
+      setPiece(cell, p);
       setPiece(from, "");
       updateAllHighlights();
     };
@@ -90,6 +104,7 @@ function moveGhost(x, y) {
 
 /* タッチ開始 */
 function touchStart(cell, e) {
+  /* 空白マスからのドラッグは消しゴムとして使う（行き先の駒を消す）ので許可する。 */
   touchFrom = cell;
 
   const t = e.touches[0];
@@ -174,7 +189,15 @@ function touchEnd(e) {
     return;
   }
 
-  setPiece(target, touchFrom.dataset.piece);
+  const mvPiece = touchFrom.dataset.piece;
+  if (!mvPiece || mvPiece === "undefined") {
+    /* 空白マスからのドラッグは消しゴム：行き先の駒を消す（2026-12-20）。 */
+    setPiece(target, "");
+    updateAllHighlights();
+    touchFrom = null;
+    return;
+  }
+  setPiece(target, mvPiece);
   setPiece(touchFrom, "");
 
   updateAllHighlights();
@@ -205,6 +228,17 @@ function rocketScan(x, y, dx, dy, pos) {
 
 /* ハイライト */
 function updateAllHighlights() {
+
+  /* 既に "undefined" が入ってしまったセルを修復する（2026-12-20 のドラッグ不具合の残骸）。 */
+  for (let yy = 1; yy <= 9; yy++) {
+    for (let xx = 1; xx <= 8; xx++) {
+      const cc = document.getElementById(`${xx}_${yy}`);
+      if (cc && (cc.dataset.piece === "undefined" || cc.dataset.piece === "DEL")) {
+        cc.dataset.piece = "";
+        cc.textContent = "";
+      }
+    }
+  }
 
   document.querySelectorAll(".highlight-layer").forEach(e => e.remove());
 
