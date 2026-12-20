@@ -28,9 +28,34 @@ if (typeof document !== "undefined") {
 
   let lastResult = null;
   let lastTurns = 200;
-  /* 剣気八方：直前の適用で将を取った場合、次の1手だけ十字消去がつく。
-     solve(board, {sword:true}) で渡す。手動で盤面をいじると消える。 */
+  /* 剣気八方：直前の手で将を取った場合、次の1手だけ十字消去がつく。
+     solve(board, {sword:true}) で渡す。次の手を適用するまで残る。
+     自を手動で動かすと、その手で将を取ったかどうかで決まる。
+     敵駒だけを動かして盤面を直しても消えない。 */
   let swordArmed = false;
+  let lastSelfPos = null;  // 自の位置。手動で自が動いたかどうかを検出するため。
+  let lastJiangCount = 0;  // 将の数。手動で将を取ったかどうかを検出するため。
+  function findSelfPos() {
+    for (let y = 1; y <= 9; y++) {
+      for (let x = 1; x <= 8; x++) {
+        if (getPiece(x, y) === "自") return { x: x, y: y };
+      }
+    }
+    return null;
+  }
+  function countJiang() {
+    let n = 0;
+    for (let y = 1; y <= 9; y++) {
+      for (let x = 1; x <= 8; x++) {
+        if (getPiece(x, y) === "将") n++;
+      }
+    }
+    return n;
+  }
+  function syncBoardState() {
+    lastSelfPos = findSelfPos();
+    lastJiangCount = countJiang();
+  }
 
   /* 残りターン数の読み書き（ページを開き直しても残る） */
   const turnsBox = document.getElementById("remaining-turns");
@@ -171,13 +196,11 @@ if (typeof document !== "undefined") {
     clearSolverHighlights();
     const turns = readTurns();
     lastTurns = turns;
-    /* 剣気八方：直前の適用で将を取っていたら次の1手だけ十字消去をつける。
-       1手限定なので、この計算で消費する（使っても使わなくても消える）。 */
-    const useSword = swordArmed;
-    swordArmed = false;
+    /* 剣気八方：直前の手で将を取っていたら次の1手に十字消去をつける。
+       計算では消費しない。次の手を適用する（または自を手動で動かす）まで残る。 */
     let r;
     try {
-      r = solve(boardToSolverBoard(getPiece), { remainingTurns: turns, costume: readCostume(), sword: useSword });
+      r = solve(boardToSolverBoard(getPiece), { remainingTurns: turns, costume: readCostume(), sword: swordArmed });
     } catch (e) {
       resultEl.textContent = "計算できませんでした: " + e.message;
       applyBtn.disabled = true;
@@ -227,7 +250,9 @@ if (typeof document !== "undefined") {
     setPiece(toCell, "自");
     updateAllHighlights();
     clearSolverHighlights();
-    if (captured === "将") swordArmed = true;
+    /* この手で将を取ったら次の1手に剣気八方がつく。取らなければ消える。 */
+    swordArmed = (captured === "将");
+    syncBoardState();
     lastResult = null;
     applyBtn.disabled = true;
     resultEl.textContent = "適用しました。もう一度「最適解を計算」を押すと次の手を出します。";
@@ -242,22 +267,29 @@ if (typeof document !== "undefined") {
 
   /* 盤面をいじったら古い最適解ハイライトは消す（敵の予測手は適用しない）。
      駒の配置・移動・削除のたびに自動計算も予約する。
-     手動で盤面をいじると対局の流れが切れるので、剣気八方も消える。 */
-  boardEl.addEventListener("click", function () {
-    swordArmed = false;
+     剣気八方は、自を動かしたときだけ変わる。敵駒だけを動かして盤面を
+     直した場合はそのまま残る（将を取った直後に盤面を再現するため）。 */
+  function onBoardEdit() {
+    const curSelf = findSelfPos();
+    const curJiang = countJiang();
+    const selfMoved = !lastSelfPos || !curSelf ||
+      lastSelfPos.x !== curSelf.x || lastSelfPos.y !== curSelf.y;
+    if (selfMoved) {
+      /* 自を手動で動かした。その手で将を取ったかどうかで決まる。 */
+      swordArmed = curJiang < lastJiangCount;
+    } else if (curJiang < lastJiangCount) {
+      /* 自は動いていないのに将が減った（手動で消した）。対局の流れが
+         切れたので、念のため剣気八方を消す。 */
+      swordArmed = false;
+    }
+    lastSelfPos = curSelf;
+    lastJiangCount = curJiang;
     clearSolverHighlights();
     scheduleAutoSolve();
-  });
-  boardEl.addEventListener("drop", function () {
-    swordArmed = false;
-    clearSolverHighlights();
-    scheduleAutoSolve();
-  });
-  boardEl.addEventListener("touchend", function () {
-    swordArmed = false;
-    clearSolverHighlights();
-    scheduleAutoSolve();
-  });
+  }
+  boardEl.addEventListener("click", onBoardEdit);
+  boardEl.addEventListener("drop", onBoardEdit);
+  boardEl.addEventListener("touchend", onBoardEdit);
 
   /* ===== 盤面の保存・読み込み・クリア（localStorage） ===== */
   var SAVE_KEY = "kishi-board-v1";
@@ -279,7 +311,9 @@ if (typeof document !== "undefined") {
     }
     updateAllHighlights();
     clearSolverHighlights();
-    swordArmed = false;
+    /* 剣気八方はここでは消さない。読み込み（loadBoard）でも clearBoard を
+       使うが、対局の途中で次の盤面を読み込むときに剣気八方を残すため。
+       新しい1局を始めるときはクリアボタン側で消す。 */
     lastResult = null;
     applyBtn.disabled = true;
   }
@@ -342,6 +376,10 @@ if (typeof document !== "undefined") {
       }
     });
     updateAllHighlights();
+    /* 読み込んだ盤面に合わせて記録を更新する。剣気八方はそのまま残す
+       （対局の途中で次の盤面を読み込んだとき、将を取った直後なら次も
+       十字消去がつく）。 */
+    syncBoardState();
     let msg = "読み込みました（" + n + "駒";
     if (savedTurns !== null && turnsBox) {
       const t = Math.max(1, Math.min(200, Math.floor(savedTurns)));
@@ -357,6 +395,10 @@ if (typeof document !== "undefined") {
 
   if (clearBtn) clearBtn.addEventListener("click", function () {
     if (!confirm("盤面の駒をすべて消し、残りターン数を200に戻しますか？（保存していない内容は戻せません）")) return;
+    /* 新しい1局を始めるので、剣気八方も盤面の記録も消す。 */
+    swordArmed = false;
+    lastSelfPos = null;
+    lastJiangCount = 0;
     clearBoard();
     /* 新しい1局の準備として残りターン数も200に戻す */
     if (turnsBox) {
