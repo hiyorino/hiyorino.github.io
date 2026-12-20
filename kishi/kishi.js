@@ -195,6 +195,7 @@ function rocketScan(x, y, dx, dy, pos) {
       if (p && p !== "自") found = true;
     } else {
       pos.push([nx, ny]);
+      if (p) break; // スクリーンの向こうの最初の1駒まで。2駒目以降には攻撃できない（2026-12-20 修正）
     }
 
     nx += dx;
