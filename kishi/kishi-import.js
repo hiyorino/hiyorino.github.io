@@ -235,6 +235,58 @@ function intersectionPos(x0, y0, x1, y1, i, j) {
   };
 }
 
+/* 格子を「原点 + 2つのセルベクトル」で表す（回転・伸縮つきの補正用）。
+   軸平行な場合は ox=x0, oy=y0, ux=(x1-x0)/7, uy=0, vx=0, vy=(y1-y0)/8
+   で、intersectionPos と同じ格子になる。 */
+function latticeFromCorners(x0, y0, x1, y1) {
+  return { ox: x0, oy: y0,
+           ux: (x1 - x0) / (IMPORT_COLS - 1), uy: 0,
+           vx: 0, vy: (y1 - y0) / (IMPORT_ROWS - 1) };
+}
+function latticePos(g, i, j) {
+  return { x: g.ox + i * g.ux + j * g.vx, y: g.oy + i * g.uy + j * g.vy };
+}
+function latticeCellSize(g) {
+  return { w: Math.sqrt(g.ux * g.ux + g.uy * g.uy),
+           h: Math.sqrt(g.vx * g.vx + g.vy * g.vy) };
+}
+/* 格子を盤面中心の周りで回転（deg 度）する。 */
+function latticeRotate(g, deg) {
+  var cx = g.ox + 3.5 * g.ux + 4 * g.vx;
+  var cy = g.oy + 3.5 * g.uy + 4 * g.vy;
+  var th = deg * Math.PI / 180, co = Math.cos(th), si = Math.sin(th);
+  function rot(px, py) {
+    var dx = px - cx, dy = py - cy;
+    return { x: cx + dx * co - dy * si, y: cy + dx * si + dy * co };
+  }
+  var o = rot(g.ox, g.oy);
+  var u = rot(g.ox + g.ux, g.oy + g.uy);
+  var v = rot(g.ox + g.vx, g.oy + g.vy);
+  return { ox: o.x, oy: o.y, ux: u.x - o.x, uy: u.y - o.y, vx: v.x - o.x, vy: v.y - o.y };
+}
+/* 格子を盤面中心の周りで伸縮する。sx・sy は横・縦の倍率（別々に探す）。
+   角のずれは横だけ・縦だけのことが多いので、一様な伸縮では直らない。 */
+function latticeScale(g, sx, sy) {
+  var cx = g.ox + 3.5 * g.ux + 4 * g.vx;
+  var cy = g.oy + 3.5 * g.uy + 4 * g.vy;
+  function sc(px, py) {
+    return { x: cx + (px - cx) * sx, y: cy + (py - cy) * sy };
+  }
+  var o = sc(g.ox, g.oy);
+  var u = sc(g.ox + g.ux, g.oy + g.uy);
+  var v = sc(g.ox + g.vx, g.oy + g.vy);
+  return { ox: o.x, oy: o.y, ux: u.x - o.x, uy: u.y - o.y, vx: v.x - o.x, vy: v.y - o.y };
+}
+function latticeRotateScale(g, deg, s) {
+  return latticeScale(latticeRotate(g, deg), s, s);
+}
+/* 格子の左上・右下の交点（マーカー表示用） */
+function latticeCorners(g) {
+  var tl = latticePos(g, 0, 0);
+  var br = latticePos(g, IMPORT_COLS - 1, IMPORT_ROWS - 1);
+  return { x0: tl.x, y0: tl.y, x1: br.x, y1: br.y };
+}
+
 /* 交点 (cx,cy) の周囲から、見本の切り出し範囲に相当する部分を
    TEMPLATE_W×TEMPLATE_H の特徴量配列にして返す（最近傍サンプリング） */
 function samplePatch(getPixel, cx, cy, cellW, cellH, box, sx, sy) {
@@ -287,7 +339,10 @@ function bestTemplateScore(getPixel, cx, cy, cellW, cellH, template, shifts) {
 }
 
 /* 駒あり・非自の交点を7種の見本と比較して種類を返す（分からなければ「？」） */
-function classifyPiece(getPixel, cx, cy, cellW, cellH) {
+/* スプライト照合の生スコアを返す。{scores, best, bestScore}。
+   scores は各種類の最良 NCC（2段目の広いずれ探しを含む）。
+   「？」の救済でスコアを再利用するため、classifyPiece と分離した。 */
+function classifyPieceScores(getPixel, cx, cy, cellW, cellH) {
   var scores = {};
   var best = "", bestScore = -1, t;
   for (t = 0; t < TEMPLATES.length; t++) {
@@ -306,13 +361,27 @@ function classifyPiece(getPixel, cx, cy, cellW, cellH) {
       if (scores[name] > bestScore) { bestScore = scores[name]; best = name; }
     }
   }
-  if (bestScore >= MATCH_THRESHOLD) return best;
-  /* 低スコアでも勝者がはっきりしていれば採用（小さい画像では全体にスコアが下がるため） */
-  var sorted = [];
-  for (var n2 in scores) sorted.push(scores[n2]);
-  sorted.sort(function (a, b) { return b - a; });
-  if (bestScore >= LOW_THRESHOLD && sorted.length > 1 && sorted[0] - sorted[1] >= MARGIN) return best;
+  return { scores: scores, best: best, bestScore: bestScore };
+}
+/* スコアの1位・2位とその差を返す（救済の勝者のはっきりさ判定用） */
+function topTwoGap(scores) {
+  var s1 = -1, s2 = -1;
+  for (var n in scores) {
+    if (scores[n] > s1) { s2 = s1; s1 = scores[n]; }
+    else if (scores[n] > s2) { s2 = scores[n]; }
+  }
+  return { best: s1, second: s2, gap: s1 - s2 };
+}
+/* スコアから駒名を決める（classifyPiece の判定部分）。
+   低スコアでも勝者がはっきりしていれば採用（小さい画像では全体にスコアが下がるため）。 */
+function decideSprite(pc) {
+  if (pc.bestScore >= MATCH_THRESHOLD) return pc.best;
+  var g = topTwoGap(pc.scores);
+  if (pc.bestScore >= LOW_THRESHOLD && g.gap >= MARGIN) return pc.best;
   return "？";
+}
+function classifyPiece(getPixel, cx, cy, cellW, cellH) {
+  return decideSprite(classifyPieceScores(getPixel, cx, cy, cellW, cellH));
 }
 
 /* 光る将の青い光。B-R>40 かつ G-R>25 のピクセルを青い光と数える。
@@ -345,14 +414,15 @@ function glowFraction(getPixel, cx, cy, radius) {
 /* 台座の漢字の探索に使う 44x44 のグレースケールパッチを1回だけ切り出す。
    中心は (cx, cy + 6*scale)。kanji.py の big_patch と同じ幾何。
    scale=1（フル解像度）では kanji.py と完全に一致する。 */
-function sampleKanjiBigPatch(getPixel, cx, cy, scale) {
+function sampleKanjiBigPatch(getPixel, cx, cy, scale, big) {
+  big = big || KANJI_BIG;
   var step = scale;
-  var x0 = Math.round(cx - (KANJI_BIG / 2) * step);
-  var y0 = Math.round(cy + KANJI_DY * step - (KANJI_BIG / 2) * step);
+  var x0 = Math.round(cx - (big / 2) * step);
+  var y0 = Math.round(cy + KANJI_DY * step - (big / 2) * step);
   var patch = [];
-  for (var j = 0; j < KANJI_BIG; j++) {
+  for (var j = 0; j < big; j++) {
     var row = [];
-    for (var i = 0; i < KANJI_BIG; i++) {
+    for (var i = 0; i < big; i++) {
       var px = getPixel(Math.round(x0 + i * step), Math.round(y0 + j * step));
       row.push(px ? (px[0] + px[1] + px[2]) / 3 : 0);
     }
@@ -381,10 +451,28 @@ function kanjiDot(v, tdata) {
    44x44 のパッチから 32x32 の窓を ±6px（2px刻み）の 7x7=49通り切り出し、
    7種×見本数のテンプレートと NCC で比較して最良を取る。
    { type, score, second, secondScore } を返す。kanji.py の classify と同じ。 */
+/* 漢字の広いずれ探し（救済用）。通常の ±6px に ±9px を加えた和集合で、
+   44x44 のパッチでは窓がはみ出すので 50x50 のパッチを使う。
+   和集合なので通常の照合のスコア以上になる（見逃しを減らす）。 */
+var KANJI_SHIFTS_WIDE = [-9, -6, -4, -3, -2, 0, 2, 3, 4, 6, 9];
+var KANJI_BIG_WIDE = 50;
+/* 「？」救済の漢字の採用基準（通常よりゆるいが、勝者の差は厳しめ）。
+   誤った駒にするより「？」のままの方がましなので、差の条件は緩めない。 */
+var RESCUE_KANJI_SCORE1 = 0.60, RESCUE_KANJI_GAP1 = 0.15;
+var RESCUE_KANJI_SCORE2 = 0.55, RESCUE_KANJI_GAP2 = 0.20;
+/* 「？」救済のスプライトの採用基準。スコアは低めだが勝者の差は厳しめ。 */
+var RESCUE_SPRITE_SCORE = 0.55, RESCUE_SPRITE_GAP = 0.15;
 function classifyKanji(getPixel, cx, cy, cellW, cellH) {
+  return classifyKanjiWith(getPixel, cx, cy, cellW, cellH, KANJI_SHIFTS, KANJI_BIG);
+}
+function classifyKanjiWide(getPixel, cx, cy, cellW, cellH) {
+  return classifyKanjiWith(getPixel, cx, cy, cellW, cellH, KANJI_SHIFTS_WIDE, KANJI_BIG_WIDE);
+}
+function classifyKanjiWith(getPixel, cx, cy, cellW, cellH, shifts, big) {
   var scale = cellW / KANJI_CELLW;
   if (!(scale > 0)) scale = 1;
-  var bp = sampleKanjiBigPatch(getPixel, cx, cy, scale);
+  var bp = sampleKanjiBigPatch(getPixel, cx, cy, scale, big);
+  var off = Math.round((big - KANJI_SIZE) / 2);
   var best = {};
   var t, r, a, b, j, i;
   for (t in KANJI_TEMPLATES) {
@@ -392,9 +480,9 @@ function classifyKanji(getPixel, cx, cy, cellW, cellH) {
     var refs = KANJI_TEMPLATES[t];
     for (r = 0; r < refs.length; r++) {
       var tmpl = refs[r];
-      for (a = 0; a < KANJI_SHIFTS.length; a++) {
-        for (b = 0; b < KANJI_SHIFTS.length; b++) {
-          var ox = 6 + KANJI_SHIFTS[b], oy = 6 + KANJI_SHIFTS[a];
+      for (a = 0; a < shifts.length; a++) {
+        for (b = 0; b < shifts.length; b++) {
+          var ox = off + shifts[b], oy = off + shifts[a];
           var flat = [];
           for (j = 0; j < KANJI_SIZE; j++) {
             for (i = 0; i < KANJI_SIZE; i++) {
@@ -423,11 +511,21 @@ function kanjiConfident(k) {
   return (k.score >= 0.7 && k.score - k.secondScore >= 0.15) ||
          (k.score >= 0.65 && k.score - k.secondScore >= 0.2);
 }
+/* 「？」救済の漢字の採用基準。通常よりスコアはゆるいが、
+   1位と2位の差は厳しめに保つ（誤判定より「？」の方がまし）。 */
+function kanjiRescueConfident(k) {
+  if (!k || !k.type) return false;
+  return (k.score >= RESCUE_KANJI_SCORE1 && k.score - k.secondScore >= RESCUE_KANJI_GAP1) ||
+         (k.score >= RESCUE_KANJI_SCORE2 && k.score - k.secondScore >= RESCUE_KANJI_GAP2);
+}
 
 /* 盤面全体を認識し、9行×8列の配列（"" / "自" / 7種の駒名 / "？"）を返す */
 function recognizeBoard(getPixel, x0, y0, x1, y1) {
-  var cellW = (x1 - x0) / (IMPORT_COLS - 1);
-  var cellH = (y1 - y0) / (IMPORT_ROWS - 1);
+  return recognizeBoardGeom(getPixel, latticeFromCorners(x0, y0, x1, y1));
+}
+function recognizeBoardGeom(getPixel, g) {
+  var cs = latticeCellSize(g);
+  var cellW = cs.w, cellH = cs.h;
   /* サンプル円の半径はマス幅の 30%（テスト画像 335px 幅では約12px）。
      端末サイズが違っても駒の大きさに追従する。 */
   var radius = Math.max(8, Math.round(Math.min(cellW, cellH) * 0.3));
@@ -435,7 +533,7 @@ function recognizeBoard(getPixel, x0, y0, x1, y1) {
   for (var j = 0; j < IMPORT_ROWS; j++) {
     var row = [];
     for (var i = 0; i < IMPORT_COLS; i++) {
-      var p = intersectionPos(x0, y0, x1, y1, i, j);
+      var p = latticePos(g, i, j);
       var d = classifyDisk(getPixel, p.x, p.y, radius);
       var piece = "";
       if (d === "自") {
@@ -446,7 +544,8 @@ function recognizeBoard(getPixel, x0, y0, x1, y1) {
         var glow = glowFraction(getPixel, p.x, p.y, radius);
         piece = (glow >= GLOW_JIANG_FRAC) ? "将" : "";
       } else {
-        var sp = classifyPiece(getPixel, p.x, p.y, cellW, cellH);
+        var pc = classifyPieceScores(getPixel, p.x, p.y, cellW, cellH);
+        var sp = decideSprite(pc);
         if (sp === "馬") {
           /* 砲と馬はスプライトだけでは区別できない（砲が馬になる）。
              台座の漢字で再判定し、砲と確信できれば砲にする。 */
@@ -459,8 +558,32 @@ function recognizeBoard(getPixel, x0, y0, x1, y1) {
           if (kanjiConfident(k2)) {
             piece = k2.type;
           } else {
-            var glow2 = glowFraction(getPixel, p.x, p.y, radius);
-            piece = (glow2 >= GLOW_JIANG_FRAC) ? "将" : "？";
+            /* 救済1：漢字を広いずれ（±9px）・低い基準で再判定する。
+               通常と広いのどちらかが基準を満たせば採用する（広い方の
+               スコアが高くても差が小さいことがあるので、スコアだけで
+               選ばない。両方満たす場合はスコアの高い方、種類が違う
+               場合は差の大きい方を取る）。 */
+            var k3 = classifyKanjiWide(getPixel, p.x, p.y, cellW, cellH);
+            var p2 = kanjiRescueConfident(k2), p3 = kanjiRescueConfident(k3);
+            var kb = null;
+            if (p2 && p3) {
+              if (k2.type === k3.type) kb = (k3.score >= k2.score) ? k3 : k2;
+              else kb = ((k3.score - k3.secondScore) >= (k2.score - k2.secondScore)) ? k3 : k2;
+            } else if (p2) kb = k2;
+            else if (p3) kb = k3;
+            if (kb) {
+              piece = kb.type;
+            } else {
+              /* 救済2：スプライトも低い基準で再判定する。
+                 勝者がはっきりしている場合のみ採用する。 */
+              var gap = topTwoGap(pc.scores);
+              if (pc.bestScore >= RESCUE_SPRITE_SCORE && gap.gap >= RESCUE_SPRITE_GAP) {
+                piece = pc.best;
+              } else {
+                var glow2 = glowFraction(getPixel, p.x, p.y, radius);
+                piece = (glow2 >= GLOW_JIANG_FRAC) ? "将" : "？";
+              }
+            }
           }
         } else {
           piece = sp;
@@ -480,21 +603,23 @@ function recognizeBoard(getPixel, x0, y0, x1, y1) {
    格子線の食いつきで角を補正する。格子線の中間部（駒がかからない場所）を
    サンプルし、暗い画素（＝線上）の割合が最大になる角位置を探す。
    格子線は画像そのものの幾何なので、ガイド由来の見本のような登録ずれが
-   なく、駒の数や位置にも依存しない。粗い探索（±15px を 5px 刻み）→
-   細かい探索（±3px）の座標降下法。補正は2つの角を同じだけ動かす
-   平行移動のみ（マスの大きさはタップのまま）。全体で約17評価・約1ms
-   なので認識時間はほぼ変わらない。
+   なく、駒の数や位置にも依存しない。平行移動（±15px）のあと、2つの角が
+   別方向にずれたときの回転（±1度）・伸縮（±3%）も座標降下法で探す。
+   全体で約52評価・約3ms なので認識時間はほぼ変わらない。
    スコアがはっきり改善しなければ元のタップ位置のままにする。 */
 var GRID_LINE_DARK = 140; /* 格子線とみなす明るさのしきい値（RGB平均） */
 function gridLineScore(getPixel, x0, y0, x1, y1) {
+  return gridLineScoreGeom(getPixel, latticeFromCorners(x0, y0, x1, y1));
+}
+function gridLineScoreGeom(getPixel, g) {
   var dark = 0, total = 0;
   var i, j, t, q;
   /* 縦線：各列の線分の中間部（交点から 35%〜66% の範囲。駒は交点付近に
      あるので中間部は線だけが見える）をサンプルする */
   for (i = 0; i < IMPORT_COLS; i++) {
     for (j = 0; j < IMPORT_ROWS - 1; j++) {
-      var a = intersectionPos(x0, y0, x1, y1, i, j);
-      var b = intersectionPos(x0, y0, x1, y1, i, j + 1);
+      var a = latticePos(g, i, j);
+      var b = latticePos(g, i, j + 1);
       for (t = 0.35; t <= 0.66; t += 0.05) {
         q = getPixel(Math.round(a.x + (b.x - a.x) * t), Math.round(a.y + (b.y - a.y) * t));
         if (!q) continue;
@@ -506,8 +631,8 @@ function gridLineScore(getPixel, x0, y0, x1, y1) {
   /* 横線：同じく線分の中間部をサンプルする */
   for (j = 0; j < IMPORT_ROWS; j++) {
     for (i = 0; i < IMPORT_COLS - 1; i++) {
-      var c = intersectionPos(x0, y0, x1, y1, i, j);
-      var d = intersectionPos(x0, y0, x1, y1, i + 1, j);
+      var c = latticePos(g, i, j);
+      var d = latticePos(g, i + 1, j);
       for (t = 0.35; t <= 0.66; t += 0.05) {
         q = getPixel(Math.round(c.x + (d.x - c.x) * t), Math.round(c.y + (d.y - c.y) * t));
         if (!q) continue;
@@ -519,37 +644,85 @@ function gridLineScore(getPixel, x0, y0, x1, y1) {
   return total ? dark / total : 0;
 }
 
-/* 角を自動補正する。{x0, y0, x1, y1, improved, score, initialScore} を返す。
-   improved が false のときは元の角のまま。 */
+/* 角を自動補正する。{x0, y0, x1, y1, geom, improved, score, initialScore} を返す。
+   improved が false のときは元の角のまま（geom は元の格子）。
+   1. 平行移動（従来通り） 2. 回転・伸縮（2つの角が別方向にずれたときの
+   回転・大きさの誤差を直す。盤面中心の周りで ±1度・±3% を座標降下法で探す）
+   3. 平行移動を細かい刻みでやり直す。全体で約52評価・約3ms。
+   スコアがはっきり改善しなければ元のタップ位置のままにする。 */
 function refineCorners(getPixel, x0, y0, x1, y1) {
-  var orig = { x0: x0, y0: y0, x1: x1, y1: y1, improved: false, score: 0, initialScore: 0 };
-  function scoreAt(tx, ty) {
-    return gridLineScore(getPixel, x0 + tx, y0 + ty, x1 + tx, y1 + ty);
-  }
-  var dx = 0, dy = 0;
-  var initial = scoreAt(0, 0);
+  var orig = { x0: x0, y0: y0, x1: x1, y1: y1, improved: false, score: 0, initialScore: 0, geom: latticeFromCorners(x0, y0, x1, y1) };
+  var g = orig.geom;
+  var initial = gridLineScoreGeom(getPixel, g);
   var best = initial;
-  /* 座標降下法：dx → dy の順に、粗い刻み（5px・±15まで）→細かい刻み（3px）で最適化 */
+  function translated(dx, dy) {
+    return { ox: g.ox + dx, oy: g.oy + dy, ux: g.ux, uy: g.uy, vx: g.vx, vy: g.vy };
+  }
+  /* 1. 平行移動：座標降下法、粗い刻み（5px・±15まで）→細かい刻み（3px） */
+  var dx = 0, dy = 0, s, deltas, curBest, curBestDx, curBestDy, d, sc;
   var steps = [[-15, -10, -5, 5, 10, 15], [-3, 3]];
-  for (var s = 0; s < steps.length; s++) {
-    var deltas = steps[s];
-    var curBest = best, curBestDx = dx, d, sc;
+  for (s = 0; s < steps.length; s++) {
+    deltas = steps[s];
+    curBest = best; curBestDx = dx;
     for (d = 0; d < deltas.length; d++) {
-      sc = scoreAt(dx + deltas[d], dy);
+      sc = gridLineScoreGeom(getPixel, translated(dx + deltas[d], dy));
       if (sc > curBest) { curBest = sc; curBestDx = dx + deltas[d]; }
     }
     dx = curBestDx; best = curBest;
-    curBest = best; var curBestDy = dy;
+    curBest = best; curBestDy = dy;
     for (d = 0; d < deltas.length; d++) {
-      sc = scoreAt(dx, dy + deltas[d]);
+      sc = gridLineScoreGeom(getPixel, translated(dx, dy + deltas[d]));
       if (sc > curBest) { curBest = sc; curBestDy = dy + deltas[d]; }
     }
     dy = curBestDy; best = curBest;
   }
+  g = translated(dx, dy);
+  /* 2. 回転・伸縮：盤面中心の周りで回転 ±1度・伸縮 ±3% を座標降下法で探す。
+     伸縮は横・縦を別々に探す（角のずれは横だけ・縦だけのことが多く、
+     一様な伸縮では直らないため）。10px の逆方向ずれは横約 2.6%・縦約 2.3%
+     の大きさの誤差になる。最大2周（改善がなければ途中で止める）。 */
+  var degs = [-1, -0.5, 0.5, 1];
+  var scales = [0.97, 0.98, 0.99, 1.01, 1.02, 1.03];
+  for (var pass = 0; pass < 2; pass++) {
+    var moved = false;
+    for (var di = 0; di < degs.length; di++) {
+      var gr = latticeRotate(g, degs[di]);
+      var sr = gridLineScoreGeom(getPixel, gr);
+      if (sr > best) { best = sr; g = gr; moved = true; }
+    }
+    for (var si = 0; si < scales.length; si++) {
+      var gsx = latticeScale(g, scales[si], 1);
+      var ssx = gridLineScoreGeom(getPixel, gsx);
+      if (ssx > best) { best = ssx; g = gsx; moved = true; }
+    }
+    for (var sj = 0; sj < scales.length; sj++) {
+      var gsy = latticeScale(g, 1, scales[sj]);
+      var ssy = gridLineScoreGeom(getPixel, gsy);
+      if (ssy > best) { best = ssy; g = gsy; moved = true; }
+    }
+    if (!moved) break;
+  }
+  /* 3. 回転・伸縮のあと、平行移動を細かい刻み（3px）でやり直す */
+  dx = 0; dy = 0;
+  curBest = best; curBestDx = dx;
+  for (d = 0; d < 2; d++) {
+    sc = gridLineScoreGeom(getPixel, translated(dx + [-3, 3][d], dy));
+    if (sc > curBest) { curBest = sc; curBestDx = dx + [-3, 3][d]; }
+  }
+  dx = curBestDx; best = curBest;
+  curBest = best; curBestDy = dy;
+  for (d = 0; d < 2; d++) {
+    sc = gridLineScoreGeom(getPixel, translated(dx, dy + [-3, 3][d]));
+    if (sc > curBest) { curBest = sc; curBestDy = dy + [-3, 3][d]; }
+  }
+  dy = curBestDy; best = curBest;
+  g = translated(dx, dy);
   orig.initialScore = initial;
   orig.score = best;
   if (best <= initial + 0.01) return orig; /* はっきり改善しなければ元のまま */
-  orig.x0 = x0 + dx; orig.y0 = y0 + dy; orig.x1 = x1 + dx; orig.y1 = y1 + dy;
+  var c = latticeCorners(g);
+  orig.x0 = c.x0; orig.y0 = c.y0; orig.x1 = c.x1; orig.y1 = c.y1;
+  orig.geom = g;
   orig.improved = true;
   return orig;
 }
@@ -1558,6 +1731,7 @@ if (typeof document !== "undefined") {
   var imgData = null;   /* アップロード画像の ImageData（原寸） */
   var cornerTL = null;  /* 左上の交点 {x, y}（画像座標） */
   var cornerBR = null;  /* 右下の交点 {x, y}（画像座標） */
+  var gridGeom = null;  /* 補正後の格子（回転・伸縮つき）。なければ角から作る */
   var grid = null;      /* 認識結果 9行×8列 */
 
   /* 結果グリッドのタップ循環：空→自→卒→士→象→砲→馬→車→将→空。
@@ -1610,19 +1784,21 @@ if (typeof document !== "undefined") {
   }
 
   function drawGridPreview() {
+    /* 補正後の格子があればそれを使い、なければ角から作る */
+    var g = gridGeom || latticeFromCorners(cornerTL.x, cornerTL.y, cornerBR.x, cornerBR.y);
     ctx.lineWidth = 1;
     ctx.strokeStyle = "rgba(0, 200, 255, 0.8)";
     for (var i = 0; i < IMPORT_COLS; i++) {
-      var p = intersectionPos(cornerTL.x, cornerTL.y, cornerBR.x, cornerBR.y, i, 0);
-      var q = intersectionPos(cornerTL.x, cornerTL.y, cornerBR.x, cornerBR.y, i, IMPORT_ROWS - 1);
+      var p = latticePos(g, i, 0);
+      var q = latticePos(g, i, IMPORT_ROWS - 1);
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
       ctx.lineTo(q.x, q.y);
       ctx.stroke();
     }
     for (var j = 0; j < IMPORT_ROWS; j++) {
-      var a = intersectionPos(cornerTL.x, cornerTL.y, cornerBR.x, cornerBR.y, 0, j);
-      var b = intersectionPos(cornerTL.x, cornerTL.y, cornerBR.x, cornerBR.y, IMPORT_COLS - 1, j);
+      var a = latticePos(g, 0, j);
+      var b = latticePos(g, IMPORT_COLS - 1, j);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -1632,7 +1808,7 @@ if (typeof document !== "undefined") {
     ctx.fillStyle = "rgba(0, 200, 255, 0.9)";
     for (var jj = 0; jj < IMPORT_ROWS; jj++) {
       for (var ii = 0; ii < IMPORT_COLS; ii++) {
-        var pt = intersectionPos(cornerTL.x, cornerTL.y, cornerBR.x, cornerBR.y, ii, jj);
+        var pt = latticePos(g, ii, jj);
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
         ctx.fill();
@@ -1643,6 +1819,7 @@ if (typeof document !== "undefined") {
   function resetCorners() {
     cornerTL = null;
     cornerBR = null;
+    gridGeom = null;
     grid = null;
     resultGridEl.innerHTML = "";
     resetBtn.disabled = true;
@@ -1731,14 +1908,16 @@ if (typeof document !== "undefined") {
     /* 認識は少し重いので、ステータス表示を先に描画してから実行する */
     setTimeout(function () {
       var px = pixelGetter(imgData);
-      /* 角タップのずれを自動で補正する（ずれが大きいほど効く） */
+      /* 角タップのずれを自動で補正する（ずれが大きいほど効く）。
+         回転・伸縮つきの格子は refined.geom に入っている。 */
       var refined = refineCorners(px, cornerTL.x, cornerTL.y, cornerBR.x, cornerBR.y);
+      gridGeom = refined.geom;
       if (refined.improved) {
         cornerTL = { x: refined.x0, y: refined.y0 };
         cornerBR = { x: refined.x1, y: refined.y1 };
         draw();
       }
-      grid = recognizeBoard(px, cornerTL.x, cornerTL.y, cornerBR.x, cornerBR.y);
+      grid = recognizeBoardGeom(px, refined.geom);
       renderResultGrid();
       /* 残りターン数も自動で読む。読めたら入力欄に入れる（手で直せる）。
          読めなければ今の入力値のままにする。 */
@@ -1799,6 +1978,20 @@ if (typeof module !== "undefined" && module.exports) {
     PIECE_ORDER: PIECE_ORDER,
     refineCorners: refineCorners,
     gridLineScore: gridLineScore,
+    gridLineScoreGeom: gridLineScoreGeom,
+    recognizeBoardGeom: recognizeBoardGeom,
+    latticeFromCorners: latticeFromCorners,
+    latticePos: latticePos,
+    latticeCellSize: latticeCellSize,
+    latticeRotateScale: latticeRotateScale,
+    latticeRotate: latticeRotate,
+    latticeScale: latticeScale,
+    latticeCorners: latticeCorners,
+    classifyPieceScores: classifyPieceScores,
+    decideSprite: decideSprite,
+    topTwoGap: topTwoGap,
+    classifyKanjiWide: classifyKanjiWide,
+    kanjiRescueConfident: kanjiRescueConfident,
     readRemainingTurns: readRemainingTurns,
     classifyTurnDigit: classifyTurnDigit,
     DIGIT_TEMPLATES: DIGIT_TEMPLATES
