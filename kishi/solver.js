@@ -52,6 +52,29 @@ const POINTS_PER_TURN = 10;
    場面が出た。よって Fix 3 は取り下げ、割引なしに戻す。遅延の問題は、深さ10の
    まま、ルートの2手目を疑って見る運用（毎手再計算）で対応する。 */
 const COUNT_BONUS = 3;
+/* 駒を減らす優先順位（2026-12-20 ひよりの指示：6局目）。
+   優先順位は「生き残り（ハードな制約）＞コマ減らし＞得点」。
+   生き残りは死のペナルティと次手詰みのペナルティで守る。
+   コマ減らしは「今すぐ取る」ボーナスと「車を取る」ボーナスで促す。
+   得点はその後（従来の score＋COUNT_BONUS）。
+   6局目で、車が取れる場面でソルバーが取らない手を出し、車を残したせいで
+   苦しくなった。車は30点に加え直交スライドの攻撃範囲が広く、自の逃げ場を
+   狭めるので、残すと危険。取れるなら今すぐ取る。
+   FIRST_CAPTURE_BONUS：ルートの1手目で駒を取るボーナス（評価のみ、表示
+   する得点には含めない）。今すぐ取るのは確実だが、遅らせた取りは敵が
+   予想通りに動くかどうかに依存する（実戦ではルートの2手目の一致は約4割）
+   ので、今取る方を優遇する。30点は安い駒（12点）より大きく、将（100点）
+   より小さい。遅らせた将（100点）には及ばないので、将を取るための良い
+   遅延（4局目158手）は残るが、遅らせた同格以下の取りは上回る。
+   ROOK_BONUS：1手目で車を取るボーナス（評価のみ、FIRST_CAPTURE_BONUS に
+   上乗せ）。車は30点だが、攻撃範囲が広く自の動きを制限する危険な駒なので、
+   取れる場面では最優先で処理する。即座の車は 30＋3＋30＋50＝113 で、
+   遅らせた将（100＋3＝103）を上回る。遅らせた車にはつけない（遅らせた
+   取りは敵の動きに依存して不確実で、「今すぐ取る」優先と衝突するため。
+   遅らせた車は30点として扱われ、それでも卒・士・象よりは優先される）。
+   剣気八方で1手目に車を消した場合もつく。 */
+const FIRST_CAPTURE_BONUS = 30;
+const ROOK_BONUS = 50;
 /* 備考（2026-12-20）：ひよりの要望「湧きまでの最大ターン数分かるなら、
    それよりあとの評価点数下げて欲しい」を受け、ルート内の spawnIn 手目（既定8）
    までの取りは満額、それよりあとの取りは評価で半額（SPAWN_DISCOUNT = 0.5）
@@ -313,6 +336,10 @@ function step(g, from, to, score, swordArmed) {
   }
   if (captured === "将") swordNext = true;
   const nCaptured = (captured ? 1 : 0) + (swordCleared ? swordCleared.length : 0);
+  /* この手で取った車の数（直接の取り＋剣気八方で消した車）。コマ減らしの
+     優先順位（2026-12-20）で車を優遇するため、評価に使う。 */
+  let nRook = captured === "車" ? 1 : 0;
+  if (swordCleared) for (const s of swordCleared) if (s.piece === "車") nRook++;
   /* 敵は取れるなら取る（2026-12-19 3局目で決着）。自が敵の攻撃範囲（ピンク）に
      入ったら、脅かされた駒がいても敵は逃げずに自を取る。だからこの危険判定を
      敵の応手より先に行う：ピンクに着地した手はここで死ぬ。砲がスライドで
@@ -320,16 +347,34 @@ function step(g, from, to, score, swordArmed) {
      rocketScanの範囲だけ）。剣気八方の手では消去後の盤面で判定する（十字の中の
      攻撃者は消えているので、残る攻撃者は十字の外のものだけ）。 */
   if (dangerSet(ng).has(k(to.x, to.y)))
-    return { board: ng, score: gained, captured: captured, enemy: null, dead: true, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured };
+    return { board: ng, score: gained, captured: captured, enemy: null, dead: true, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured, nRook: nRook };
   const resp = enemyResponse(ng);
-  if (!resp) return { board: ng, score: gained, captured: captured, enemy: null, dead: false, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured };
-  return { board: resp.board, score: gained, captured: captured, enemy: { piece: resp.piece, from: resp.from, to: resp.to }, dead: false, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured };
+  if (!resp) return { board: ng, score: gained, captured: captured, enemy: null, dead: false, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured, nRook: nRook };
+  return { board: resp.board, score: gained, captured: captured, enemy: { piece: resp.piece, from: resp.from, to: resp.to }, dead: false, sword: swordCleared, swordNext: swordNext, nCaptured: nCaptured, nRook: nRook };
 }
 
 function evaluate(st, deathPenalty) {
   let e = st.score + COUNT_BONUS * (st.capturedCount || 0);
+  /* コマ減らし最優先（2026-12-20 ひよりの指示）。
+     1手目で取る：今すぐ取るのは確実で、遅らせた取りは敵の動きに依存する。
+     1手目で車を取る：危険な駒なのでさらに上乗せ（車は最優先で処理）。
+     表示する得点（st.score）にはどちらも含めない。 */
+  if (st.firstCapture === 1) e += FIRST_CAPTURE_BONUS;
+  if (st.firstRook) e += ROOK_BONUS;
   if (st.dead) e -= deathPenalty;
-  else if (st.inDanger) e -= DANGER;
+  else {
+    if (st.inDanger) e -= DANGER;
+    /* 次手で詰む手を避ける（2026-12-20 ひよりの指示：生き残り最優先の制約）。
+       safeMoves === 0 は、敵の応手の後に自の安全な行き先が1つもない状態。
+       次の手番ではどの手を選んでもピンクに着地して死ぬ（動けない場合は
+       step で死扱いになる）ので、次手で死ぬのとほぼ同じ。
+       ペナルティは deathPenalty − POINTS_PER_TURN：次手で死ぬのは今死ぬ
+       より1手分だけまし（その1手で点を取る余地がある）という原理的な値。
+       残りターン数に連動するので、終盤ほど小さくなり、終盤の「点を取って
+       死ぬ」判断（死のペナルティのスケールと同じ考え方）と整合する。
+       死んだ状態には死のペナルティがすでについているので重ねない。 */
+    if (st.safeMoves === 0) e -= (deathPenalty - POINTS_PER_TURN);
+  }
   return e;
 }
 
@@ -360,7 +405,7 @@ function solve(inputBoard, options) {
   const d0 = dangerSet(g0);
   let beam = [{
     board: g0, score: 0, route: [], dead: false,
-    capturedCount: 0,
+    capturedCount: 0, firstRook: false,
     sword: sword0,
     inDanger: d0.has(k(self0.x, self0.y)),
     firstCapture: 0, safeMoves: safeMoveCount(g0)
@@ -378,6 +423,7 @@ function solve(inputBoard, options) {
           board: t.board,
           score: st.score + t.score,
           capturedCount: st.capturedCount + t.nCaptured,
+          firstRook: ply === 1 ? (t.nRook || 0) > 0 : !!st.firstRook,
           sword: t.swordNext,
           route: st.route.concat([{ move: { from: m.from, to: m.to }, captured: t.captured || null, enemy: t.enemy, score: st.score + t.score, dead: t.dead, sword: t.sword }]),
           dead: t.dead,
