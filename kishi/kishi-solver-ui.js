@@ -238,6 +238,18 @@ if (typeof document !== "undefined") {
     }, 200);
   }
 
+  /* 自動計算がオンのときは「計算」ボタンを隠す（押すことがないため）。
+     オフのときはチェックボックスの右に表示する。 */
+  function syncSolveBtn() {
+    if (solveBtn && autoSolveBox) {
+      solveBtn.style.display = autoSolveBox.checked ? "none" : "";
+    }
+  }
+  if (autoSolveBox) {
+    autoSolveBox.addEventListener("change", syncSolveBtn);
+    syncSolveBtn();
+  }
+
   applyBtn.addEventListener("click", function () {
     if (!lastResult || !lastResult.bestMove) return;
     const m = lastResult.bestMove;
@@ -255,7 +267,7 @@ if (typeof document !== "undefined") {
     syncBoardState();
     lastResult = null;
     applyBtn.disabled = true;
-    resultEl.textContent = "適用しました。もう一度「最適解を計算」を押すと次の手を出します。";
+    resultEl.textContent = "適用しました。もう一度「計算」を押すと次の手を出します。";
     /* 1手使ったので残りターン数を1減らす（1で止まる）。減らした数も記録する。 */
     if (turnsBox) {
       const t = Math.max(1, readTurns() - 1);

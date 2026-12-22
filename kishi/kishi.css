@@ -61,10 +61,96 @@ body {
   color: black;
 
   line-height: 1;
-  overflow: hidden;
 
+  /* overflow は隠さない。マス同士をつなぐ線（.cell::before / ::after）が
+     すき間まで伸びるため。駒の文字・ハイライトははみ出さないので問題ない。 */
   position: relative;
   z-index: 0;
+}
+
+/* マスとマスをつなぐ線（縦・横）。セルの中心を通り、すき間の真ん中まで伸ばす。
+   セルの上には線を出さないよう、中央は透明にしている（駒の文字と重ならない）。
+   色は金色系（#D9A404）で、暗い背景でも明るい背景でも見やすい。 */
+.cell::before,
+.cell::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* 横の線（左右のマスへつなぐ） */
+.cell::before {
+  left: calc(var(--gap) / -2);
+  right: calc(var(--gap) / -2);
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: linear-gradient(to right,
+    #D9A404 0,
+    #D9A404 calc(var(--gap) / 2),
+    transparent calc(var(--gap) / 2),
+    transparent calc(100% - var(--gap) / 2),
+    #D9A404 calc(100% - var(--gap) / 2),
+    #D9A404 100%);
+}
+
+/* 縦の線（上下のマスへつなぐ） */
+.cell::after {
+  top: calc(var(--gap) / -2);
+  bottom: calc(var(--gap) / -2);
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: linear-gradient(to bottom,
+    #D9A404 0,
+    #D9A404 calc(var(--gap) / 2),
+    transparent calc(var(--gap) / 2),
+    transparent calc(100% - var(--gap) / 2),
+    #D9A404 calc(100% - var(--gap) / 2),
+    #D9A404 100%);
+}
+
+/* 一番外側には線を出さない。端のセルは外側へ線を伸ばさない。
+   セルは y=1..9、x=1..8 の順に並ぶ（72マス）。左端は 8n+1、右端は 8n、
+   上端は 1〜8番目、下端は 65〜72番目。 */
+/* 左端の列（x=1）：横線を左へ出さない（右側だけ金色） */
+.cell:nth-child(8n+1)::before {
+  left: 0;
+  background: linear-gradient(to right,
+    transparent 0,
+    transparent calc(100% - var(--gap) / 2),
+    #D9A404 calc(100% - var(--gap) / 2),
+    #D9A404 100%);
+}
+
+/* 右端の列（x=8）：横線を右へ出さない（左側だけ金色） */
+.cell:nth-child(8n)::before {
+  right: 0;
+  background: linear-gradient(to right,
+    #D9A404 0,
+    #D9A404 calc(var(--gap) / 2),
+    transparent calc(var(--gap) / 2),
+    transparent 100%);
+}
+
+/* 上端の行（y=1）：縦線を上へ出さない（下側だけ金色） */
+.cell:nth-child(-n+8)::after {
+  top: 0;
+  background: linear-gradient(to bottom,
+    transparent 0,
+    transparent calc(100% - var(--gap) / 2),
+    #D9A404 calc(100% - var(--gap) / 2),
+    #D9A404 100%);
+}
+
+/* 下端の行（y=9）：縦線を下へ出さない（上側だけ金色） */
+.cell:nth-child(n+65)::after {
+  bottom: 0;
+  background: linear-gradient(to bottom,
+    #D9A404 0,
+    #D9A404 calc(var(--gap) / 2),
+    transparent calc(var(--gap) / 2),
+    transparent 100%);
 }
 
 /* ピンク（通常） */

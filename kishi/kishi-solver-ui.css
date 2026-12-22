@@ -34,20 +34,68 @@ body {
   touch-action: pan-y;
 }
 
-.solver-panel {
+/* ===== 下のメニュー全体を統一する（カード化） =====
+   ソルバーのパネルと盤面のパネルを同じ幅・同じ余白・同じカード
+   （背景・枠・角丸）にして、ばらけた見た目をまとめる。 */
+.solver-panel,
+.board-panel {
   max-width: 500px;
   margin: 12px auto;
-  padding: 0 2vw;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
 }
 
-.solver-panel button {
+/* 計算ボタン列はスクロール領域の外（盤面とスクロール領域の間）に置き、
+   スクロールしても動かない固定バーにする。 */
+.solver-buttons {
+  flex: none;
+  background: #1a1a1a;
+  padding: 8px 16px;
+  border-bottom: 1px solid #333;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ボタン列の中の「自動計算」チェックボックス（ボタンと横並びにする） */
+.solver-buttons .auto-solve {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* 下のメニューのボタンは全部同じ見た目にする */
+.solver-buttons button,
+.board-panel button {
   font-size: 16px;
-  padding: 8px 14px;
-  margin-right: 8px;
+  padding: 11px 16px;
+  min-height: 44px;
+  margin-right: 0;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: #eee;
+  color: black;
+  cursor: pointer;
 }
 
-.solver-panel button:disabled {
+.solver-buttons button:disabled,
+.board-panel button:disabled {
   opacity: 0.4;
+  cursor: default;
+}
+
+/* 主ボタン（計算）だけ目立たせる */
+#solve-btn {
+  background: gold;
+  border-color: #c90;
+  font-weight: bold;
 }
 
 .solver-result {
@@ -127,18 +175,13 @@ body {
   margin-left: 6px;
 }
 
-/* 盤面の保存・読み込み・クリア */
+/* 盤面の保存・読み込み・クリア（ボタン同士をゆとりをもって並べる。
+   カードの見た目は上の .solver-panel, .board-panel で統一済み） */
 .board-panel {
-  max-width: 500px;
-  margin: 12px auto;
-  padding: 0 2vw;
-}
-
-.board-panel button {
-  font-size: 17px;
-  padding: 12px 18px;
-  min-height: 44px;
-  margin-right: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
 }
 
 .board-status {
@@ -159,12 +202,57 @@ body {
 }
 
 @media (min-width: 1200px) {
-  .solver-panel {
-    padding: 0;
-  }
-
   .note {
     font-size: 15px;
+  }
+
+  /* PCでは下のメニューを大きく読みやすくする */
+  .solver-buttons button,
+  .board-panel button {
+    font-size: 18px;
+    padding: 13px 20px;
+  }
+
+  .auto-solve,
+  .costume-group,
+  .turns-input {
+    font-size: 16px;
+    margin-top: 14px;
+  }
+
+  .auto-solve input,
+  .costume-group input {
+    width: 22px;
+    height: 22px;
+  }
+
+  .costume-group label {
+    margin-right: 14px;
+  }
+
+  .costume-scores {
+    font-size: 15px;
+  }
+
+  .turns-input input {
+    font-size: 17px;
+    padding: 6px 8px;
+  }
+
+  .solver-result {
+    font-size: 16px;
+  }
+
+  .solver-note {
+    font-size: 14px;
+  }
+
+  .board-status {
+    font-size: 15px;
+  }
+
+  .board-panel {
+    gap: 14px;
   }
 }
 
@@ -174,8 +262,12 @@ body {
    PC：.note が基本 30px で、1200px以上の画面でだけ 15px になる
    決まりだったので、幅が1200px未満のPCでも大きくならないよう基本を小さくした。 */
 
-/* 下の説明文：基本 16px に（元は 30px） */
+/* 下の説明文：カードと同じ幅・余白でそろえる（基本 16px。元は 30px） */
 .note {
+  max-width: 500px;
+  margin: 12px auto;
+  padding: 0 16px 12px;
+  box-sizing: border-box;
   font-size: 16px;
 }
 
@@ -184,13 +276,6 @@ body {
   font-size: clamp(15px, 4.2vw, 18px);
   padding: 10px 14px;
   min-width: 48px;
-}
-
-/* ソルバーのボタン：指で押しやすい大きさに */
-.solver-panel button {
-  font-size: 17px;
-  padding: 12px 18px;
-  min-height: 44px;
 }
 
 /* 上の駒ボタン9個を1行に収める（スマホなど幅が狭い画面用）。
