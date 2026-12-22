@@ -1,0 +1,3285 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="商人放浪記の今開催中のイベント・次のイベント、無双イベント10種の開催履歴・次回予想と進行アイテムをフルで買う場合の元宝数、カテゴリ別のイベント一覧と各イベントのメモ、気になったことメモ、アップデート内容をまとめた非公式ファンメモ。" />
+<!-- 検索避けのおまじない：ページ全体を検索エンジンに載せない -->
+<meta name="robots" id="robotsMeta" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta property="og:title" content="ひよりのひみつのーと" />
+<link rel="icon" href="data:," />
+<title>ひよりのひみつのーと</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff2f6; --bg2:#ffdcec; --panel:#fffafd; --panel2:#ffffff;
+    --ink:#57384a; --muted:#9a7285; --line:#f3cddc;
+    --pine:#e2558a; --pine-deep:#b93a6e; --verm:#e14b7f; --verm-soft:#ffe0ec;
+    --gold:#e8a13a; --gold-soft:#fff0d6; --teal:#35b6a3;
+    --tape-pink:#ffc7dd; --tape-mint:#bdeadd; --tape-butter:#ffe3ae; --tape-lav:#ddd2f7;
+    --shadow:0 10px 24px rgba(226,85,138,.15);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#241722; --bg2:#33202f; --panel:#33202f; --panel2:#3d2738;
+      --ink:#f7e6ef; --muted:#c9a3b8; --line:#55334a;
+      --pine:#ff9ec4; --pine-deep:#4a1f38; --verm:#ff9d8a; --verm-soft:#4d2c33;
+      --gold:#f2c169; --gold-soft:#4a3a20; --teal:#6fd8c6;
+      --tape-pink:#7a4060; --tape-mint:#2f5a52; --tape-butter:#6e5626; --tape-lav:#4c3f73;
+      --shadow:0 10px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"M PLUS Rounded 1c",system-ui,sans-serif;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(var(--bg2) 2.4px, transparent 2.6px),
+      radial-gradient(var(--bg2) 2.4px, transparent 2.6px);
+    background-size:28px 28px;
+    background-position:0 0,14px 14px;
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  h1,h2,h3{font-family:"Zen Maru Gothic",sans-serif;line-height:1.35;margin:0}
+  a{color:var(--pine)}
+  a:focus-visible,button:focus-visible,select:focus-visible{
+    outline:3px solid var(--verm);outline-offset:2px;border-radius:8px;
+  }
+  button,select{min-height:40px;font:inherit}
+
+  /* ---------- hero ---------- */
+  header{padding:44px 0 8px;position:relative}
+  header::after{
+    content:"★";position:absolute;top:34px;right:6px;font-size:2.6rem;line-height:1;
+    color:var(--gold);opacity:.45;transform:rotate(14deg);pointer-events:none;
+  }
+  .game{font-size:.85rem;font-weight:800;letter-spacing:.3em;color:var(--verm);margin:0 0 10px}
+  .game::before{content:"♡ "}
+  .game::after{content:" ♡"}
+  h1{font-size:clamp(1.9rem,5.5vw,3.1rem);font-weight:900;letter-spacing:.02em}
+  h1 .thin{display:block;font-size:.52em;font-weight:700;color:var(--muted);margin-top:6px;letter-spacing:.14em}
+  .lede{max-width:44em;color:var(--muted);margin:18px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .meta span{
+    font-size:.82rem;font-weight:700;padding:5px 14px;border-radius:999px;
+    border:2px dashed var(--line);background:var(--panel);color:var(--muted);
+  }
+  .meta span b{color:var(--ink)}
+
+  .next{
+    margin-top:30px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
+    background:
+      radial-gradient(rgba(255,255,255,.28) 2.2px, transparent 2.5px) 0 0/24px 24px,
+      linear-gradient(120deg,#d94f83,#ef7ba6 55%,#f59e6c);
+    color:#fff;
+    display:grid;grid-template-columns:1.25fr 1fr;
+    border:3px solid #fff;
+    outline:2px dashed var(--line);outline-offset:4px;
+  }
+  @media (prefers-color-scheme: dark){
+    .next{
+      background:
+        radial-gradient(rgba(255,255,255,.16) 2.2px, transparent 2.5px) 0 0/24px 24px,
+        linear-gradient(120deg,#7c2d52,#a84570 55%,#b96a44);
+      border-color:var(--panel2);
+    }
+  }
+  .next-main{padding:28px 30px}
+  .next-label{font-size:.82rem;font-weight:800;letter-spacing:.28em;color:#fff3c9;margin:0}
+  .next-label::before{content:"♥ "}
+  .next-name{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(2rem,6vw,3rem);font-weight:900;margin:6px 0 2px}
+  .next-when{font-size:1.15rem;font-weight:700;margin:0}
+  .next-when b{color:#fff3c9;font-size:1.35em}
+  .next-note{color:#ffeef5;font-size:.92rem;margin:12px 0 0;max-width:34em}
+  .next-side{
+    padding:28px 30px;border-left:2px dashed rgba(255,255,255,.45);
+    display:flex;flex-direction:column;justify-content:center;gap:14px;
+    background:rgba(255,255,255,.14);
+  }
+  .next-side .row{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  .next-side .k{font-size:.82rem;color:#ffe3ee;font-weight:800;letter-spacing:.08em}
+  .next-side .v{font-weight:800;font-size:1.05rem;text-align:right}
+  .next-side .v small{display:block;font-weight:500;font-size:.8rem;color:#ffeef5}
+  @media (max-width:720px){
+    .next{grid-template-columns:1fr}
+    .next-side{border-left:none;border-top:2px dashed rgba(255,255,255,.45)}
+  }
+
+  /* ---------- sections ---------- */
+  section{margin-top:58px}
+  .sec-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  .sec-head h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:900}
+  .sec-head .no{
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:var(--verm);
+    background:var(--verm-soft);border:2px dashed var(--verm);border-radius:50%;
+    width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+    font-size:1.05rem;transform:rotate(-7deg);
+  }
+  .sec-sub{color:var(--muted);margin:0 0 22px;max-width:46em;font-size:.95rem}
+
+  /* washi tape */
+  .chart::before,.dist::before,.notes::before,.card::before,.page-card::before{
+    content:"";position:absolute;top:-13px;left:50%;width:92px;height:24px;
+    transform:translateX(-50%) rotate(-3deg);border-radius:3px;opacity:.9;
+    background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),
+      var(--tape,var(--tape-pink));
+    box-shadow:0 2px 5px rgba(87,56,74,.12);
+    pointer-events:none;
+  }
+
+  /* ---------- prediction window chart ---------- */
+  .chart{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:28px 22px 16px;box-shadow:var(--shadow);--tape:var(--tape-mint);
+  }
+  .chart-scale{position:relative;height:1.4em;margin-left:150px;font-size:.72rem;color:var(--muted);font-weight:800}
+  .chart-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .chart-rows{position:relative}
+  .today-line{
+    position:absolute;top:-4px;bottom:6px;width:0;border-left:2px dashed var(--verm);z-index:2;
+  }
+  .today-line::after{
+    content:"12/20 時点";position:absolute;top:-1.55em;left:50%;transform:translateX(-50%);
+    font-size:.7rem;font-weight:800;color:var(--verm);white-space:nowrap;
+    background:var(--verm-soft);border-radius:999px;padding:0 8px;
+  }
+  .crow{display:grid;grid-template-columns:150px 1fr;align-items:center;min-height:44px}
+  .crow + .crow{border-top:2px dotted var(--line)}
+  .crow .cname{font-weight:800;font-size:.95rem;padding-right:12px;line-height:1.35}
+  .crow .cname small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
+  .track{position:relative;height:26px}
+  .track::before{
+    content:"";position:absolute;left:0;right:0;top:50%;height:4px;transform:translateY(-50%);
+    background:var(--line);border-radius:4px;opacity:.7;
+  }
+  .window{
+    position:absolute;top:50%;transform:translateY(-50%);height:16px;border-radius:9px;
+    background:linear-gradient(90deg,var(--teal),#7fd8c0);min-width:12px;
+    border:2px solid #fff;box-shadow:0 2px 6px rgba(87,56,74,.15);
+  }
+  .window.hot{background:linear-gradient(90deg,var(--verm),#ffb37e)}
+  .avg-dot{
+    position:absolute;top:50%;width:17px;height:17px;border-radius:50%;
+    transform:translate(-50%,-50%);background:#fff7e0;
+    border:3px solid var(--gold);z-index:3;box-shadow:0 2px 5px rgba(87,56,74,.18);
+  }
+  .crow .cdate{grid-column:2;font-size:.8rem;color:var(--muted);margin:-6px 0 8px}
+  .crow .cdate b{color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.8rem;color:var(--muted);margin-top:12px}
+  .legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+  .legend .sw{width:26px;height:11px;border-radius:6px;background:linear-gradient(90deg,var(--teal),#7fd8c0);border:2px solid #fff}
+  .legend .dt{width:12px;height:12px;border-radius:50%;background:#fff7e0;border:3px solid var(--gold)}
+  @media (max-width:640px){
+    .chart{padding:38px 16px 12px}
+    .chart-scale{margin-left:0}
+    .crow{grid-template-columns:1fr;padding:8px 0 2px}
+    .crow .cdate{grid-column:1}
+    .today-line{display:none}
+  }
+
+  /* ---------- event cards ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+  .controls label{font-size:.85rem;font-weight:800;color:var(--muted)}
+  .controls select{
+    border:2px solid var(--line);border-radius:999px;background:var(--panel);
+    color:var(--ink);padding:6px 16px;font-weight:700;
+  }
+  .chip{
+    border:2px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:999px;padding:6px 18px;font-weight:800;cursor:pointer;font-size:.88rem;
+    transition:transform .15s ease,background .15s ease,color .15s ease;
+  }
+  .chip:hover{transform:translateY(-2px)}
+  .chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#4a1f38}}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px 18px}
+  .card{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:26px 22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+    transition:transform .18s ease;
+  }
+  .card:hover{transform:translateY(-3px) rotate(-.4deg)}
+  .card:nth-child(3n+2){--tape:var(--tape-mint)}
+  .card:nth-child(3n){--tape:var(--tape-butter)}
+  .card:nth-child(4n){--tape:var(--tape-lav)}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card h3{font-size:1.3rem;font-weight:900}
+  .card .target{color:var(--muted);font-size:.85rem;margin:2px 0 0}
+  .badge{
+    flex:none;font-size:.72rem;font-weight:800;letter-spacing:.08em;
+    padding:3px 12px;border-radius:999px;background:var(--verm);color:#fff;
+    transform:rotate(3deg);box-shadow:0 3px 8px rgba(225,75,127,.35);
+  }
+  .badge.new{background:var(--gold);color:#fff}
+  @media (prefers-color-scheme: dark){.badge{color:#4a1f38}.badge.new{color:#4a3410}}
+  .pred{
+    background:linear-gradient(135deg,var(--verm-soft),var(--gold-soft));
+    border:2px dashed var(--line);border-radius:18px;
+    padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .pred .k{font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:.06em}
+  .pred .v{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.35rem;text-align:right;line-height:1.25}
+  .pred .v small{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:.75rem;font-weight:500;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+  .stats div{background:var(--panel2);border:2px dotted var(--line);border-radius:16px;padding:8px 4px}
+  .stats .n{font-weight:800;font-size:1.05rem;line-height:1.3}
+  .stats .l{font-size:.7rem;color:var(--muted);font-weight:800;letter-spacing:.05em}
+  .history{font-size:.88rem;color:var(--muted)}
+  .history b{color:var(--ink)}
+  .history .dates{margin:0}
+  .history .gaps{margin:4px 0 0;font-size:.82rem}
+  .card .note{font-size:.83rem;color:var(--muted);border-top:2px dotted var(--line);padding-top:10px;margin:0}
+  .empty{color:var(--muted);padding:24px 0}
+
+  /* ---------- overall pattern ---------- */
+  .pattern{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:26px}
+  .pstat{
+    background:var(--panel);border:2px solid var(--line);border-radius:24px;
+    padding:20px 14px;text-align:center;box-shadow:var(--shadow);
+  }
+  .pstat:nth-child(odd){transform:rotate(-.8deg)}
+  .pstat:nth-child(even){transform:rotate(.8deg)}
+  .pstat .n{font-family:"Zen Maru Gothic",sans-serif;font-size:2rem;font-weight:900;line-height:1.15;color:var(--pine)}
+  .pstat .n small{font-size:.5em;color:var(--muted)}
+  .pstat .l{font-size:.8rem;color:var(--muted);font-weight:800;margin-top:4px}
+  .dist{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:28px 22px 20px;box-shadow:var(--shadow);--tape:var(--tape-butter);
+  }
+  .dist h3{font-size:1.05rem;margin-bottom:4px}
+  .dist p{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+  .drow{display:grid;grid-template-columns:64px 1fr 52px;align-items:center;gap:12px;min-height:34px;font-size:.88rem}
+  .drow .dl{font-weight:800;text-align:right}
+  .dbar{height:17px;border-radius:9px;background:linear-gradient(90deg,var(--pine),#ffb37e);min-width:6px;border:2px solid #fff}
+  .dbar.rare{background:var(--line)}
+  .drow .dc{color:var(--muted);font-weight:800}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin:0;padding:0;list-style:none}
+  .timeline::before{
+    content:"";position:absolute;left:86px;top:8px;bottom:8px;width:0;
+    border-left:3px dotted var(--line);
+  }
+  .timeline li{
+    position:relative;display:grid;grid-template-columns:72px 28px 1fr;align-items:center;
+    padding:7px 0;
+  }
+  .timeline .d{font-weight:800;font-size:.9rem;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .timeline .dot{
+    width:15px;height:15px;border-radius:50%;margin:0 auto;z-index:1;
+    background:#fff;border:4px solid var(--pine);
+  }
+  .timeline li:nth-child(3n+2) .dot{border-color:var(--teal)}
+  .timeline li:nth-child(3n) .dot{border-color:var(--gold)}
+  .timeline .e{font-weight:800}
+  .timeline .e small{color:var(--muted);font-weight:500;margin-left:8px}
+  .timeline .gap{
+    color:var(--pine-deep);background:var(--gold-soft);border-radius:999px;
+    font-weight:800;font-size:.78rem;margin-left:10px;padding:1px 9px;white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){.timeline .gap{color:var(--gold)}}
+  @media (max-width:480px){
+    .timeline::before{left:66px}
+    .timeline li{grid-template-columns:56px 24px 1fr}
+    .timeline .d{font-size:.8rem}
+  }
+
+  /* ---------- notes / footer ---------- */
+  .notes{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:30px 26px 22px;box-shadow:var(--shadow);--tape:var(--tape-lav);
+  }
+  .notes ul{margin:0;padding-left:1.3em}
+  .notes li{margin:8px 0}
+  .notes li::marker{content:"✦ ";color:var(--gold);font-size:.85em}
+  footer{margin-top:58px;border-top:2px dashed var(--line);padding-top:22px;color:var(--muted);font-size:.85rem}
+  footer p{margin:6px 0}
+
+  /* ---------- site nav / home ---------- */
+  .sitenav{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:20px 0 16px;border-bottom:2px dashed var(--line);
+  }
+  .sitename{
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.25rem;color:var(--ink);
+    text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:40px;
+  }
+  .sitename .seal{
+    display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+    border-radius:12px;background:linear-gradient(135deg,var(--pine),#ffb37e);color:#fff;
+    font-size:1rem;flex:none;transform:rotate(-7deg);
+    box-shadow:0 4px 10px rgba(226,85,138,.35);border:2px solid #fff;
+  }
+  .sitenav nav{display:flex;gap:6px;flex-wrap:wrap}
+  .sitenav nav a{
+    color:var(--muted);text-decoration:none;font-weight:800;font-size:.92rem;
+    padding:8px 16px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .sitenav nav a:hover{background:var(--panel);transform:translateY(-2px)}
+  .sitenav nav a[aria-current="page"]{background:var(--pine);color:#fff;box-shadow:0 4px 10px rgba(226,85,138,.3)}
+  @media (prefers-color-scheme: dark){.sitenav nav a[aria-current="page"]{color:#4a1f38}}
+  [hidden]{display:none !important}
+  .home-hero{padding:52px 0 8px;position:relative}
+  .home-hero::before{
+    content:"♡";position:absolute;top:36px;right:64px;font-size:3.2rem;line-height:1;
+    color:var(--pine);opacity:.4;transform:rotate(-12deg);pointer-events:none;
+  }
+  .home-hero::after{
+    content:"★";position:absolute;top:96px;right:8px;font-size:2rem;line-height:1;
+    color:var(--gold);opacity:.55;transform:rotate(16deg);pointer-events:none;
+  }
+  .home-hero h1{
+    font-size:clamp(2.1rem,6.5vw,3.4rem);
+    text-decoration:underline wavy var(--verm) 3px;
+    text-underline-offset:10px;
+  }
+  .page-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 18px;margin-top:14px}
+  .page-card{
+    position:relative;display:block;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:30px 24px 24px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .page-card:hover{border-color:var(--pine);transform:translateY(-3px) rotate(-.4deg)}
+  .page-card .cat{font-size:.78rem;font-weight:800;letter-spacing:.25em;color:var(--verm);margin:0 0 8px}
+  .page-card .cat::before{content:"♡ "}
+  .page-card h3{font-size:1.35rem;font-weight:900;margin-bottom:8px}
+  .page-card p{color:var(--muted);font-size:.92rem;margin:0}
+  .page-card .go{margin-top:16px;font-weight:800;color:var(--pine);font-size:.92rem}
+  /* ---------- home: now / next / forecast ---------- */
+  .now-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px;margin-top:14px}
+  @media (max-width:760px){.now-grid{grid-template-columns:1fr}}
+  .period-card{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:28px 24px 20px;box-shadow:var(--shadow);--tape:var(--tape-pink);
+  }
+  .period-card.next-card{--tape:var(--tape-mint);border-style:dashed}
+  .period-card::before{
+    content:"";position:absolute;top:-13px;left:50%;width:92px;height:24px;
+    transform:translateX(-50%) rotate(-3deg);border-radius:3px;opacity:.9;
+    background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),
+      var(--tape);
+    box-shadow:0 2px 5px rgba(87,56,74,.12);pointer-events:none;
+  }
+  .period-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .period-when{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.25rem}
+  .status{
+    flex:none;font-size:.75rem;font-weight:800;letter-spacing:.1em;padding:4px 14px;
+    border-radius:999px;background:var(--verm);color:#fff;transform:rotate(2deg);
+    box-shadow:0 3px 8px rgba(225,75,127,.35);
+  }
+  .status.soon{background:var(--teal);box-shadow:0 3px 8px rgba(53,182,163,.35)}
+  .status.done{background:var(--muted);box-shadow:none}
+  @media (prefers-color-scheme: dark){.status{color:#4a1f38}.status.soon{color:#123b35}.status.done{color:#241722}}
+  .period-card h3{font-size:.82rem;letter-spacing:.22em;color:var(--verm);margin:18px 0 6px}
+  .period-card h3:first-of-type{margin-top:14px}
+  .ev-list{list-style:none;margin:0;padding:0}
+  .ev-list li{font-weight:800;padding:3px 0 3px 1.2em;position:relative;line-height:1.55}
+  .ev-list li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:.85em;top:.4em}
+  .ev-list li small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
+  .banpu{display:flex;flex-wrap:wrap;gap:8px}
+  .banpu span{
+    font-size:.85rem;font-weight:800;padding:3px 14px;border-radius:999px;
+    background:var(--gold-soft);border:2px dashed var(--gold);color:var(--ink);
+  }
+  .unknown{color:var(--muted);margin:14px 0 4px}
+  .forecast3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 18px;margin-top:14px}
+  @media (max-width:860px){.forecast3{grid-template-columns:1fr}}
+  .f-card{
+    position:relative;display:block;background:var(--panel);border:2px solid var(--line);
+    border-radius:26px;padding:26px 22px 20px;box-shadow:var(--shadow);
+    text-decoration:none;color:var(--ink);transition:transform .18s ease,border-color .18s ease;
+  }
+  .f-card:hover{border-color:var(--pine);transform:translateY(-3px) rotate(-.4deg)}
+  .f-card::before{
+    content:"";position:absolute;top:-13px;left:50%;width:92px;height:24px;
+    transform:translateX(-50%) rotate(-3deg);border-radius:3px;opacity:.9;
+    background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),
+      var(--tape,var(--tape-butter));
+    box-shadow:0 2px 5px rgba(87,56,74,.12);pointer-events:none;
+  }
+  .f-card:nth-child(2){--tape:var(--tape-lav)}
+  .f-card:nth-child(3){--tape:var(--tape-mint)}
+  .f-rank{
+    display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
+    border-radius:50%;background:linear-gradient(135deg,var(--pine),#ffb37e);color:#fff;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:900;transform:rotate(-7deg);
+    border:2px solid #fff;box-shadow:0 4px 10px rgba(226,85,138,.3);
+  }
+  .f-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.45rem;margin:10px 0 0;line-height:1.3}
+  .f-target{color:var(--muted);font-size:.85rem;margin:2px 0 0}
+  .f-when{
+    margin-top:14px;background:linear-gradient(135deg,var(--verm-soft),var(--gold-soft));
+    border:2px dashed var(--line);border-radius:18px;padding:10px 16px;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.2rem;line-height:1.4;
+  }
+  .f-when small{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:500;
+    font-size:.8rem;color:var(--muted);margin-top:2px}
+  .f-note{color:var(--muted);font-size:.85rem;margin:12px 0 0}
+  .crumb{margin:26px 0 0;font-size:.88rem;font-weight:800}
+  .crumb a{color:var(--muted);text-decoration:none;padding:8px 4px;display:inline-block}
+  .crumb a:hover{color:var(--pine)}
+  /* ---------- compact layout ---------- */
+  .wrap{padding-bottom:48px}
+  .sitenav{padding:12px 0 10px}
+  section{margin-top:40px}
+  .sec-sub{margin-bottom:16px;line-height:1.6}
+
+  /* home: hero */
+  .home-hero{padding:24px 0 2px}
+  .home-hero::before{top:16px;right:52px;font-size:2.2rem}
+  .home-hero::after{top:56px;font-size:1.4rem}
+  .home-hero .game{margin-bottom:6px;font-size:.78rem}
+  .home-hero h1{font-size:clamp(1.55rem,5vw,2.35rem);text-underline-offset:7px}
+  .home-hero .lede{margin-top:10px;font-size:.92rem;line-height:1.6}
+  .home-hero .meta{margin-top:12px;gap:6px}
+  .home-hero .meta span{font-size:.78rem;padding:2px 11px}
+
+  /* home: sections */
+  #view-home section{margin-top:26px}
+  #view-home .sec-head{margin-bottom:2px}
+  #view-home .sec-head h2{font-size:1.18rem}
+  #view-home .sec-sub{font-size:.85rem;margin-bottom:4px;line-height:1.55}
+
+  /* home: now / next period cards */
+  .now-grid{gap:20px 14px;margin-top:16px}
+  .period-card{padding:16px 18px 13px;border-radius:20px}
+  .period-card::before,.f-card::before{width:64px;height:18px;top:-9px}
+  .period-when{font-size:1.08rem}
+  .status{font-size:.7rem;padding:2px 11px}
+  .period-card h3{font-size:.72rem;letter-spacing:.18em;margin:11px 0 3px}
+  .period-card h3:first-of-type{margin-top:9px}
+  .ev-list{display:block}
+  .ev-list li{display:block;font-size:.96rem;padding:1px 0 1px 1.05em;line-height:1.5}
+  .ev-list li::before{top:.32em}
+  .ev-list li small{display:inline;margin-left:6px;font-size:.76rem}
+  .banpu{gap:6px}
+  .banpu span{font-size:.8rem;padding:1px 11px}
+  .unknown{margin:10px 0 2px;font-size:.9rem}
+
+  /* home: forecast 3 as compact rows */
+  .forecast3{gap:20px 14px;margin-top:16px}
+  .f-card{
+    display:grid;grid-template-columns:34px 1fr;column-gap:10px;row-gap:7px;
+    align-items:center;padding:15px 16px 13px;border-radius:20px;
+  }
+  .f-rank{width:30px;height:30px;font-size:.95rem}
+  .f-main{min-width:0}
+  .f-name{display:block;font-size:1.18rem;margin:0;line-height:1.25}
+  .f-target{display:block;font-size:.78rem;margin:0;line-height:1.4}
+  .f-when{
+    grid-column:1/-1;margin-top:0;padding:6px 12px;border-radius:13px;
+    font-size:1.05rem;line-height:1.35;text-align:center;
+  }
+  .f-sub{grid-column:1/-1;color:var(--muted);font-size:.79rem;line-height:1.5;margin:0}
+  @media (max-width:860px){
+    .forecast3{grid-template-columns:1fr;gap:16px}
+    .f-card{grid-template-columns:30px 1fr auto;padding:13px 15px 11px}
+    .f-when{grid-column:auto;white-space:nowrap}
+    .f-sub{grid-column:2/-1}
+  }
+  @media (max-width:420px){
+    .f-name{font-size:1.08rem}
+    .f-when{font-size:.96rem;padding:5px 9px}
+  }
+
+  /* home: page list */
+  .page-list{gap:20px 14px;margin-top:16px}
+  .page-card{padding:20px 20px 16px;border-radius:20px}
+  .page-card .cat{margin-bottom:4px}
+  .page-card h3{font-size:1.18rem;margin-bottom:4px}
+  .page-card p{font-size:.88rem;line-height:1.6}
+  .page-card .go{margin-top:8px}
+  footer{margin-top:36px;padding-top:16px}
+
+  /* musou page: tighter cards and rows */
+  header{padding:26px 0 4px}
+  header .lede{margin-top:10px;line-height:1.6}
+  header .meta{margin-top:12px}
+  .next{margin-top:20px}
+  .next-main,.next-side{padding:20px 24px}
+  .next-name{font-size:clamp(1.7rem,5vw,2.4rem)}
+  .next-note{margin-top:8px;line-height:1.6}
+  .next-side{gap:9px}
+  .chart{padding:24px 18px 12px}
+  .crow{min-height:38px}
+  .crow .cdate{font-size:.76rem;margin:-4px 0 5px}
+  .legend{margin-top:8px}
+  .controls{margin-bottom:16px}
+  .cards{gap:20px 14px}
+  .card{padding:19px 18px 15px;gap:9px;border-radius:20px;line-height:1.6}
+  .card h3{font-size:1.16rem}
+  .card .target{font-size:.8rem}
+  .pred{padding:8px 13px;border-radius:14px}
+  .pred .v{font-size:1.16rem}
+  .stats div{padding:5px 3px;border-radius:12px}
+  .stats .n{font-size:.98rem}
+  .history{font-size:.83rem;line-height:1.55}
+  .history .gaps{margin-top:2px;font-size:.79rem}
+  .card .note{font-size:.8rem;padding-top:8px;line-height:1.55}
+  .pattern{gap:12px;margin-bottom:20px}
+  .pstat{padding:14px 10px;border-radius:18px}
+  .pstat .n{font-size:1.6rem}
+  .dist{padding:22px 18px 14px}
+  .dist p{margin-bottom:10px;line-height:1.6}
+  .drow{min-height:28px}
+  .timeline li{padding:4px 0}
+  .notes{padding:24px 22px 15px;line-height:1.65}
+  .notes li{margin:5px 0}
+  @media (max-width:640px){
+    .chart{padding:32px 14px 10px}
+    .crow{padding:5px 0 1px}
+    /* phone: one-row nav, smaller hero, inline event names */
+    .wrap{padding:0 14px 40px}
+    .sitenav{flex-wrap:nowrap;gap:8px;padding:10px 0 8px}
+    .sitename{font-size:1rem;gap:7px;min-height:36px;white-space:nowrap}
+    .sitename .seal{width:30px;height:30px;font-size:.85rem;border-radius:10px}
+    .sitenav nav{flex-wrap:nowrap;gap:2px}
+    .sitenav nav a{font-size:.84rem;padding:6px 9px;min-height:36px;white-space:nowrap}
+    .home-hero{padding:16px 0 0}
+    .home-hero::before{top:8px;right:40px;font-size:1.7rem}
+    .home-hero::after{top:40px;font-size:1.1rem}
+    .home-hero .game{font-size:.7rem;letter-spacing:.22em;margin-bottom:4px}
+    .home-hero h1{font-size:1.42rem}
+    .home-hero .lede{font-size:.86rem;margin-top:8px}
+    .meta{gap:5px}
+    .meta span{font-size:.74rem;padding:1px 9px}
+    .home-hero .meta{margin-top:9px}
+    #view-home section{margin-top:20px}
+    #view-home .sec-head h2{font-size:1.08rem}
+    #view-home .sec-sub{font-size:.8rem}
+    .now-grid,.forecast3{margin-top:14px}
+    .period-card{padding:14px 15px 11px}
+    .period-card h3{margin:8px 0 2px}
+    .period-card h3:first-of-type{margin-top:7px}
+    .ev-list{display:block;line-height:1.55}
+    .ev-list li{display:block;padding:1px 0 1px 1.05em;font-size:.93rem}
+    .ev-list li::before{position:absolute;left:0;top:.32em;margin-right:0}
+    .ev-list li + li{margin-left:0}
+    .f-sub{font-size:.76rem}
+    header{padding:18px 0 2px}
+    header .game{margin-bottom:6px;font-size:.78rem}
+    header h1{font-size:1.65rem}
+    header .lede{font-size:.88rem;margin-top:8px}
+    header .meta{margin-top:10px}
+    .crumb{margin-top:14px}
+    .next-main,.next-side{padding:16px 18px}
+    section{margin-top:32px}
+    .sec-head h2{font-size:1.2rem}
+    .sec-head .no{width:36px;height:36px;font-size:.92rem}
+    .sec-sub{font-size:.86rem;margin-bottom:12px}
+  }
+
+
+  /* ---------- event detail pages ---------- */
+  .card-link{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:auto;
+    font-weight:800;font-size:.88rem;color:var(--pine);text-decoration:none;
+    background:var(--verm-soft);border:2px dashed var(--line);border-radius:999px;padding:5px 15px;
+    transition:transform .15s ease;
+  }
+  .card-link:hover{transform:translateY(-2px)}
+  .detail-hero{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:30px 26px 24px;box-shadow:var(--shadow);margin-top:18px;--tape:var(--tape-pink);
+  }
+  .detail-hero::before{
+    content:"";position:absolute;top:-13px;left:50%;width:92px;height:24px;
+    transform:translateX(-50%) rotate(-3deg);border-radius:3px;opacity:.9;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),var(--tape);
+    box-shadow:0 2px 5px rgba(87,56,74,.12);pointer-events:none;
+  }
+  .detail-hero h1{font-size:clamp(1.7rem,5vw,2.5rem)}
+  .detail-hero .target{color:var(--muted);font-weight:700;margin:6px 0 0}
+  .cost-big{
+    margin-top:18px;background:linear-gradient(135deg,var(--verm-soft),var(--gold-soft));
+    border:2px dashed var(--line);border-radius:20px;padding:18px 20px;text-align:center;
+  }
+  .cost-big .k{font-size:.8rem;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+  .cost-big .v{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.25;color:var(--pine-deep)}
+  @media (prefers-color-scheme: dark){.cost-big .v{color:var(--pine)}}
+  .cost-big .v small{font-size:.45em}
+  .cost-big .sub{color:var(--muted);font-size:.88rem;margin:2px 0 0}
+  .pack-rows{margin-top:8px}
+  .pack-row{
+    display:grid;grid-template-columns:1fr auto auto;gap:6px 16px;align-items:baseline;
+    padding:10px 4px;border-bottom:2px dotted var(--line);font-size:.94rem;
+  }
+  .pack-row .pn{font-weight:800}
+  .pack-row .pn small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+  .pack-row .pp{color:var(--muted);font-weight:700;white-space:nowrap}
+  .pack-row .pt{font-weight:900;white-space:nowrap;text-align:right}
+  .pack-total{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 2px;font-weight:900}
+  .other-events{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .other-events a{
+    font-weight:800;font-size:.88rem;text-decoration:none;color:var(--muted);
+    background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 15px;
+    transition:transform .15s ease,color .15s ease;
+  }
+  .other-events a:hover{transform:translateY(-2px);color:var(--pine)}
+  .other-events a[aria-current="page"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){.other-events a[aria-current="page"]{color:#4a1f38}}
+  @media (max-width:640px){
+    .detail-hero{padding:22px 17px 18px}
+    .pack-row{grid-template-columns:1fr auto}
+    .pack-row .pp{grid-column:1}
+    .pack-row .pt{grid-row:1;grid-column:2}
+  }
+
+  /* ---------- event name links ---------- */
+  .ev-link{
+    color:inherit;text-decoration:underline dotted var(--pine) 2px;
+    text-underline-offset:4px;border-radius:6px;
+    transition:color .15s ease;
+  }
+  .ev-link:hover{color:var(--pine)}
+  .next .ev-link{text-decoration-color:rgba(255,255,255,.75)}
+  .next .ev-link:hover{color:#fff3c9}
+  .crow .cname .ev-link,.card h3 .ev-link,.timeline .e .ev-link,.ev-list .ev-link{display:inline-block;padding:2px 0}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .card,.page-card,.chip,.sitenav nav a,.f-card,.card-link,.other-events a,.ev-link{transition:none}
+    .card:hover,.page-card:hover,.chip:hover,.sitenav nav a:hover,.f-card:hover,.card-link:hover,.other-events a:hover{transform:none}
+  }
+
+  /* ---------- 海と空と砂浜テーマ ---------- */
+  :root{
+    --bg:#d9f2f7; --bg2:#a8dcff; --panel:#fffef9; --panel2:#eef8f7;
+    --ink:#123f52; --muted:#527b8a; --line:#b7dde6;
+    --pine:#0b7f96; --pine-deep:#075a6e; --verm:#e85d3f; --verm-soft:#ffe9e0;
+    --gold:#d9901f; --gold-soft:#fff1cf; --teal:#0a9a8a;
+    --tape-pink:#ffb3a0; --tape-mint:#9fe8d8; --tape-butter:#ffd98a; --tape-lav:#a8dcff;
+    --shadow:0 10px 24px rgba(11,110,140,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a2c3d; --bg2:#10455c; --panel:#11394d; --panel2:#16455c;
+      --ink:#eafcff; --muted:#a8cfd8; --line:#286174;
+      --pine:#6fd8ea; --pine-deep:#c9f2fa; --verm:#ffb08a; --verm-soft:#4d3428;
+      --gold:#ffc65c; --gold-soft:#4a3a1c; --teal:#5fe0cf;
+      --tape-pink:#8a5040; --tape-mint:#1f6a5c; --tape-butter:#7a5c1e; --tape-lav:#2c5a7a;
+      --shadow:0 10px 24px rgba(0,0,0,.4);
+    }
+  }
+  body{
+    position:relative;overflow-x:clip;
+    background-image:
+      radial-gradient(rgba(255,255,255,.65) 2.2px, transparent 2.5px),
+      radial-gradient(rgba(255,255,255,.65) 2.2px, transparent 2.5px),
+      linear-gradient(180deg,#8fd4ef 0,#cdeef5 320px,#e2f6ef 52%,#fdeed0 100%);
+    background-size:28px 28px,28px 28px,auto;
+    background-position:0 0,14px 14px,0 0;
+    background-repeat:repeat,repeat,no-repeat;
+  }
+  @media (prefers-color-scheme: dark){
+    body{
+      background-image:
+        radial-gradient(rgba(255,255,255,.12) 2.2px, transparent 2.5px),
+        radial-gradient(rgba(255,255,255,.12) 2.2px, transparent 2.5px),
+        linear-gradient(180deg,#0d3d56 0,#0a2c3d 320px,#0b3342 52%,#3d3220 100%);
+    }
+  }
+  /* 空：太陽・雲・かもめ・波 */
+  body::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:350px;z-index:0;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 350' preserveAspectRatio='xMaxYMin slice'%3E%3Cg stroke='%23f2a93b' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M1120 10v18M1120 112v18M1050 70h18M1172 70h18M1070 20l13 13M1157 107l13 13M1170 20l-13 13M1083 107l-13 13'/%3E%3C/g%3E%3Ccircle cx='1120' cy='70' r='34' fill='%23ffd166' stroke='%23f2a93b' stroke-width='5'/%3E%3Cg fill='%23ffffff'%3E%3Cg opacity='.92'%3E%3Ccircle cx='150' cy='66' r='26'/%3E%3Ccircle cx='184' cy='50' r='34'/%3E%3Ccircle cx='220' cy='66' r='26'/%3E%3Crect x='124' y='62' width='122' height='27' rx='13'/%3E%3C/g%3E%3Cg opacity='.9'%3E%3Ccircle cx='660' cy='54' r='20'/%3E%3Ccircle cx='687' cy='41' r='27'/%3E%3Ccircle cx='715' cy='54' r='20'/%3E%3Crect x='640' y='50' width='95' height='22' rx='11'/%3E%3C/g%3E%3Cg opacity='.8'%3E%3Ccircle cx='806' cy='196' r='16'/%3E%3Ccircle cx='829' cy='184' r='21'/%3E%3Ccircle cx='853' cy='196' r='16'/%3E%3Crect x='790' y='192' width='79' height='18' rx='9'/%3E%3C/g%3E%3Cg opacity='.72'%3E%3Ccircle cx='430' cy='106' r='15'/%3E%3Ccircle cx='451' cy='95' r='20'/%3E%3Ccircle cx='473' cy='106' r='15'/%3E%3Crect x='415' y='102' width='73' height='17' rx='8'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%232b7a96' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M330 78q16-15 32 0q16-15 32 0'/%3E%3Cpath d='M120 176q11-10 22 0q11-10 22 0'/%3E%3C/g%3E%3Cpath d='M0 308q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v42H0Z' fill='%2357c4c9' opacity='.34'/%3E%3Cpath d='M0 332q75-20 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v18H0Z' fill='%232ea8b8' opacity='.3'/%3E%3C/svg%3E") top right/cover no-repeat;
+  }
+  /* 砂浜：ページ下部の砂と貝・ヒトデ */
+  body::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 170' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 52q150-34 300-8t300 4 300-14 300 10v126H0Z' fill='%23f7e0ae'/%3E%3Cpath d='M0 52q150-34 300-8t300 4 300-14 300 10' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' opacity='.85'/%3E%3Cg fill='%23e0b96e'%3E%3Ccircle cx='140' cy='118' r='4'/%3E%3Ccircle cx='330' cy='140' r='3.4'/%3E%3Ccircle cx='560' cy='112' r='4'/%3E%3Ccircle cx='790' cy='142' r='3.4'/%3E%3Ccircle cx='1010' cy='116' r='4'/%3E%3Ccircle cx='660' cy='148' r='3'/%3E%3C/g%3E%3Cpath d='M935 92l7 16 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2Z' fill='%23ffb36b' stroke='%23ef8f4b' stroke-width='3' stroke-linejoin='round'/%3E%3Cg%3E%3Cpath d='M212 128 196 112q2-16 16-17 14 1 16 17Z' fill='%23ffd9c4' stroke='%23ef8f6b' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M212 128v-30M212 128l-11-27M212 128l11-27' stroke='%23ef8f6b' stroke-width='2.4' fill='none' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") bottom right/cover no-repeat;
+  }
+  @media (prefers-color-scheme: dark){
+    body::before{opacity:.5}
+    body::after{opacity:.42}
+  }
+  .wrap{position:relative;z-index:1;padding-bottom:120px}
+
+  .game{color:var(--verm)}
+  .game::before{content:"～ "}
+  .game::after{content:" ～"}
+  .page-card .cat::before{content:"～ "}
+  .next-label::before{content:"☀ "}
+  .home-hero h1{text-decoration-color:var(--teal);line-height:1.6}
+  .sitename .seal{background:linear-gradient(150deg,#57b8dd,#0b8fb0 60%,#2ec4b6)}
+  .sitename .seal svg{width:25px;height:25px;display:block}
+  .f-rank{background:linear-gradient(140deg,#ffb36b,#ff8a70)}
+  .badge.new{color:#6b4300}
+  @media (prefers-color-scheme: dark){
+    .badge{color:#5a2413}.badge.new{color:#4a3410}
+    .status{color:#5a2413}.status.soon{color:#0b2e3d}
+    .chip[aria-pressed="true"]{color:#0b2e3d}
+    .sitenav nav a[aria-current="page"]{color:#0b2e3d}
+    .other-events a[aria-current="page"]{color:#0b2e3d}
+  }
+  .meta span{background:rgba(255,254,249,.82)}
+  @media (prefers-color-scheme: dark){.meta span{background:rgba(17,57,77,.82)}}
+  .card-link{background:#dff3f7;color:var(--pine-deep)}
+  @media (prefers-color-scheme: dark){.card-link{background:#16455c}}
+  .pred,.f-when{background:linear-gradient(135deg,#dff3f7,var(--gold-soft))}
+  @media (prefers-color-scheme: dark){.pred,.f-when{background:linear-gradient(135deg,#16455c,var(--gold-soft))}}
+  .cost-big{background:linear-gradient(135deg,#dff3f7,var(--gold-soft))}
+  @media (prefers-color-scheme: dark){.cost-big{background:linear-gradient(135deg,#16455c,var(--gold-soft))}}
+  footer{border-top-color:rgba(11,127,150,.35)}
+
+  /* かもめの飾り */
+  .home-hero::before,header::after{content:none}
+  .home-hero::after{
+    content:"✦";top:78px;right:170px;font-size:1.5rem;color:var(--gold);opacity:.8;
+  }
+  header::after{top:20px;right:120px;transform:none}
+  @media (max-width:640px){
+    body::before{height:344px;background-position:top 46px right}
+    .home-hero::after{display:none}
+  }
+
+  /* 海のバナー */
+  .next{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 92% 0%, rgba(255,209,102,.85) 0 52px, rgba(255,209,102,0) 96px),
+      radial-gradient(rgba(255,255,255,.3) 2.2px, transparent 2.5px) 0 0/24px 24px,
+      linear-gradient(115deg,#0b7f96 0%,#17a8b8 55%,#2ec4a3 115%);
+  }
+  @media (prefers-color-scheme: dark){
+    .next{
+      background:
+        radial-gradient(circle at 92% 0%, rgba(255,198,92,.5) 0 52px, rgba(255,198,92,0) 96px),
+        radial-gradient(rgba(255,255,255,.16) 2.2px, transparent 2.5px) 0 0/24px 24px,
+        linear-gradient(115deg,#0a5a6e 0%,#0f7a8a 55%,#1d8a72 115%);
+    }
+  }
+  .next::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:44px;opacity:.5;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22q37-16 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0v22H0Z' fill='%23ffffff' opacity='.55'/%3E%3Cpath d='M0 34q37-14 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0v10H0Z' fill='%23f7e0ae' opacity='.8'/%3E%3C/svg%3E") bottom center/100% 100% no-repeat;
+  }
+  .next-main,.next-side{position:relative;z-index:1}
+
+  /* 見出しマーク：太陽・波・貝・パラソル・ヒトデ */
+  .sec-head .no{
+    width:48px;height:48px;background:#fff;border:2px solid var(--line);
+    box-shadow:0 4px 10px rgba(11,110,140,.18);
+  }
+  .sec-head .no svg{width:34px;height:34px;display:block}
+  .sec-head .no.m-sun{background:#fff3cf;border-color:#ffd166;transform:rotate(-6deg)}
+  .sec-head .no.m-wave{background:#dff4fb;border-color:#7fd0e8;transform:rotate(5deg)}
+  .sec-head .no.m-shell{background:#ffe9e2;border-color:#ffb59d;transform:rotate(-6deg)}
+  .sec-head .no.m-umbrella{background:#fff1cf;border-color:#ffc65c;transform:rotate(6deg)}
+  .sec-head .no.m-star{background:#ffe9d6;border-color:#ffb37e;transform:rotate(-6deg)}
+  @media (prefers-color-scheme: dark){
+    .sec-head .no.m-sun{background:#4a3f1c}
+    .sec-head .no.m-wave{background:#17394d}
+    .sec-head .no.m-shell{background:#4d2c22}
+    .sec-head .no.m-umbrella{background:#4a3a1c}
+    .sec-head .no.m-star{background:#4a3018}
+  }
+  #view-home .sec-head .no{width:38px;height:38px}
+  #view-home .sec-head .no svg{width:27px;height:27px}
+  @media (max-width:640px){
+    .sec-head .no{width:40px;height:40px}
+    .sec-head .no svg{width:28px;height:28px}
+    #view-home .sec-head .no{width:34px;height:34px}
+    #view-home .sec-head .no svg{width:24px;height:24px}
+  }
+
+  /* 海色のチャートとバー */
+  .window{background:linear-gradient(90deg,#17a8b8,#5fd8c8)}
+  .window.hot{background:linear-gradient(90deg,#ff8a70,#ffb36b)}
+  .legend .sw{background:linear-gradient(90deg,#17a8b8,#5fd8c8)}
+  .dbar{background:linear-gradient(90deg,#17a8b8,#7fd0e8)}
+  .dbar.rare{background:var(--line)}
+  .timeline .dot{border-color:#17a8b8}
+  .timeline li:nth-child(3n+2) .dot{border-color:#ff8a70}
+  .timeline li:nth-child(3n) .dot{border-color:var(--gold)}
+
+  /* ---------- ダークモード：夜の海 ---------- */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#06182b; --bg2:#0d2f4a; --panel:#0e2c44; --panel2:#123650;
+      --ink:#eef7ff; --muted:#a9c6dc; --line:#24506e;
+      --pine:#7fdcf0; --pine-deep:#d7f4fb; --verm:#ffb08a; --verm-soft:#4d3428;
+      --gold:#ffd27a; --gold-soft:#453716; --teal:#5fe0cf;
+      --tape-pink:#8a5040; --tape-mint:#1f6a5c; --tape-butter:#7a5c1e; --tape-lav:#2c5a7a;
+      --shadow:0 10px 24px rgba(0,0,0,.45);
+    }
+    /* 夜空から深い海、暗い砂浜へ */
+    body{
+      background-image:
+        radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.7px),
+        radial-gradient(circle,rgba(255,233,168,.45) 1px,transparent 1.7px),
+        linear-gradient(180deg,#04101f 0,#0a2742 320px,#0a2f47 52%,#0d3648 80%,#232b33 100%);
+      background-size:170px 170px,110px 110px,auto;
+      background-position:20px 30px,70px 90px,0 0;
+      background-repeat:repeat,repeat,no-repeat;
+    }
+    /* 空：星空・三日月・夜の雲・月明かりの波 */
+    body::before{
+      opacity:1;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 350' preserveAspectRatio='xMaxYMin slice'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='60' cy='40' r='2' opacity='.9'/%3E%3Ccircle cx='140' cy='110' r='1.6' opacity='.7'/%3E%3Ccircle cx='210' cy='36' r='2.4' opacity='.95'/%3E%3Ccircle cx='300' cy='150' r='1.8' opacity='.6'/%3E%3Ccircle cx='360' cy='60' r='1.5' opacity='.8'/%3E%3Ccircle cx='470' cy='34' r='2' opacity='.9'/%3E%3Ccircle cx='540' cy='120' r='1.6' opacity='.65'/%3E%3Ccircle cx='610' cy='70' r='2.2' opacity='.9'/%3E%3Ccircle cx='700' cy='30' r='1.7' opacity='.75'/%3E%3Ccircle cx='760' cy='140' r='1.5' opacity='.6'/%3E%3Ccircle cx='840' cy='60' r='2' opacity='.85'/%3E%3Ccircle cx='900' cy='170' r='1.6' opacity='.55'/%3E%3Ccircle cx='960' cy='40' r='1.8' opacity='.8'/%3E%3Ccircle cx='1010' cy='120' r='1.5' opacity='.6'/%3E%3Ccircle cx='1046' cy='210' r='1.7' opacity='.5'/%3E%3Ccircle cx='70' cy='210' r='1.6' opacity='.5'/%3E%3Ccircle cx='250' cy='220' r='1.5' opacity='.45'/%3E%3Ccircle cx='520' cy='210' r='1.6' opacity='.5'/%3E%3Ccircle cx='680' cy='190' r='1.4' opacity='.45'/%3E%3C/g%3E%3Cg fill='%23ffe9a8'%3E%3Ccircle cx='410' cy='96' r='2' opacity='.9'/%3E%3Ccircle cx='880' cy='110' r='2.2' opacity='.9'/%3E%3Ccircle cx='180' cy='160' r='1.8' opacity='.8'/%3E%3C/g%3E%3Cg fill='%23fff7d6'%3E%3Cpath d='M255 74Q257.5 81.5 265 84Q257.5 86.5 255 94Q252.5 86.5 245 84Q252.5 81.5 255 74Z'/%3E%3Cpath d='M735 90Q737 96 743 98Q737 100 735 106Q733 100 727 98Q733 96 735 90Z'/%3E%3Cpath d='M990 151Q991.8 156.2 997 158Q991.8 159.8 990 165Q988.2 159.8 983 158Q988.2 156.2 990 151Z'/%3E%3C/g%3E%3Cpath d='M505 84L432 117' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' opacity='.7'/%3E%3Ccircle cx='428' cy='119' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='1120' cy='70' r='58' fill='%23ffe9a8' opacity='.1'/%3E%3Ccircle cx='1120' cy='70' r='44' fill='%23ffe9a8' opacity='.12'/%3E%3Cpath d='M1144 44A36 36 0 1 0 1144 96A27 27 0 1 1 1144 44Z' fill='%23ffe9a8' stroke='%23f2c96b' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='1102' cy='58' r='4' fill='%23f2d488' opacity='.8'/%3E%3Ccircle cx='1098' cy='84' r='3' fill='%23f2d488' opacity='.8'/%3E%3Cg fill='%231a4066'%3E%3Cg opacity='.8'%3E%3Ccircle cx='150' cy='66' r='26'/%3E%3Ccircle cx='184' cy='50' r='34'/%3E%3Ccircle cx='220' cy='66' r='26'/%3E%3Crect x='124' y='62' width='122' height='27' rx='13'/%3E%3C/g%3E%3Cg opacity='.75'%3E%3Ccircle cx='660' cy='54' r='20'/%3E%3Ccircle cx='687' cy='41' r='27'/%3E%3Ccircle cx='715' cy='54' r='20'/%3E%3Crect x='640' y='50' width='95' height='22' rx='11'/%3E%3C/g%3E%3Cg opacity='.65'%3E%3Ccircle cx='806' cy='196' r='16'/%3E%3Ccircle cx='829' cy='184' r='21'/%3E%3Ccircle cx='853' cy='196' r='16'/%3E%3Crect x='790' y='192' width='79' height='18' rx='9'/%3E%3C/g%3E%3Cg opacity='.6'%3E%3Ccircle cx='430' cy='106' r='15'/%3E%3Ccircle cx='451' cy='95' r='20'/%3E%3Ccircle cx='473' cy='106' r='15'/%3E%3Crect x='415' y='102' width='73' height='17' rx='8'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M0 308q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v42H0Z' fill='%230f5069' opacity='.5'/%3E%3Cpath d='M0 308q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0' fill='none' stroke='%23bfe9f2' stroke-width='3' opacity='.45'/%3E%3Cpath d='M0 332q75-20 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v18H0Z' fill='%230a3d55' opacity='.65'/%3E%3Cg stroke='%23ffe9a8' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M1110 314h20' opacity='.7'/%3E%3Cpath d='M1078 322h34' opacity='.8'/%3E%3Cpath d='M1096 334h26' opacity='.65'/%3E%3Cpath d='M1064 344h22' opacity='.5'/%3E%3C/g%3E%3Cg stroke='%23dff6fb' stroke-width='3.4' stroke-linecap='round' opacity='.35'%3E%3Cpath d='M240 330h20'/%3E%3Cpath d='M620 338h24'/%3E%3Cpath d='M880 326h18'/%3E%3C/g%3E%3C/svg%3E") top right/cover no-repeat;
+    }
+    /* 砂浜：月明かりの砂と泡、光る波打ち際 */
+    body::after{
+      opacity:1;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 170' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 52q150-34 300-8t300 4 300-14 300 10v126H0Z' fill='%232e3a49'/%3E%3Cpath d='M0 52q150-34 300-8t300 4 300-14 300 10' fill='none' stroke='%23dff6fb' stroke-width='7' stroke-linecap='round' opacity='.75'/%3E%3Cpath d='M0 68q150-30 300-6t300 2 300-12 300 8' fill='none' stroke='%239fd8e8' stroke-width='3' opacity='.35'/%3E%3Cg fill='%239fe8ff'%3E%3Ccircle cx='180' cy='58' r='2.6' opacity='.9'/%3E%3Ccircle cx='420' cy='50' r='2.2' opacity='.8'/%3E%3Ccircle cx='700' cy='56' r='2.6' opacity='.9'/%3E%3Ccircle cx='960' cy='48' r='2.2' opacity='.8'/%3E%3Ccircle cx='1120' cy='58' r='2.4' opacity='.85'/%3E%3C/g%3E%3Cg fill='%234d6076'%3E%3Ccircle cx='140' cy='118' r='4'/%3E%3Ccircle cx='330' cy='140' r='3.4'/%3E%3Ccircle cx='560' cy='112' r='4'/%3E%3Ccircle cx='790' cy='142' r='3.4'/%3E%3Ccircle cx='1010' cy='116' r='4'/%3E%3Ccircle cx='660' cy='148' r='3'/%3E%3C/g%3E%3Cpath d='M935 92l7 16 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2Z' fill='%23c47a4a' stroke='%239c5a30' stroke-width='3' stroke-linejoin='round'/%3E%3Cg%3E%3Cpath d='M212 128 196 112q2-16 16-17 14 1 16 17Z' fill='%23c9a189' stroke='%239c7260' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M212 128v-30M212 128l-11-27M212 128l11-27' stroke='%239c7260' stroke-width='2.4' fill='none' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") bottom right/cover no-repeat;
+    }
+    /* サイト名の印：太陽が月になる */
+    .sitename .seal{
+      position:relative;
+      background:linear-gradient(150deg,#123a5e,#0a2c4a 60%,#0d5a63);
+    }
+    .sitename .seal::after{
+      content:"✦";position:absolute;top:1px;left:5px;font-size:9px;line-height:1;color:#ffe9a8;
+    }
+    .sitename .seal svg circle{fill:#ffe9a8}
+    .sitename .seal svg path:nth-of-type(1){stroke:#eaf6ff}
+    .sitename .seal svg path:nth-of-type(2){stroke:#8fd8e8}
+    /* 見出しの太陽マークも月に */
+    .sec-head .no.m-sun{position:relative;background:#102f4d;border-color:#2c5a7a}
+    .sec-head .no.m-sun::after{
+      content:"✦";position:absolute;top:-7px;right:-5px;font-size:.72rem;line-height:1;color:var(--gold);
+    }
+    .sec-head .no.m-sun svg g{display:none}
+    .sec-head .no.m-sun svg circle:nth-of-type(1){fill:#ffe9a8;stroke:#e8c96a}
+    .home-hero::after{
+      text-shadow:-52px 34px 0 rgba(255,255,255,.75),26px 58px 0 rgba(255,233,168,.8),-110px 6px 0 rgba(255,255,255,.5);
+    }
+    /* バナー：月と星の夜の海 */
+    .next{
+      background:
+        radial-gradient(circle at 92% 0%,#ffe9a8 0 26px,rgba(255,233,168,.35) 27px 44px,rgba(255,233,168,0) 72px),
+        radial-gradient(circle,rgba(255,255,255,.65) 1px,transparent 1.7px) 12px 18px/96px 96px,
+        radial-gradient(circle,rgba(255,233,168,.55) 1px,transparent 1.7px) 58px 52px/72px 72px,
+        linear-gradient(115deg,#06283f 0%,#0a4a63 55%,#0d6a6e 115%);
+    }
+    .next-label::before{content:"☾ "}
+    .next::after{
+      opacity:.85;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22q37-16 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0v22H0Z' fill='%23dff6fb' opacity='.35'/%3E%3Cpath d='M0 34q37-14 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0v10H0Z' fill='%232e3a49' opacity='.9'/%3E%3C/svg%3E") bottom center/100% 100% no-repeat;
+    }
+    .meta span{background:rgba(14,44,68,.85)}
+    .card-link{background:#123650}
+    .pred,.f-when{background:linear-gradient(135deg,#123650,var(--gold-soft))}
+    .cost-big{background:linear-gradient(135deg,#123650,var(--gold-soft))}
+    .f-rank{background:linear-gradient(140deg,#e07f4a,#d95f43)}
+    .timeline .dot{background:#eaf6ff}
+    footer{border-top-color:rgba(127,220,240,.25)}
+  }
+
+  /* ---------- 気になったことメモ ---------- */
+  .memo-list{display:grid;gap:26px;margin-top:18px}
+  .memo-entry{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:28px 26px 22px;box-shadow:var(--shadow);--tape:var(--tape-butter);
+    scroll-margin-top:18px;transition:border-color .3s ease,box-shadow .3s ease;
+  }
+  .memo-entry.is-target{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft),var(--shadow)}
+  .memo-entry::before,.memo-toc::before{
+    content:"";position:absolute;top:-13px;left:50%;width:92px;height:24px;
+    transform:translateX(-50%) rotate(-3deg);border-radius:3px;opacity:.9;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),var(--tape);
+    box-shadow:0 2px 5px rgba(18,63,82,.12);pointer-events:none;
+  }
+  .memo-entry:nth-child(even){--tape:var(--tape-mint)}
+  .memo-q{font-size:clamp(1.25rem,3.5vw,1.55rem);font-weight:900;line-height:1.45}
+  .memo-q::before{content:"✦ ";color:var(--gold);font-size:.85em}
+  .memo-q-link{
+    color:inherit;text-decoration:underline dotted var(--pine) 2px;
+    text-underline-offset:5px;border-radius:6px;transition:color .15s ease;
+  }
+  .memo-q-link:hover{color:var(--pine)}
+  .memo-anchor{margin-left:.35em;color:var(--gold);font-size:.72em;font-weight:900;opacity:.8}
+  .memo-q-link:hover .memo-anchor{opacity:1}
+  /* 見出しリンク一覧（目次） */
+  .memo-toc{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:22px;
+    padding:20px 22px 12px;box-shadow:var(--shadow);--tape:var(--tape-mint);margin-top:26px;
+  }
+  .memo-toc h2{font-size:.82rem;letter-spacing:.18em;color:var(--verm);margin:0 0 6px}
+  .memo-toc ul{list-style:none;margin:0;padding:0}
+  .memo-toc li + li{border-top:2px dotted var(--line)}
+  .memo-toc a{
+    display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;
+    border-radius:12px;color:var(--ink);font-weight:800;line-height:1.5;text-decoration:none;
+    transition:background .15s ease,color .15s ease;
+  }
+  .memo-toc a:hover{background:var(--panel2);color:var(--pine)}
+  .memo-toc a::before{content:"✦";color:var(--gold);font-size:.85em;flex:none}
+  .memo-toc a::after{content:"↓";color:var(--pine);font-weight:900;flex:none}
+  .memo-toc .memo-toc-title{flex:1;min-width:0}
+  @media (prefers-reduced-motion: reduce){
+    .memo-entry,.memo-q-link,.memo-toc a{transition:none}
+  }
+  .memo-body{margin-top:12px;line-height:1.85}
+  .memo-body p{margin:10px 0}
+  .memo-point{
+    margin-top:18px;background:linear-gradient(135deg,#dff3f7,var(--gold-soft));
+    border:2px dashed var(--line);border-radius:18px;padding:16px 18px 14px;
+  }
+  @media (prefers-color-scheme: dark){
+    .memo-point{background:linear-gradient(135deg,#123650,var(--gold-soft))}
+  }
+  .memo-point h3{font-size:.82rem;letter-spacing:.18em;color:var(--verm);margin:0 0 6px}
+  .memo-point p{margin:4px 0}
+  .memo-point .formula{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.12rem;line-height:1.55}
+  .memo-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .memo-examples span{
+    font-size:.88rem;font-weight:800;padding:3px 14px;border-radius:999px;
+    background:var(--panel);border:2px dashed var(--gold);color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  /* 戦力同期の表（色分けの区別は残しつつ、海・砂浜テーマの色味に） */
+  .sync-wrap{
+    margin-top:14px;border:2px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 6px 16px rgba(11,110,140,.10);
+  }
+  .sync-table{
+    --sync-border:#c4e2ea; --sync-head:#e3f4f8;
+    --sync-blue:#d9f0f7; --sync-green:#e0f4e8; --sync-shell:#ffeadd;
+    --sync-red:#cf4526;
+    width:100%;border-collapse:collapse;table-layout:fixed;
+    background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums;
+    font-size:clamp(.8rem,2.6vw,1rem);line-height:1.45;text-align:center;
+  }
+  @media (prefers-color-scheme: dark){
+    .sync-wrap{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+    .sync-table{
+      --sync-border:#24506e; --sync-head:#123650;
+      --sync-blue:#153f5c; --sync-green:#14453e; --sync-shell:#4a3226;
+      --sync-red:#ffb08a;
+    }
+  }
+  .sync-table th,.sync-table td{
+    border:1px solid var(--sync-border);padding:10px 5px;vertical-align:middle;overflow-wrap:anywhere;
+  }
+  .sync-table tr > *:first-child{border-left:none}
+  .sync-table tr > *:last-child{border-right:none}
+  .sync-table thead tr:first-child th{border-top:none}
+  .sync-table tbody tr:last-child th,.sync-table tbody tr:last-child td{border-bottom:none}
+  .sync-table thead th{
+    background:var(--sync-head);color:var(--pine-deep);
+    font-weight:800;font-size:.9em;line-height:1.4;letter-spacing:.04em;
+  }
+  .sync-table thead tr:last-child th{border-bottom:2px dashed var(--line)}
+  .sync-table tbody th{font-weight:800;text-align:left;padding-left:12px}
+  .sync-table tbody th small{display:block;font-size:.7em;font-weight:700;color:var(--muted);white-space:nowrap}
+  .sync-table .row-blue th,.sync-table .row-blue td{background:var(--sync-blue)}
+  .sync-table .row-green th,.sync-table .row-green td{background:var(--sync-green)}
+  .sync-table .row-pink th,.sync-table .row-pink td{background:var(--sync-shell)}
+  .sync-table .red{color:var(--sync-red);font-weight:800}
+  @media (max-width:640px){
+    .memo-entry{padding:22px 17px 17px;border-radius:20px}
+    .memo-toc{padding:18px 15px 9px;border-radius:20px}
+    .memo-toc a{padding:8px 6px;gap:4px 8px;flex-wrap:wrap}
+    .memo-toc .memo-toc-title{flex:1 1 calc(100% - 44px)}
+    .memo-toc a::after{order:2}
+    .memo-point{padding:13px 14px 11px}
+    .sync-table{font-size:.78rem}
+    .sync-table th,.sync-table td{padding:7px 1px}
+    .sync-table tbody th{padding-left:5px}
+    /* メニューが3つになったので、狭い画面では2段に折り返す */
+    .sitenav{flex-wrap:wrap}
+    .sitenav nav{flex-wrap:wrap}
+  }
+
+  /* ---------- ツール / 番付予想 / アップデート内容 ---------- */
+  /* トップの番付予想はスマホでも横に3つ並べる */
+  .ban3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px;margin-top:16px}
+  /* ツールの番付予想は1列に並べる */
+  .ban-grid{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .ban-card{
+    position:relative;display:block;min-width:0;background:var(--panel);border:2px solid var(--line);
+    border-radius:20px;padding:16px 18px 14px;box-shadow:var(--shadow);
+    text-decoration:none;color:var(--ink);transition:transform .18s ease,border-color .18s ease;
+    --tape:var(--tape-butter);
+  }
+  .ban-card:nth-child(3n+2){--tape:var(--tape-mint)}
+  .ban-card:nth-child(3n){--tape:var(--tape-pink)}
+  .ban-card.is-enkai{background:linear-gradient(150deg,var(--panel),var(--gold-soft))}
+  .ban-card.is-now{border-color:var(--verm)}
+  .ban-days{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-top:1px}
+  .ban-card:hover{border-color:var(--pine);transform:translateY(-3px) rotate(-.4deg)}
+  .ban-card::before{
+    content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;
+    transform:translateX(-50%) rotate(-3deg);border-radius:3px;opacity:.9;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),var(--tape);
+    box-shadow:0 2px 5px rgba(18,63,82,.12);pointer-events:none;
+  }
+  .ban-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ban-when{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.08rem}
+  /* カード内の項目（家来・孫など）は縦に並べる */
+  .ban-names{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:10px}
+  .ban-names span{
+    font-size:.88rem;font-weight:800;padding:2px 13px;border-radius:999px;text-align:center;
+    background:var(--panel2);border:2px dashed var(--line);
+  }
+  .ban-names span:first-child{background:var(--gold-soft);border-color:var(--gold)}
+  .ban-names span.enkai{background:var(--verm-soft);border-color:var(--verm);color:var(--verm)}
+  /* ツール側：1行に日付と項目を横並びにする。
+     日付・曜日の列幅を固定して、項目名の左端がどの行でも同じ位置に揃うようにする */
+  .ban-grid .ban-card{
+    display:grid;align-items:center;
+    grid-template-columns:minmax(14.5rem,32%) 4.2rem 1fr;
+    column-gap:14px;row-gap:4px;
+    padding:13px 18px 11px;
+  }
+  .ban-grid .ban-card::before{display:none}
+  .ban-grid .ban-card:hover{transform:none}
+  .ban-grid .ban-top{gap:8px;justify-content:flex-start;flex-wrap:nowrap}
+  .ban-grid .ban-when,.ban-grid .ban-days{white-space:nowrap}
+  .ban-grid .ban-days{margin-top:0}
+  .ban-grid .ban-names{
+    flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+    gap:6px;margin:0;
+  }
+  .now-badge{
+    display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;
+    padding:1px 9px;border-radius:999px;background:var(--verm);color:#fff;
+    vertical-align:2px;transform:rotate(2deg);white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){.now-badge{color:#5a2413}}
+  .ban-note{color:var(--muted);font-size:.88rem;margin-top:14px;line-height:1.7}
+  @media (max-width:640px){
+    .ban3{gap:18px 8px}
+    .ban3 .ban-card{padding:12px 8px 10px;border-radius:16px}
+    .ban3 .ban-card::before{width:40px;height:15px;top:-8px}
+    .ban3 .ban-top{flex-direction:column;align-items:flex-start;gap:4px}
+    .ban3 .ban-when{font-size:.8rem;line-height:1.4;letter-spacing:-.02em}
+    .ban3 .ban-card .status{font-size:.62rem;padding:1px 7px;letter-spacing:.04em;white-space:nowrap}
+    .ban3 .ban-names{gap:4px;margin-top:7px}
+    .ban3 .ban-names span{font-size:.76rem;padding:0 7px;line-height:1.6}
+    /* ツール側はスマホでも1列・項目横並び（項目は2行目の左端から） */
+    .ban-grid{gap:10px}
+    .ban-grid .ban-card{
+      grid-template-columns:auto 1fr;column-gap:10px;
+      padding:11px 14px 10px;border-radius:16px;
+    }
+    .ban-grid .ban-when{font-size:1rem;line-height:1.4}
+    .ban-grid .ban-days{font-size:.76rem}
+    .ban-grid .ban-names{grid-column:1/-1;margin-top:5px}
+    .ban-grid .ban-names span{font-size:.84rem;padding:1px 11px;line-height:1.6}
+  }
+  @media (max-width:340px){
+    /* とても狭い画面では曜日を次の行に回して、はみ出しを防ぐ */
+    .ban-grid .ban-card{grid-template-columns:1fr}
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tabs a{
+    font-weight:800;font-size:.92rem;text-decoration:none;color:var(--muted);
+    background:var(--panel);border:2px solid var(--line);border-radius:999px;
+    padding:7px 20px;min-height:40px;display:inline-flex;align-items:center;
+    transition:transform .15s ease,color .15s ease;
+  }
+  .tabs a:hover{transform:translateY(-2px);color:var(--pine)}
+  .tabs a[aria-current="page"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){.tabs a[aria-current="page"]{color:#0b2e3d}}
+  .update-entry:nth-child(even){--tape:var(--tape-mint)}
+  .update-body h3{font-size:1.05rem;margin:18px 0 4px;color:var(--pine-deep)}
+  .update-body h3:first-child{margin-top:2px}
+  .update-body ol,.update-body ul{margin:6px 0;padding-left:1.5em}
+  .update-body li{margin:5px 0}
+  .update-body li::marker{color:var(--gold);font-weight:800}
+  @media (max-width:640px){
+    /* メニューが6つになったので、スマホでも1段に収まるよう少し詰める */
+    .sitenav nav{gap:0}
+    .sitenav nav a{font-size:.74rem;padding:6px 5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ban-card,.tabs a{transition:none}
+    .ban-card:hover,.tabs a:hover{transform:none}
+  }
+
+  /* ---------- イベント一覧 / 各イベントページ ---------- */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ev-search{display:flex;gap:10px;align-items:center;margin:22px 0 4px;flex-wrap:wrap}
+  .ev-search label{font-weight:800;color:var(--muted);font-size:.88rem}
+  .ev-search input{
+    flex:1;min-width:min(320px,100%);min-height:46px;border:2px solid var(--line);
+    border-radius:999px;background:var(--panel);color:var(--ink);
+    padding:8px 20px;font:inherit;font-weight:700;
+  }
+  .ev-search input:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+  .ev-count{color:var(--muted);font-size:.85rem;margin:6px 0 0;font-weight:700}
+  .ev-cat{margin-top:36px}
+  .ev-cat-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .ev-cat-head h2{font-size:clamp(1.2rem,3.2vw,1.5rem);font-weight:900}
+  .ev-cat-head h2::before{content:"✦ ";color:var(--gold);font-size:.85em}
+  .ev-cat-head .n{color:var(--muted);font-size:.85rem;font-weight:800}
+  .ev-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;margin-top:14px}
+  .ev-row{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:var(--panel);border:2px solid var(--line);border-radius:18px;
+    padding:12px 16px;text-decoration:none;color:var(--ink);font-weight:800;
+    box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease;
+    min-height:52px;
+  }
+  .ev-row:hover{transform:translateY(-2px);border-color:var(--pine)}
+  .ev-row-name{display:inline-flex;align-items:center;gap:8px;min-width:0;line-height:1.45}
+  .karai-mark{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:25px;height:25px;border-radius:50%;background:var(--gold-soft);
+    border:2px dashed var(--gold);color:var(--ink);font-size:.72rem;font-weight:900;
+  }
+  .ev-tags{display:flex;gap:6px;flex:none}
+  .ev-tag{
+    font-size:.72rem;font-weight:800;padding:2px 10px;border-radius:999px;
+    background:var(--panel2);border:2px dotted var(--line);color:var(--muted);white-space:nowrap;
+  }
+  .ev-tag.musou{background:var(--verm-soft);border:2px dashed var(--verm);color:var(--verm)}
+  .ev-meta-small{color:var(--muted);font-weight:700;font-size:.9rem;margin:8px 0 0;line-height:1.6}
+  .ev-sec{
+    position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;
+    padding:24px 26px 18px;box-shadow:var(--shadow);margin-top:26px;
+  }
+  .ev-sec h2{font-size:1.25rem;font-weight:900;margin-bottom:8px}
+  .ev-sec h2::before{content:"✦ ";color:var(--gold);font-size:.85em}
+  .ev-sec p{margin:8px 0;line-height:1.85}
+  .ev-time-main{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.15rem}
+  .ev-subs{list-style:none;margin:10px 0;padding:0}
+  .ev-subs li{font-weight:800;padding:3px 0 3px 1.2em;position:relative;line-height:1.55}
+  .ev-subs li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:.85em;top:.4em}
+  .ev-note{color:var(--muted);font-weight:700}
+  .ev-tip{
+    margin-top:14px;background:linear-gradient(135deg,#dff3f7,var(--gold-soft));
+    border:2px dashed var(--line);border-radius:16px;padding:12px 16px;line-height:1.75;
+  }
+  @media (prefers-color-scheme: dark){
+    .ev-tip{background:linear-gradient(135deg,#123650,var(--gold-soft))}
+  }
+  .ev-tip b{color:var(--verm)}
+  .ev-alert{
+    margin:14px 0;background:var(--verm-soft);border:3px solid var(--verm);
+    border-radius:18px;padding:14px 18px;font-weight:800;line-height:1.75;
+  }
+  .ev-alert::before{
+    content:"重要";display:inline-block;background:var(--verm);color:#fff;
+    font-size:.78rem;font-weight:900;letter-spacing:.12em;border-radius:999px;
+    padding:2px 12px;margin-right:10px;vertical-align:2px;
+  }
+  @media (prefers-color-scheme: dark){.ev-alert::before{color:#5a2413}}
+  .ev-yen,.ev-aside{
+    margin-top:14px;border:2px dashed var(--gold);background:var(--gold-soft);
+    border-radius:16px;padding:12px 16px;
+  }
+  .ev-yen h3,.ev-aside h3{font-size:.85rem;letter-spacing:.1em;color:var(--verm);margin:0 0 4px}
+  .ev-sec .cost-big{margin:10px 0 14px}
+  .ev-sec .pack-rows{margin-top:4px}
+  .ev-karai-list{list-style:none;margin:6px 0;padding:0}
+  .ev-karai-list li{padding:5px 0;line-height:1.6}
+  .ev-karai-list .kn{font-weight:900}
+  .ev-karai-list .ki{color:var(--muted);font-weight:700}
+  /* メモ本文：1項目ずつ区切って、目で追いやすくする */
+  .ev-memo-list{list-style:none;margin:4px 0 6px;padding:0;max-width:46em}
+  .ev-memo-list li{position:relative;padding:9px 2px 9px 1.55em;line-height:1.85}
+  .ev-memo-list li + li{border-top:2px dotted var(--line)}
+  .ev-memo-list li::before{
+    content:"✦";position:absolute;left:.15em;top:.78em;color:var(--gold);font-size:.82em;
+  }
+  .ev-memo-list li.ev-memo-lead{
+    padding:12px 16px;margin:6px 0 2px;
+    background:linear-gradient(135deg,#dff3f7,var(--gold-soft));
+    border:2px dashed var(--line);border-radius:16px;
+    font-weight:800;font-size:1.04rem;line-height:1.7;
+  }
+  @media (prefers-color-scheme: dark){
+    .ev-memo-list li.ev-memo-lead{background:linear-gradient(135deg,#123650,var(--gold-soft))}
+  }
+  .ev-memo-list li.ev-memo-lead::before{content:none}
+  .ev-memo-list li.ev-memo-lead + li{border-top:none}
+  .ev-memo-list .ev-memo-label{font-weight:900;color:var(--pine-deep)}
+  .ev-memo-num{
+    font-weight:900;color:var(--pine-deep);
+    font-variant-numeric:tabular-nums;padding:0 .05em;
+  }
+  .ev-memo-sec .ev-alert{margin:12px 0}
+  .ev-memo-sec .ev-linkbox{border-top:2px dotted var(--line);padding-top:16px}
+  .ev-table-cap{font-size:1rem;font-weight:900;margin:18px 0 6px}
+  .ev-table-wrap{border:2px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+  .ev-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem;background:var(--panel2)}
+  .ev-table th,.ev-table td{
+    border:1px solid var(--line);padding:7px 9px;vertical-align:top;
+    overflow-wrap:anywhere;line-height:1.55;text-align:left;
+  }
+  .ev-table thead th{background:var(--gold-soft);font-weight:900}
+  .ev-table tbody th{font-weight:800}
+  .ev-linkbox{margin-top:16px}
+  .ev-linkbox a{
+    display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.92rem;
+    color:var(--pine-deep);text-decoration:none;background:#dff3f7;
+    border:2px dashed var(--line);border-radius:999px;padding:8px 18px;min-height:44px;
+    transition:transform .15s ease;
+  }
+  @media (prefers-color-scheme: dark){.ev-linkbox a{background:#16455c;color:var(--pine)}}
+  .ev-linkbox a:hover{transform:translateY(-2px)}
+  .ev-linkbox p{color:var(--muted);font-size:.88rem}
+  @media (max-width:640px){
+    .ev-sec{padding:20px 17px 14px;border-radius:20px}
+    .ev-memo-list li{padding:8px 0 8px 1.4em;line-height:1.8}
+    .ev-memo-list li.ev-memo-lead{padding:11px 13px;font-size:1rem}
+    .ev-table{font-size:.8rem}
+    .ev-table th,.ev-table td{padding:6px 6px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ev-row,.ev-linkbox a{transition:none}
+    .ev-row:hover,.ev-linkbox a:hover{transform:none}
+  }
+
+  /* ---------- ハンバーガーメニュー（狭い画面では右からスライド） ---------- */
+  .menu-btn{display:none}
+  .menu-scrim{display:none}
+  .menu-head{display:none}
+  @media (max-width:900px){
+    .sitenav{flex-wrap:nowrap;gap:10px}
+    .menu-btn{
+      display:inline-flex;align-items:center;gap:9px;margin-left:auto;
+      position:relative;z-index:90;flex:none;
+      min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+      border:2px solid var(--line);background:var(--panel);color:var(--ink);
+      font-weight:800;font-size:.92rem;line-height:1;
+      box-shadow:0 4px 12px rgba(11,110,140,.14);
+      transition:background .15s ease,border-color .15s ease;
+    }
+    .menu-btn-label{min-width:3.7em;text-align:center}
+    .menu-bars{position:relative;width:18px;height:14px;flex:none}
+    .menu-bars span{
+      position:absolute;left:0;width:100%;height:3px;border-radius:999px;
+      background:var(--pine);
+      transition:transform .25s ease,opacity .2s ease,top .25s ease;
+    }
+    .menu-bars span:nth-child(1){top:0}
+    .menu-bars span:nth-child(2){top:5.5px}
+    .menu-bars span:nth-child(3){top:11px}
+    body.menu-open .menu-btn{background:var(--panel2);border-color:var(--pine)}
+    body.menu-open .menu-bars span:nth-child(1){top:5.5px;transform:rotate(45deg)}
+    body.menu-open .menu-bars span:nth-child(2){opacity:0;transform:scaleX(.4)}
+    body.menu-open .menu-bars span:nth-child(3){top:5.5px;transform:rotate(-45deg)}
+    .menu-scrim{
+      display:block;position:fixed;inset:0;z-index:70;
+      background:rgba(8,42,58,.44);
+      opacity:0;pointer-events:none;transition:opacity .25s ease;
+    }
+    body.menu-open .menu-scrim{opacity:1;pointer-events:auto}
+    body.menu-open{overflow:hidden}
+    .sitenav nav{
+      position:fixed;top:0;right:0;z-index:80;
+      width:min(308px,86vw);height:100vh;height:100dvh;
+      flex-direction:column;flex-wrap:nowrap;gap:8px;
+      padding:82px 18px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
+      border-left:2px solid var(--line);
+      border-radius:26px 0 0 26px;
+      box-shadow:-14px 0 34px rgba(8,62,84,.22);
+      overflow-y:auto;overscroll-behavior:contain;
+      /* 閉じている間は表示自体を消す（見えないリンクが操作対象に残らないように） */
+      display:none;
+    }
+    body.menu-open .sitenav nav,body.menu-closing .sitenav nav{display:flex}
+    body.menu-open .sitenav nav{animation:menu-slide-in .3s ease}
+    body.menu-closing .sitenav nav{animation:menu-slide-out .3s ease forwards}
+    @keyframes menu-slide-in{from{transform:translateX(106%)}to{transform:translateX(0)}}
+    @keyframes menu-slide-out{from{transform:translateX(0)}to{transform:translateX(106%)}}
+    .menu-head{
+      display:block;margin:0 4px 6px;
+      font-family:"Zen Maru Gothic",sans-serif;
+      font-weight:900;font-size:1.12rem;color:var(--ink);
+    }
+    .menu-head::before{content:"✦ ";color:var(--gold);font-size:.85em}
+    .sitenav nav a{
+      width:100%;justify-content:flex-start;gap:10px;white-space:nowrap;
+      font-size:1.02rem;padding:13px 16px;min-height:54px;border-radius:16px;
+      color:var(--ink);background:var(--panel2);border:2px solid transparent;
+    }
+    .sitenav nav a::before{content:"✦";color:var(--gold);font-size:.82em}
+    .sitenav nav a::after{
+      content:"›";margin-left:auto;color:var(--muted);
+      font-weight:900;font-size:1.15em;line-height:1;
+    }
+    .sitenav nav a:hover{background:var(--panel2);border-color:var(--line);transform:none}
+    .sitenav nav a[aria-current="page"]{
+      background:var(--pine);border-color:var(--pine);color:#fff;
+      box-shadow:0 4px 10px rgba(11,127,150,.3);
+    }
+    .sitenav nav a[aria-current="page"]::after{color:inherit;opacity:.85}
+  }
+  @media (prefers-color-scheme:dark) and (max-width:900px){
+    .sitenav nav a[aria-current="page"]{color:#0b2e3d}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .menu-btn,.menu-bars span,.menu-scrim,.sitenav nav{transition:none}
+    body.menu-open .sitenav nav,body.menu-closing .sitenav nav{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sitenav">
+  <a class="sitename" href="#/"><span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="33" cy="14" r="6.5" fill="#ffd166"/><path d="M5 27q6-6 12 0t12 0 12 0" stroke="#ffffff" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M5 37q6-6 12 0t12 0 12 0" stroke="#bff0ea" stroke-width="4.2" fill="none" stroke-linecap="round"/></svg></span>ひよりのひみつのーと</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="メニューを開く"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-btn-label" aria-hidden="true">メニュー</span></button>
+  <nav id="siteMenu" aria-label="サイト内">
+    <p class="menu-head" aria-hidden="true">メニュー</p>
+    <a href="#/" data-route="home">トップ</a>
+    <a href="#/musou" data-route="musou">無双イベント</a>
+    <a href="#/events" data-route="events">イベント</a>
+    <a href="#/memo" data-route="memo">メモ</a>
+    <a href="#/tools" data-route="tools">ツール</a>
+    <a href="#/update" data-route="update">アップデート</a>
+  </nav>
+</div>
+<div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
+
+<div id="view-home">
+  <div class="home-hero">
+    <p class="game">ひ よ り の ひ み つ の ー と</p>
+    <h1>気になったことを、<br>こっそり記録するノート。</h1>
+    <p class="lede">
+      商人放浪記の今開催中のイベント、次のイベント、無双イベントの予想、番付予想、イベント一覧、気になったことメモ、アップデート内容を置いています。<br>
+      攻略情報じゃないよ。個人的なメモだから、ただの感想みたいなもの。間違ってても責任は持てないので、そのつもりで見てね。
+    </p>
+    <div class="meta">
+      <span>最終更新 <b>2026年12月22日</b></span>
+      <span>商人放浪記</span>
+    </div>
+  </div>
+
+  <section aria-labelledby="now-h">
+    <div class="sec-head"><span class="no m-sun" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g stroke="#f28c28" stroke-width="3.4" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M39 9l-4 4M13 35l-4 4"/></g><circle cx="24" cy="24" r="11" fill="#ffd166" stroke="#f2a93b" stroke-width="2.4"/><circle cx="20" cy="23" r="1.6" fill="#8a5a1e"/><circle cx="28" cy="23" r="1.6" fill="#8a5a1e"/><path d="M20.5 27.5q3.5 3 7 0" stroke="#8a5a1e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="16.5" cy="27" r="2" fill="#ffb59d" opacity=".85"/><circle cx="31.5" cy="27" r="2" fill="#ffb59d" opacity=".85"/></svg></span><h2 id="now-h">いまのイベントと、次のイベント</h2></div>
+    <p class="sec-sub">3日ごとの期間で開催されるイベントと番付です。</p>
+    <div class="now-grid" id="nowGrid"></div>
+  </section>
+
+  <section aria-labelledby="forecast3-h">
+    <div class="sec-head"><span class="no m-wave" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 33c5.5-1.5 8-13.5 18-15.5 8-1.6 14 4 13 11-.8 6-8 8.2-12.2 5.2-3.4-2.5-2.5-7.8 1.4-9.3" fill="none" stroke="#0b8fb0" stroke-width="4" stroke-linecap="round"/><path d="M5 40.5q6-5 12 0t12 0 12 0" fill="none" stroke="#2ec4b6" stroke-width="3.6" stroke-linecap="round"/><circle cx="38.5" cy="11" r="2.6" fill="#7fd0e8"/><circle cx="43.5" cy="17.5" r="1.9" fill="#a8dcff"/><circle cx="32.5" cy="7.5" r="1.7" fill="#a8dcff"/></svg></span><h2 id="forecast3-h">無双イベント予想・次の3回分</h2></div>
+    <p class="sec-sub">
+      開催間隔の平均から、次に来そうな順の3つです（12月20日時点）。
+      10種すべては<a href="#/musou">無双イベントのページ</a>へ。
+    </p>
+    <div class="forecast3" id="forecast3"></div>
+  </section>
+
+  <section aria-labelledby="ban3-h">
+    <div class="sec-head"><span class="no m-umbrella" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24a19 15 0 0 1 38 0q-4.7-4-9.5 0-4.7-4-9.5 0-4.7-4-9.5 0Q9.7 20 5 24Z" fill="#ff8a70" stroke="#e85d3f" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 9.5V24M14.5 12.5Q17 18 14.5 24M33.5 12.5Q31 18 33.5 24" stroke="#fff3e6" stroke-width="3" fill="none"/><path d="M24 24v13q0 5-5.5 4.5" stroke="#8a5a33" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M8 44.5q8-4 16 0t16 0" stroke="#e8b45a" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><h2 id="ban3-h">番付予想・次の3回分</h2></div>
+    <p class="sec-sub">
+      今日を含む3回分の予想です。先の分は<a href="#/tools/banpu">番付予想のツール</a>へ。
+    </p>
+    <div class="ban3" id="ban3"></div>
+  </section>
+
+  <section aria-labelledby="pages-h">
+    <div class="sec-head"><span class="no m-shell" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 42 7 26Q8 9 24 7q16 2 17 19Z" fill="#ffd9c4" stroke="#ef8f6b" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 42 13 13M24 42V9M24 42l11-29" stroke="#ef8f6b" stroke-width="2" fill="none" opacity=".7"/><path d="M10.5 30q13.5 6 27 0" stroke="#ffb59d" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="42" rx="5.5" ry="3.2" fill="#ff9d7a"/></svg></span><h2 id="pages-h">ページ一覧</h2></div>
+    <div class="page-list">
+      <a class="page-card" href="#/musou">
+        <h3>無双イベント 開催履歴と予想</h3>
+        <p>無双イベント10種の2026年の開催日と開催間隔から、次回時期を予想したまとめ。次に来そうなのは海神島、候補は12月24日か27日ごろです。各イベントのページには、体力回復や進行に使うアイテムのパックをフルで買う場合の元宝数も載せています。</p>
+        <p class="go">ページを開く →</p>
+      </a>
+      <a class="page-card" href="#/events">
+        <h3>イベント一覧</h3>
+        <p>商会で参加・部隊制・個人戦・ペア戦・パズル・ガチャだけの6カテゴリに分けた、56イベント分のメモだよ。各イベントのページには、元宝・イベント時間・家来・メモの順に書いてあるよ。</p>
+        <p class="go">ページを開く →</p>
+      </a>
+      <a class="page-card" href="#/memo">
+        <h3>気になったことメモ</h3>
+        <p>気になったことを調べたメモです。「戦力同期どうすればいいの？」の表と、「寝室あけた方がいいの？」について、寝室に入れた美女が対象外になるもの、効率の考え方、入れられる最大数をまとめています。</p>
+        <p class="go">ページを開く →</p>
+      </a>
+      <a class="page-card" href="#/tools">
+        <h3>ツール</h3>
+        <p>ちょっとしたツールを置いています。番付予想は、3日ごとの番付がこの先どう回っていくかを30回分まで予想したもので、ただの予想なので違うこともあります。棋士メモへのリンクもあります。</p>
+        <p class="go">ページを開く →</p>
+      </a>
+      <a class="page-card" href="#/update">
+        <h3>アップデート内容</h3>
+        <p>メンテナンスで追加された内容のまとめです。更新するかどうかは気まぐれだから、更新されるかもしれないし、されないかもしれないよ。</p>
+        <p class="go">ページを開く →</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>ひよりのひみつのーと</p>
+    <p>掲載内容は非公式のファンメモです。</p>
+  </footer>
+</div>
+
+<div id="view-musou" hidden>
+<p class="crumb"><a href="#/">← トップへ戻る</a></p>
+<header>
+  <h1>無双イベント<span class="thin">開催履歴と次回予想</span></h1>
+  <p class="lede">
+    無双家来を育てる行事10種について、2026年の開催日を記録し、開催間隔から次回時期を予想したまとめです。
+    「次はどれが来そうか」「あのイベントは前回いつだったか」をひと目で確認できます。
+  </p>
+  <div class="meta">
+    <span>最終更新 <b>2026年12月20日</b></span>
+    <span>対象 <b>無双イベント10種</b></span>
+    <span>記録 <b>2026年2月〜12月・29回</b></span>
+  </div>
+
+  <div class="next">
+    <div class="next-main">
+      <p class="next-label">次に来そうな無双</p>
+      <p class="next-name"><a class="ev-link" href="#/event/kaishinto">海神島</a></p>
+      <p class="next-when">候補は <b>12月24日</b> か <b>12月27日</b> ごろ</p>
+      <p class="next-note">
+        平均間隔では12月13日ごろの開催でしたが、12月21日〜23日の期間に無双イベントがないことが分かっているため、
+        次の期間である12月24日、なければ12月27日が有力です。
+      </p>
+    </div>
+    <div class="next-side">
+      <div class="row"><span class="k">次点</span><span class="v"><a class="ev-link" href="#/event/mokuran">木蘭戦記</a><small>平均では12月31日ごろ</small></span></div>
+      <div class="row"><span class="k">その次</span><span class="v"><a class="ev-link" href="#/event/sou">宋の相棒</a><small>1月13日ごろ</small></span></div>
+      <div class="row"><span class="k">新イベント</span><span class="v"><a class="ev-link" href="#/event/hourento">宝蓮灯</a><small>初開催待ち（対象：沈香）</small></span></div>
+    </div>
+  </div>
+</header>
+
+<section id="forecast">
+  <div class="sec-head"><span class="no m-wave" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 33c5.5-1.5 8-13.5 18-15.5 8-1.6 14 4 13 11-.8 6-8 8.2-12.2 5.2-3.4-2.5-2.5-7.8 1.4-9.3" fill="none" stroke="#0b8fb0" stroke-width="4" stroke-linecap="round"/><path d="M5 40.5q6-5 12 0t12 0 12 0" fill="none" stroke="#2ec4b6" stroke-width="3.6" stroke-linecap="round"/><circle cx="38.5" cy="11" r="2.6" fill="#7fd0e8"/><circle cx="43.5" cy="17.5" r="1.9" fill="#a8dcff"/><circle cx="32.5" cy="7.5" r="1.7" fill="#a8dcff"/></svg></span><h2>次回予想カレンダー</h2></div>
+  <p class="sec-sub">
+    前回開催日に、これまでの最短〜最長間隔を足した「来てもおかしくない期間」と、平均間隔から求めた中心日です。
+    予想の早い順に並べています。
+  </p>
+  <div class="chart">
+    <div class="chart-scale" id="chartScale" aria-hidden="true"></div>
+    <div class="chart-rows" id="chartRows"></div>
+    <div class="legend">
+      <span><i class="sw"></i>予想期間（最短〜最長間隔）</span>
+      <span><i class="dt"></i>平均間隔での中心日</span>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="sec-head"><span class="no m-umbrella" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24a19 15 0 0 1 38 0q-4.7-4-9.5 0-4.7-4-9.5 0-4.7-4-9.5 0Q9.7 20 5 24Z" fill="#ff8a70" stroke="#e85d3f" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 9.5V24M14.5 12.5Q17 18 14.5 24M33.5 12.5Q31 18 33.5 24" stroke="#fff3e6" stroke-width="3" fill="none"/><path d="M24 24v13q0 5-5.5 4.5" stroke="#8a5a33" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M8 44.5q8-4 16 0t16 0" stroke="#e8b45a" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><h2>イベント別 履歴と間隔</h2></div>
+  <p class="sec-sub">
+    各イベントの開催日（開始日）、間隔、平均間隔、次回予想です。イベント名をタップすると、各イベントの個別ページ（進行アイテムをフルで買う場合の元宝数）へ進めます。昭塞行と甄嬛伝は同じイベントの改名として1つにまとめています。
+  </p>
+  <div class="controls">
+    <label for="sortSel">並び順</label>
+    <select id="sortSel">
+      <option value="forecast">次回予想が早い順</option>
+      <option value="last">前回開催が新しい順</option>
+      <option value="avg">平均間隔が短い順</option>
+    </select>
+    <button type="button" class="chip" id="soonChip" aria-pressed="false">2027年1月までに来そうなものだけ</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="empty" id="emptyMsg" hidden>条件に合うイベントはありません。</p>
+</section>
+
+<section id="pattern">
+  <div class="sec-head"><span class="no m-star" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6l5 11.5L41 18l-9 8.5 3 12L24 32l-11 6.5 3-12L7 18l12-.5Z" fill="#ffb36b" stroke="#ef8f4b" stroke-width="3" stroke-linejoin="round"/><circle cx="20.5" cy="22" r="1.5" fill="#8a4b1e"/><circle cx="27.5" cy="22" r="1.5" fill="#8a4b1e"/><path d="M21 26q3 2.6 6 0" stroke="#8a4b1e" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="24" cy="13.5" r="1.6" fill="#ffe3c2"/><circle cx="14.5" cy="27.5" r="1.5" fill="#ffe3c2"/><circle cx="33.5" cy="27.5" r="1.5" fill="#ffe3c2"/></svg></span><h2>全体の開催ペース</h2></div>
+  <p class="sec-sub">
+    種類を問わず「無双イベントのどれか」が始まる間隔を見ると、だいたい1〜2週間おきに何かしら開催されています。
+    2026年2月1日から12月12日までの29回（28の間隔）で集計しました。
+  </p>
+  <div class="pattern">
+    <div class="pstat"><div class="n">11.2<small>日</small></div><div class="l">平均間隔</div></div>
+    <div class="pstat"><div class="n">9<small>日</small></div><div class="l">中央値・最頻値</div></div>
+    <div class="pstat"><div class="n">25<small> / 28回</small></div><div class="l">6〜15日あきに収まる</div></div>
+    <div class="pstat"><div class="n">約95<small>日</small></div><div class="l">同じイベントが戻るまで（全体平均）</div></div>
+  </div>
+  <div class="dist">
+    <h3>間隔の分布</h3>
+    <p>イベント開始日から次のイベント開始日までの日数です。9日あきが最も多く、次いで12日あき。3日周期の期間ブロックに沿って、3の倍数の間隔が目立ちます。</p>
+    <div id="distRows"></div>
+  </div>
+</section>
+
+<section id="timelineSec">
+  <div class="sec-head"><span class="no m-shell" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 42 7 26Q8 9 24 7q16 2 17 19Z" fill="#ffd9c4" stroke="#ef8f6b" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 42 13 13M24 42V9M24 42l11-29" stroke="#ef8f6b" stroke-width="2" fill="none" opacity=".7"/><path d="M10.5 30q13.5 6 27 0" stroke="#ffb59d" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="42" rx="5.5" ry="3.2" fill="#ff9d7a"/></svg></span><h2>開催タイムライン</h2></div>
+  <p class="sec-sub">2026年の無双イベント開始日を時系列に並べました。右の数字は前のイベントからの間隔です。</p>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+
+<footer>
+  <p>無双イベント 開催履歴と予想（2026年12月20日時点）</p>
+  <p>新しい無双イベントが開催されるたびに履歴へ追加し、間隔と予想を更新していきます。</p>
+  <p><a href="#/">← ひよりのひみつのーと トップへ</a></p>
+</footer>
+</div><!-- /view-musou -->
+
+<div id="view-event" hidden>
+<p class="crumb"><a href="#/musou">← 無双イベントのページへ戻る</a></p>
+<div id="eventDetail"></div>
+<footer>
+  <p>ひよりのひみつのーと</p>
+  <p>掲載内容は非公式のファンメモです。実際の仕様はゲーム内と公式のお知らせを優先してください。</p>
+</footer>
+</div><!-- /view-event -->
+
+
+<div id="view-events" hidden>
+<p class="crumb"><a href="#/">← トップへ戻る</a></p>
+<header>
+  <h1>イベント一覧</h1>
+  <p class="lede">
+    自分のいる商会向けの、自分用メモだよ。ほかの商会のことは知らん、の姿勢で書いてるよ。<br>
+    カテゴリごとに分けて、カテゴリの中は五十音順に並べたよ。「家」のマークは家来が増やせるイベントだよ。
+    家来の募集アイテムは、特に書いてなければ拾えればラッキー、番付で少しもらえるタイプだよ。
+  </p>
+  <div class="meta">
+    <span>イベント <b>56件</b></span>
+    <span>カテゴリ <b>6種</b></span>
+  </div>
+</header>
+<div class="ev-search">
+  <label for="evSearch">イベント名で絞り込み</label>
+  <input type="search" id="evSearch" placeholder="例：鹿追、がちゃ、体力制" autocomplete="off">
+</div>
+<p class="ev-count" id="evCount" aria-live="polite"></p>
+<div id="eventList"></div>
+<p class="empty" id="evEmpty" hidden>条件に合うイベントはありません。</p>
+<footer>
+  <p>ひよりのひみつのーと</p>
+  <p>掲載内容は非公式のファンメモです。実際の仕様はゲーム内と公式のお知らせを優先してください。</p>
+  <p><a href="#/">← ひよりのひみつのーと トップへ</a></p>
+</footer>
+</div><!-- /view-events -->
+
+<div id="view-evpage" hidden>
+<p class="crumb"><a href="#/events">← イベント一覧へ戻る</a></p>
+<div id="evPageDetail"></div>
+<footer>
+  <p>ひよりのひみつのーと</p>
+  <p>掲載内容は非公式のファンメモです。実際の仕様はゲーム内と公式のお知らせを優先してください。</p>
+  <p><a href="#/events">← イベント一覧へ</a></p>
+</footer>
+</div><!-- /view-evpage -->
+
+<div id="view-memo" hidden>
+<p class="crumb"><a href="#/">← トップへ戻る</a></p>
+<header>
+  <h1>気になったことメモ</h1>
+  <p class="lede">気になったことを、調べたことと一緒に残しておくメモです。</p>
+  <div class="meta">
+    <span>メモ <b>2件</b></span>
+  </div>
+</header>
+
+<nav class="memo-toc" aria-labelledby="memo-toc-h">
+  <h2 id="memo-toc-h">見出し</h2>
+  <ul>
+    <li><a href="#/memo/senryoku-douki"><span class="memo-toc-title">戦力同期どうすればいいの？</span></a></li>
+    <li><a href="#/memo/shinshitsu"><span class="memo-toc-title">寝室あけた方がいいの？</span></a></li>
+  </ul>
+</nav>
+
+<div class="memo-list">
+  <!-- 新しいメモは、この下に article.memo-entry（id="memo-<slug>"）を追加し、
+       上の見出し一覧と見出し自体に #/memo/<slug> のリンクも足していく -->
+  <article class="memo-entry" id="memo-senryoku-douki">
+    <h2 class="memo-q"><a class="memo-q-link" href="#/memo/senryoku-douki" aria-label="「戦力同期どうすればいいの？」への見出しリンク">戦力同期どうすればいいの？<span class="memo-anchor" aria-hidden="true">#</span></a></h2>
+    <div class="sync-wrap">
+    <table class="sync-table" aria-label="開始・終了時間と、0時閉場・0時前の戦力同期の要否">
+      <colgroup>
+        <col style="width:22%"><col style="width:13%">
+        <col style="width:12%"><col style="width:12%"><col style="width:12%">
+        <col style="width:14%"><col style="width:15%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2"><span hidden>イベント</span></th>
+          <th scope="col" rowspan="2">開始</th>
+          <th scope="colgroup" colspan="3">終了時間</th>
+          <th scope="col" rowspan="2">0時閉場</th>
+          <th scope="col" rowspan="2">0時前に<br>戦力同期</th>
+        </tr>
+        <tr>
+          <th scope="col">1日目</th>
+          <th scope="col">2日目</th>
+          <th scope="col">3日目</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-blue">
+          <th scope="row">統軍演武</th>
+          <td>10:00</td>
+          <td colspan="2">22:00</td>
+          <td class="red">21:00</td>
+          <td>しない</td>
+          <td>不要</td>
+        </tr>
+        <tr class="row-blue">
+          <th scope="row">頂上演武</th>
+          <td>10:00</td>
+          <td class="red" colspan="3">21:00</td>
+          <td class="red">する</td>
+          <td class="red">要</td>
+        </tr>
+        <tr class="row-green">
+          <th scope="row">楚漢</th>
+          <td>10:00</td>
+          <td colspan="2">22:00</td>
+          <td class="red">21:00</td>
+          <td>しない</td>
+          <td>不要</td>
+        </tr>
+        <tr class="row-green">
+          <th scope="row">頂上楚漢</th>
+          <td>10:00</td>
+          <td class="red" colspan="3">21:00</td>
+          <td class="red">する</td>
+          <td class="red">要</td>
+        </tr>
+        <tr class="row-pink">
+          <th scope="row">鹿追<small>（頂上も同じ）</small></th>
+          <td>10:00</td>
+          <td class="red" colspan="3">21:50</td>
+          <td>-</td>
+          <td class="red">要</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </article>
+  <article class="memo-entry" id="memo-shinshitsu">
+    <h2 class="memo-q"><a class="memo-q-link" href="#/memo/shinshitsu" aria-label="「寝室あけた方がいいの？」への見出しリンク">寝室あけた方がいいの？<span class="memo-anchor" aria-hidden="true">#</span></a></h2>
+    <div class="memo-body">
+      <p>寝室に入れると、歴遊、奉仕、善行、ランダム親密・魅力道具の対象外になる。</p>
+      <p>なので、育てたい美女だけ残して残りを寝室に入れると、効率よく分配できるみたい。</p>
+      <p>卓越とかまでのご縁しかいない人は全部入れる、とか育てたい子以外は全部入れる、とか方針は様々だけど入れて効率が悪くなることはほぼないかなといった感じ。</p>
+      <p>元宝いっぱいつかうからお財布とご相談だね…</p>
+    </div>
+    <div class="memo-point">
+      <h3>入れられる最大数</h3>
+      <p class="formula">最大数は美女5人ごとに5増える。最大で美女数−15。</p>
+      <div class="memo-examples" aria-label="最大数の例">
+        <span>美女50人なら35</span>
+        <span>54人でも35</span>
+        <span>55人で40</span>
+      </div>
+    </div>
+  </article>
+</div>
+
+<footer>
+  <p>ひよりのひみつのーと</p>
+  <p>掲載内容は非公式のファンメモです。実際の仕様はゲーム内と公式のお知らせを優先してください。</p>
+  <p><a href="#/">← ひよりのひみつのーと トップへ</a></p>
+</footer>
+</div><!-- /view-memo -->
+
+<div id="view-tools" hidden>
+<p class="crumb"><a href="#/">← トップへ戻る</a></p>
+<header>
+  <h1>ツール</h1>
+  <p class="lede">ちょっとしたツールを置いています。</p>
+</header>
+<div class="page-list" id="toolList"></div>
+<footer>
+  <p>ひよりのひみつのーと</p>
+  <p>掲載内容は非公式のファンメモです。実際の仕様はゲーム内と公式のお知らせを優先してください。</p>
+  <p><a href="#/">← ひよりのひみつのーと トップへ</a></p>
+</footer>
+</div><!-- /view-tools -->
+
+<div id="view-banpu" hidden>
+<p class="crumb"><a href="#/tools">← ツール一覧へ戻る</a></p>
+<header>
+  <h1>番付予想</h1>
+  <p class="lede">
+    番付は3日ごとに、親密 → 宴会 → 魅力 → 経験 → 家来 の順で回っています。
+    今日を含む期間から30回分、番付1〜3の予想を並べました。宴会の期間は色を付けています。<br>
+    ただの予想なので、違うこともあります。そのつもりで見てね。
+  </p>
+  <div class="meta">
+    <span>予想 <b>30回分</b></span>
+    <span>基準 <b>2026年12月21日〜23日 家来・孫</b></span>
+  </div>
+</header>
+<div class="ban-grid" id="banGrid" aria-label="番付予想の一覧"></div>
+<p class="ban-note">
+  あくまで今までの回り方からの予想だよ。順番が入れ替わったり、ずれたりすることもあるから、そのつもりで見てね。
+</p>
+<footer>
+  <p>ひよりのひみつのーと</p>
+  <p>掲載内容は非公式のファンメモです。実際の仕様はゲーム内と公式のお知らせを優先してください。</p>
+  <p><a href="#/tools">← ツール一覧へ</a></p>
+</footer>
+</div><!-- /view-banpu -->
+
+<div id="view-update" hidden>
+<p class="crumb"><a href="#/">← トップへ戻る</a></p>
+<header>
+  <h1>アップデート内容</h1>
+  <p class="lede">
+    メンテナンスで追加された内容をまとめたページだよ。<br>
+    更新するかどうかは気まぐれだから、更新されるかもしれないし、されないかもしれないよ。そのつもりで見てね。
+  </p>
+</header>
+<div class="page-list">
+  <a class="page-card" href="#/update/2026-12-17">
+    <p class="cat">2026年12月17日</p>
+    <h3>メンテナンス内容</h3>
+    <p>新行事は同心同行・終夜演武・宝蓮灯・盛典祝い・雪夜蔵鋒の5つ。新無双家来「沈香」や新美女、燕雲宏図の最適化など。ざっくりまとめと全文の両方を置いています。</p>
+    <p class="go">ページを開く →</p>
+  </a>
+</div>
+<footer>
+  <p>ひよりのひみつのーと</p>
+  <p>掲載内容は非公式のファンメモです。実際の仕様はゲーム内と公式のお知らせを優先してください。</p>
+  <p><a href="#/">← ひよりのひみつのーと トップへ</a></p>
+</footer>
+</div><!-- /view-update -->
+
+<div id="view-update-detail" hidden>
+<p class="crumb"><a href="#/update">← アップデート内容へ戻る</a></p>
+<header>
+  <h1>メンテナンス内容</h1>
+  <p class="lede">2026年12月17日のメンテナンスで追加された内容です。</p>
+  <div class="meta">
+    <span>2026年12月17日</span>
+    <span>新行事 <b>5つ</b></span>
+  </div>
+</header>
+<nav class="tabs" aria-label="表示の切り替え">
+  <a href="#/update/2026-12-17" id="tabSummary">ざっくりまとめ</a>
+  <a href="#/update/2026-12-17/full" id="tabFull">全文</a>
+</nav>
+<div class="memo-list" id="updateSummary">
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新行事は5つ</h2>
+<div class="memo-body update-body">
+<h3>同心同行</h3>
+<p>友達1人とペアを組んで番付を競う行事。全国番付挑戦に参加すると、その上昇分が共同番付にも加算されるよ。2人の合計が部隊の成績になる。毎日ログインで出席カウントが進んで、【風雅の友】を2人とも解放すると両方の報酬に加えて同行進物報酬ももらえる。あと札集めのコレクション要素もあって、図鑑をコンプすると報酬。重複した札は交換したり仲間に贈ったりできるけど、受取期間に入ると交換・贈呈はストップ。未使用の札は行事終了後に回収されるよ。</p>
+<h3>終夜演武</h3>
+<p>組内の収入番付で上位60位までの商会だけ参加できる、夜の戦場イベント。統軍演舞の戦場対抗の夜版って感じで、徴兵が速くなって兵符もいっぱいもらえて、行軍も戦闘も時短。聚将旗で「神兵降臨」すると援軍5隊を呼べるけど、援軍は戦功をもらえないよ。終わったら洛陽を取った陣営で戦功トップの人が皇帝になって、商会会長は魏・蜀・呉の王になれるよ。</p>
+<h3>宝蓮灯</h3>
+<p>沈香っていう少年を育てる行事。行動力を使って功法を修練して、サイコロを振って盤上を進むすごろくみたいな感じ。ステージで宝物を持ち出すと「仙玉」に変わるよ。ステージごとに上限があって、一括クリアでも上限分もらえる。霊力圧力が100%になるとボスが出るよ。龍宮鑑定は珍宝の値段を当てるゲームで、3回に分けて提示して、最後に「珍宝の総価値－最終提示額」で精算。価値を上回ってたら仙玉ゲット、下回ってたら仙玉を失うよ。</p>
+<h3>盛典祝い</h3>
+<p>事前豪謝で慶賀値を貯めると、もらえる代金券宝箱の品質が上がるよ。毎日ログインで報酬あり。代金券は通宝でしか買えなくて、購入金額が券面を超えたときだけ差し引きで使えるよ。</p>
+<h3>雪夜蔵鋒</h3>
+<p>身分等級10級から参加できるよ。七しべ牡丹を使って報酬抽選するガチャっぽいやつで、無双の璧玉が出ることも。毎日の任務で七しべ牡丹がもらえて、得点で個人番付が作られるよ。</p>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新キャラ・新アイテム</h2>
+<div class="memo-body update-body">
+<ul>
+<li>新無双家来「沈香」：農民家来で、最初は卓越。開山神斧で伝説～無双に育てられるよ。才能「蓮影双生」のおかげで昇級しなくても最高等級と同じ等級になれるらしい。服装も5着追加。</li>
+<li>新美女「三聖母」（服装「湖心蓮池」）、新収蔵品「宝蓮灯」。</li>
+<li>伝説美女「幻戯」（侠、服装「魚竜漫衍」）、「凌夏」（商、服装「疾風滑走」）。影娘の新服装「無痕の夜」は豪華服で「艶麗無双」シリーズ。</li>
+<li>特殊称号「武聖再世」「同心同行」（世界銭神爺と同等）、「蓋世豪傑」（洲級銭神爺と同等）。動く商会旗「終夜演武問鼎旗」も追加。</li>
+<li>収蔵品：無双「刻花鎏金銀箱」「三螭献瑞」「馳光逐雲」、伝説「氷蓮凝霜」「霊根金縷」「仙鹿銜芝」「翠蓮流光」「四季の移ろい」「金杖降霊」。</li>
+<li>生民：神話「文帝」「光武帝」、無双「霍去病」「張騫」、伝説「班昭」「張衡」。</li>
+<li>昇進道具：「青凝-万春錦嚢」「花朝-百花傘」「市舶使-燈発銃」「何曠-小札甲の腕甲」など。対応する美女を持ってて「宿世の縁」の才能を上げると、美女を無双に昇進させたり無双等級を上げたりできるよ。</li>
+</ul>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">燕雲宏図の最適化</h2>
+<div class="memo-body update-body">
+<ul>
+<li>「演舞場」機能が追加。三日目の指定時間帯に開放される場所で、余ってる部隊や戦争の角笛を投入して兵士と戦うと功績がもらえるよ。</li>
+<li>部隊に「戦術訓練」機能が追加。野外や周遊探索で訓練点を貯めて、部隊の訓練才能等級を上げると兵数上限アップとか鼓舞再起のクールダウン短縮とか行軍速度アップとかの恩恵あり。</li>
+<li>探索に新事件「西夏の旅人」が追加。出会うとランダムな探索バフがもらえるよ。</li>
+<li>「自動舗装」機能が追加。領地から一定マス以内の地点を選ぶと、道中の野外地を占領しながら自動で探索してくれるよ。</li>
+<li>「燕雲奪還」報酬が追加。最高位の戦場ですべての城池と基地を占領すると、会員全員が報酬をもらえるよ。</li>
+<li>珍しい記号入りの商会名やプレイヤー名が「？」って表示される不具合の修正。画面表示やテキスト、カクつきの改善も。</li>
+</ul>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">その他の最適化・修正</h2>
+<div class="memo-body update-body">
+<ul>
+<li>終夜演武で神話万象の効果に対応。設定で珍獣の獲得演出を個別に表示/非表示にできるようになったよ。</li>
+<li>珍宝項目「魅力2倍」「親密2倍」は、美女に指定道具を贈呈したときだけ2倍になるって説明が追加されたよ。</li>
+<li>ポップアップの下の内容がタップできない不具合、BGM・効果音オフでも青帝登場アニメで音が出る不具合の修正。</li>
+<li>英霊の試練の報酬受取期間の衣装表示、主人ホーム画面のボタン位置、書物屋のテキストや番付表示の調整。</li>
+<li>商会の護送中の略奪は毎週3回までになったよ。</li>
+<li>「海王食事処」「怒涛斬魁」「街角迎春」「敦煌石窟」の発動パックに無料パックと元宝包が追加。発動後に3つから1つ選んで購入できて、元宝包と現金パックを買うと無料パックも追加でもらえるよ。</li>
+<li>珍宝収蔵室にカスタム計画機能が追加。神話万相才能が「天下第一」「商決の選」「天下棋局」「花石綱シリーズ」「海王食事処」「始皇帝陵」に対応。海王食事処の資源争奪戦の責任者の戦力計算方法の調整と表示の最適化。</li>
+</ul>
+</div></article>
+</div>
+<div class="memo-list" id="updateFull" hidden>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新行事「同心同行」</h2>
+<div class="memo-body update-body">
+<p>心を同じくし、番付上位を目指してともに歩みましょう。親しい友人1人と部隊を組んで同心同行の約束を結んで、【共同番付挑戦】【同行出席】【札図鑑収集】に取り組んでいきましょう。</p>
+<h3>一、共同番付挑戦</h3>
+<ol>
+<li>行事には複数の番付があります。それぞれの番付が、行事期間中に開催される全国番付挑戦に対応しています。全国番付挑戦行事に参加すると、その個人上昇分が対応する番付にも加算されます。</li>
+<li>この行事には、1人で参加することも、誰か1人を招いて一緒に参加することもできます。1人で参加する場合は、個人上昇分がそのまま番付成績となり、一緒に参加する場合は、2人の上昇分の合計が部隊成績となります。</li>
+<li>番付はいずれも個人または部隊の成績順に決まり、順位に応じた総番付得点が配布されます。各番付で獲得した得点の合計が総合番付に計上されます。</li>
+<li>行事が終了すると、総合番付得点の合計で最終順位が決定されます。部隊で獲得した総合番付報酬は、2人ともが受け取れます。</li>
+</ol>
+<h3>二、同行出席</h3>
+<ol>
+<li>行事期間中は毎日、ログインした時点で出席完了となり、合計出席日数が加算されます。合計出席日数が所定の条件を満たすと、解放された報酬を受け取れます。</li>
+<li>自分が【風雅の友】を解放すると、所定の報酬を獲得できます。部隊の友人が【風雅の友】を解放すると、所定の報酬を獲得できます。</li>
+<li>2人ともが【風雅の友】を解放すると、どちらも【風雅の友】【莫逆の友】報酬の両方に加え、同行進物報酬を受け取れます。</li>
+</ol>
+<h3>三、札図鑑収集</h3>
+<ol>
+<li>行事期間中、回顧札集を開くか選択札を使用することで、さまざまな品質の回顧札を獲得できます。</li>
+<li>回顧札集と札図鑑は上等・優秀・卓越・伝説・無双の5つの品質に分かれており、品質によって出現する札の範囲も異なります。</li>
+<li>札図鑑1冊分に含まれる全ての札を集めると、その図鑑の網羅報酬を獲得できます。全ての札図鑑の札を集めれば、さらに完全網羅報酬も受け取れます。</li>
+<li>重複して獲得した札は、交換ホールで他の主人と交換できます。部隊を組んでいた場合は、仲間に贈呈することも可能です。</li>
+<li>受取期間に入ると、札の交換や贈呈は停止されます。ただし、残っていた札集の開封や完成した札図鑑の報酬受取は続けられます。</li>
+<li>行事終了後、未使用の札集や選択札、行事札は回収されます。また、今期の札図鑑収集記録は綾羅閣の【札図鑑収集】に保存されます。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新行事「終夜演武」</h2>
+<div class="memo-body update-body">
+<h3>一、参加資格</h3>
+<ol>
+<li>行事が始まると、組内の収入番付で上位60位までの商会が参加資格を獲得します。参加資格を得た全国の商会が頂点を目指して争うことになります。</li>
+<li>組内の参加資格を得られなかった場合でも、収入番付が統軍演舞の条件を満たしていれば、統軍演舞に割り当てられ、同じ組内の有資格商会同士で競い合うことになります。</li>
+</ol>
+<h3>二、戦場対抗</h3>
+<ol>
+<li>終夜演武は統軍演舞の戦場対抗を踏襲したもので、上位の商会同士が夜の戦場で戦うものです！</li>
+<li>終夜演武は思う存分腕を振るえるよう、統軍演舞と比べて、銀両徴兵速度と兵符徴兵数量の大幅な上昇、行軍時間と戦闘時間の大幅短縮が採用されています。</li>
+<li>聚将旗を使用して「神兵降臨」を行うと、指定した城池に援軍5隊を派遣できます。援軍の兵数上限は、その商会で最も収入の高い主人の士・農・工・商・侠の兵数上限と同じになります。</li>
+<li>天降神兵で呼び出した援軍は、戦闘後も戦功を獲得できません。</li>
+</ol>
+<h3>三、封王大典</h3>
+<ol>
+<li>行事終了時に中心都市【洛陽】を占領している陣営内で、戦功が最も高い主人が皇帝となり、同陣営の他の主人に称号を授けられます。</li>
+<li>行事終了時点で、各陣営内の戦功が最も高い商会会長は魏・蜀・呉の王となり、会員に称号を授けられます。</li>
+<li>行事終了後、終夜演武に参加したすべての主人は、封王大典で皇帝や王を称賛できます。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新行事「宝蓮灯」</h2>
+<div class="memo-body update-body">
+<p>蓮灯が道を照らすなか、少年は困難を乗り越えていく。通天術を修め、斧を振るいて仲間を救おう！</p>
+<h3>一、花果山の修練</h3>
+<ol>
+<li>行動力を使用することで、功法の修練ができます。修練すると功法の昇級、沈香の体力・攻撃力・戦力の上昇、さらに対応する功法と強化項目の解放ができます。</li>
+<li>修練を始めると、沈香はサイコロを振って盤上を進み、功法の悟り値バフを獲得します。</li>
+<li>修練では、商店で必要な物資と交換するための道具も獲得できます。</li>
+</ol>
+<h3>二、ステージ挑戦</h3>
+<ol>
+<li>行事では様々なテーマのステージが設定されています。さまざまな部屋の探索地点を捜索することで、宝物や功法、功法強化を見つけられます。</li>
+<li>その回で使用する功法と功法強化を3つから1つ選択できます。敵を倒したり、持ち出したりするのに役立つこと間違いなしです！</li>
+<li>ステージ内で獲得した宝物を無事持ち出すと、自動で「仙玉」に変換されます。仙玉の獲得量にはステージごとに上限があり、一括クリアではその上限数をそのまま獲得できます。</li>
+<li>各ステージには特定の「収集物」があります。無事持ち出すと収集報酬を受け取れます。ステージごとに受け取れる収集物は1つのみです。一括クリアではそのステージの収集報酬をそのまま獲得できます。</li>
+<li>探索期間中は、霊力の波動に遭遇することがあります。霊力圧力が100%に達すると、霊力異常状態となって、ボスが出現します。</li>
+</ol>
+<h3>三、龍宮鑑定</h3>
+<ol>
+<li>龍宮鑑定は主に「鑑定競売」「利益番付」「お目が高い」の3つに分かれています。</li>
+<li>毎日18:00になると、同日の単回の鍛錬で収集した仙玉の最高値に基づいて基礎仙玉が配布されます（配布は1日1回のみ）。</li>
+<li>鑑定は3回に分けて行われます。いずれの回でも、珍宝は黒い影の状態から始まります。その輪郭や価格、既存の手がかりをもとに、珍宝の価値を判断して一式分の価格を提示する必要があります。</li>
+<li>どの回もまずは仮提示を行います。条件を満たしていると、そのまま珍宝の帰属を確定できます。条件を満たしていない場合は、次の価格提示に進みます。このとき、提示段階ごとに1回かぎり、価格の調整ができます。提示後は変更できません。</li>
+<li>珍宝を獲得した後は精算です。「珍宝の総価値－最終提示額」の額に基づき、珍宝の価値が提示額を上回れば仙玉を獲得、下回れば仙玉を失います。珍宝を獲得できなかった場合、損益は発生しません。</li>
+</ol>
+<h3>四、番付</h3>
+<ol>
+<li>進度に基づいたステージ番付が作成されます。進度が同じ場合は沈香戦力の高い方が上位となります。</li>
+<li>獲得した最高仙玉の合計に基づいて、仙玉番付も作成されます。</li>
+<li>鑑定番付は最終的な利益の合計に基づく番付で、順位に応じた報酬が配布されます。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新たな無双家来「沈香」が追加</h2>
+<div class="memo-body update-body">
+<ol>
+<li>家来：新たな農民家来の沈香が追加されます。初期品質は卓越で、開山神斧を消費して開山斧決を上昇させることにより、伝説～無双へと昇進できます。沈香には、強力な宝蓮灯のお助け能力を有しており、才能「蓮影双生」により昇級しなくても、最高等級の家来と同じ等級になれます。沈香は動物との親和力もあり、珍獣による収入を一定割合分、親和家来に付与できます。さらに服装として普通服「天庭脱出」、普通服「花果小聖」、普通服「大暴れ孫悟空」、普通服「宝蓮光華」、華麗服「力劈華山」があります。</li>
+<li>美女：新たな美女「三聖母」と、三聖母の美女服装―「湖心蓮池」が追加されます。</li>
+<li>収蔵品：新たな無双収蔵品「宝蓮灯」が追加されます。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新行事「盛典祝い」</h2>
+<div class="memo-body update-body">
+<p>開封のめでたき日を、みんなで祝おう！</p>
+<h3>一、事前豪謝</h3>
+<ol>
+<li>事前豪謝で任務を完了すると、慶賀値を獲得できます。慶賀値が高いほど、事前行事終了時に獲得できる代金券宝箱の品質も高くなります！</li>
+</ol>
+<h3>二、盛典祝い</h3>
+<ol>
+<li>毎日ログインするとさまざまな報酬を獲得できます。盛典祝いを購入すると、事前段階と同じ代金券宝箱をもう1つ獲得できます。</li>
+</ol>
+<h3>三、代金券について</h3>
+<ol>
+<li>代金券を使用する際は、通宝でのみ購入できます。</li>
+<li>購入金額が券面の金額を上回っている場合に限り、その金額を差し引く形で使用できます。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新行事「雪夜蔵鋒」</h2>
+<div class="memo-body update-body">
+<ol>
+<li>身分等級が10級に達すると行事に参加できます。</li>
+<li>美女「影娘」の新服装―「無痕の夜」が追加されます。</li>
+<li>雪夜蔵鋒には、行事参加、交換商店、行事任務の3つがあります。</li>
+</ol>
+<ul>
+<li>行事参加：行事に参加して七しべ牡丹を消費し、報酬抽選を行えます。対応する道具報酬と得点報酬を獲得できます。</li>
+<li>交換商店：雪夜蔵鋒で報酬抽選を行う際、無双の璧玉を獲得するチャンスがあります。交換商店で貴重な報酬と交換できます。</li>
+<li>行事任務：行事期間中、毎日の任務をこなすことで一定量の七しべ牡丹を獲得できます。</li>
+</ul>
+<ol>
+<li>行事期間中に獲得した得点に基づいて個人番付が作成され、順位報酬を受け取れます。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">特殊称号を追加</h2>
+<div class="memo-body update-body">
+<ol>
+<li>新たな特殊称号：「武聖再世」「同心同行」（称号等級は「世界銭神爺」と同等）</li>
+<li>新たな特殊称号：「蓋世豪傑」（称号等級は「洲級銭神爺」と同等）</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新たな動く商会旗：「終夜演武問鼎旗」</h2>
+<div class="memo-body update-body">
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新たな伝説美女「幻戯」を追加</h2>
+<div class="memo-body update-body">
+<ol>
+<li>奇術が嘘か真かなんてどうでもいいでしょう？欲しいのは、あなたの驚きの声と拍手だけ。職業：侠</li>
+<li>新幻戯服装：「魚竜漫衍」</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新たな伝説美女「凌夏」を追加</h2>
+<div class="memo-body update-body">
+<ol>
+<li>飛輪を踏みしめて舞い上がる。燕の身軽さで天を突き抜けん。職業：商</li>
+<li>新凌夏服装：「疾風滑走」</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新たな美女服装が追加</h2>
+<div class="memo-body update-body">
+<p>美女「影娘」の服装「無痕の夜」</p>
+<ol>
+<li>服装品質は豪華服で、「艶麗無双」シリーズに属します。</li>
+<li>対応する美女の「艶麗無双」シリーズ服装と、特定の服装を対応等級まで強化すると、無双に昇進できます。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新たな収蔵品を追加</h2>
+<div class="memo-body update-body">
+<ol>
+<li>新無双収蔵品：「刻花鎏金銀箱」</li>
+<li>新伝説収蔵品：「氷蓮凝霜」「霊根金縷」「仙鹿銜芝」</li>
+<li>新たな無双収蔵品：「三螭献瑞」、「馳光逐雲」</li>
+<li>新たな伝説収蔵品「翠蓮流光」、「四季の移ろい」、「金杖降霊」</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">一寸天地の生民を追加</h2>
+<div class="memo-body update-body">
+<ol>
+<li>新神話生民：「文帝」</li>
+<li>新無双生民：「霍去病」</li>
+<li>新伝説生民：「班昭」</li>
+<li>新神話生民：「光武帝」</li>
+<li>新無双生民：「張騫」</li>
+<li>新伝説生民：「張衡」</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">新たな昇進道具</h2>
+<div class="memo-body update-body">
+<ol>
+<li>「青凝-万春錦嚢」、「花朝-百花傘」</li>
+<li>「市舶使-燈発銃」、「何曠-小札甲の腕甲」</li>
+<li>対応する美女を所持し、「宿世の縁」の才能を指定等級まで上昇させると、美女を無双に昇進、または無双等級を上昇させることができます。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">行事「燕雲宏図」の最適化</h2>
+<div class="memo-body update-body">
+<ol>
+<li>新たに「演舞場」機能を追加しました。三日目の指定時間帯に開放される場所で、余っている部隊や戦争の角笛を投入して演舞場の兵士と戦うことで、功績を獲得できます。</li>
+<li>部隊に「戦術訓練」機能を追加しました。野外や周遊探索で訓練点を獲得できます。部隊の訓練才能等級を上げることで、兵数上限拡張や鼓舞再起のクールダウン短縮、行軍速度上昇などの恩恵を受けられます。</li>
+<li>探索に新たな事件「西夏の旅人」が追加されました。西夏の旅人に出会うと、ランダムな探索バフ効果を獲得できます。</li>
+<li>処置に「自動舗装」機能を追加しました。領地から一定マス以内の地点を選んで自動舗装を開始すると、道中の野外地を占領しながら自動で探索できます。</li>
+<li>新たに「燕雲奪還」報酬を追加しました。最高位の戦場内ですべての城池と基地を占領すると、会員全員が「燕雲奪還」報酬を獲得できます。</li>
+<li>一部の珍しい記号を含む商会名やプレイヤー名が「？」と表示される不具合を修正しました。</li>
+<li>一部の画面表示効果、テキスト、カクつきの問題を改善しました。</li>
+</ol>
+</div></article>
+<article class="memo-entry update-entry">
+<h2 class="memo-q">最適化</h2>
+<div class="memo-body update-body">
+<ul>
+<li>最適化：新行事【終夜演武】で、神話万象による効果に対応しました。</li>
+<li>最適化：【設定-共通設定】で、珍獣の獲得演出を個別に表示/非表示を設定できるようになりました。非表示にした珍獣は、獲得してもポップアップが表示されなくなります。</li>
+<li>最適化：誤解の可能性のあった珍宝項目「魅力2倍」「親密2倍」に、「美女に指定道具を贈呈した時のみ2倍の効果が発動する」旨の説明を追加しました。</li>
+<li>最適化：珍宝項目が有効化されてポップアップが表示された際、ポップアップの下にある内容をタップできない不具合を修正しました。</li>
+<li>最適化：BGM、効果音をオフにしていても、青帝登場アニメの視聴時に音が出てしまう不具合を修正しました。</li>
+<li>最適化：行事「英霊の試練」の報酬受取期間における主人の衣装表示を最適化しました。</li>
+<li>最適化：「書物屋-開封商局」の「符籙札-回帰の印」にあった誤ったテキストを修正しました。</li>
+<li>最適化：主人ホーム画面の銭神の贈り物と人気値のボタン位置を調整しました。</li>
+<li>最適化：「書物屋-吉祥質屋」、「書物屋-開封商局」の番付表示を最適化しました。</li>
+<li>最適化：商会の護送中に略奪できる回数を毎週3回までに調整しました。</li>
+<li>最適化：行事「海王食事処」、「怒涛斬魁」、「街角迎春」、「敦煌石窟」の発動パックを最適化し、無料パックと元宝包を新たに追加しました。発動後、3つから1つを選んで購入できます。さらに、元宝包と現金パックを購入すると、無料パックも追加で獲得できます。</li>
+<li>最適化：珍宝収蔵室に「最適化」を追加し、カスタム計画機能を追加しました。組み合わせを完了した計画は、素早く切り替えが可能になります。</li>
+<li>最適化：神話万相才能が「天下第一」、「商決の選」、「天下棋局」、「花石綱シリーズ」、「海王食事処」、「始皇帝陵」の行事に対応しました。</li>
+<li>最適化：海王食事処の資源争奪戦をより快適に楽しめるよう、責任者の戦力の計算方法を調整しました。さらに、争奪戦の表示も最適化しています。</li>
+</ul>
+</div></article>
+</div>
+<footer>
+  <p>ひよりのひみつのーと</p>
+  <p>掲載内容は非公式のファンメモです。実際の仕様はゲーム内と公式のお知らせを優先してください。</p>
+  <p><a href="#/update">← アップデート内容へ</a></p>
+</footer>
+</div><!-- /view-update-detail -->
+
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // 開催履歴（開始日）。2026-12-20 時点の記録。
+  var EVENTS = [
+    { id:"kaishinto", name:"海神島", target:"舞", dates:["2026-02-01","2026-05-02","2026-08-30"],
+      note:"平均ではすでに開催時期を過ぎており、10種の中で最も「来ていない」状態です。" },
+    { id:"shosai", name:"昭塞行", target:"王昭君", dates:["2026-02-07","2026-05-11","2026-08-09","2026-11-15"],
+      note:"甄嬛伝の改名・後継イベント。1回に2〜3ブロック連続開催されます。" },
+    { id:"houshin", name:"封神演義", target:"楊戩", dates:["2026-02-25","2026-06-22","2026-09-08","2026-12-12"],
+      note:"直近は2026年12月12日に開催されたばかりです。" },
+    { id:"shochi", name:"小柒育生記", target:"小柒", dates:["2026-03-03","2026-06-01","2026-09-16","2026-12-06"],
+      note:"2026年12月6日に開催されたばかりで、次回は春ごろの見込みです。" },
+    { id:"mokuran", name:"木蘭戦記", target:"花木蘭", dates:["2026-04-02","2026-07-22","2026-10-01"],
+      note:"間隔の振れ幅が大きく（71〜111日）、予想期間も広めです。海神島の次点候補。" },
+    { id:"kaisenka", name:"懐仙歌", target:"李白", dates:["2026-04-14","2026-07-10","2026-10-19"],
+      note:"" },
+    { id:"kokufusai", name:"黒風砦", target:"瓢箪仙人", dates:["2026-04-26","2026-08-21","2026-11-30"],
+      note:"平均間隔109日と、10種の中で最も間隔が空きやすいイベントです。" },
+    { id:"sou", name:"宋の相棒", target:"八郎", dates:["2026-07-01","2026-10-07"],
+      note:"記録はまだ2回のみ。間隔は1回分だけなので予想は目安程度です。" },
+    { id:"sanga", name:"山河の饗宴", target:"江南美人", dates:["2026-05-23","2026-07-31","2026-11-03"],
+      note:"平均間隔82日と最も短く、比較的こまめに開催されています。" },
+    { id:"hourento", name:"宝蓮灯", target:"沈香", dates:[], isNew:true,
+      note:"2026年12月17日のメンテナンスで追加された新行事。初開催を待っている段階です。" }
+  ];
+
+  var DAY = 86400000;
+  function parse(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function addDays(d,n){ return new Date(d.getTime()+n*DAY); }
+  function fmt(d){ return (d.getMonth()+1)+"/"+d.getDate(); }
+  function fmtY(d){ return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"; }
+  function fmtShort(d){
+    return (d.getFullYear()!==2026 ? d.getFullYear()+"年" : "") + (d.getMonth()+1)+"月"+d.getDate()+"日";
+  }
+
+  EVENTS.forEach(function(ev){
+    ev.parsed = ev.dates.map(parse);
+    ev.gaps = [];
+    for (var i=1;i<ev.parsed.length;i++){
+      ev.gaps.push(Math.round((ev.parsed[i]-ev.parsed[i-1])/DAY));
+    }
+    if (ev.gaps.length){
+      ev.avg = ev.gaps.reduce(function(a,b){return a+b;},0)/ev.gaps.length;
+      ev.last = ev.parsed[ev.parsed.length-1];
+      ev.center = addDays(ev.last, Math.round(ev.avg));
+      ev.from = addDays(ev.last, Math.min.apply(null,ev.gaps));
+      ev.to = addDays(ev.last, Math.max.apply(null,ev.gaps));
+    }
+  });
+
+  var forecastOrder = EVENTS.filter(function(e){return e.center;})
+    .slice().sort(function(a,b){return a.center-b.center;});
+
+  /* ---- トップ：今開催中・次のイベント ----
+     期間を古い順に並べておくと、今日の日付（日本時間）で自動で切り替わる。
+     いまの期間が過ぎたら次の期間が「いま」に繰り上がり、その先の期間が
+     まだリストになければ「まだわからないよ」と表示される。
+     新しい期間が分かったら、末尾に1件追加するだけでよい。
+     イベント名がイベント一覧のページ名（「鹿追隋唐/頂上鹿追」のような合体ページは
+     スラッシュ区切りのどちらか）と一致すれば、自動でそのページへのリンクになる。 */
+  var PERIODS = [
+    {
+      start:"2026-12-18", end:"2026-12-20",
+      events:[
+        { name:"棋士との遭遇" },
+        { name:"艶麗無双", detail:"極夜、花嫁の妹、苗疆聖女、語り部" },
+        { name:"海王食事処" }
+      ],
+      banpu:["売上番付","荘園番付","商会経験番付"],
+      weekend:["榷場（12月19日〜20日）"]
+    },
+    {
+      start:"2026-12-21", end:"2026-12-23",
+      events:[
+        { name:"魔女の夜" },
+        { name:"頂上鹿追", detail:"商会家来売上：上位576商会（1〜394鯖）" },
+        { name:"鹿追隋唐", detail:"商会家来売上：上位48商会（395〜404鯖）" }
+      ],
+      banpu:["家来番付","孫番付"],
+      weekend:[]
+    }
+  ];
+
+  function fmtRange(p){
+    var start = parse(p.start), end = parse(p.end);
+    return (start.getMonth()+1)+"月"+start.getDate()+"日〜"+
+      (end.getMonth()!==start.getMonth() ? (end.getMonth()+1)+"月" : "")+end.getDate()+"日";
+  }
+
+  // 日本時間の現在日時（端末のタイムゾーンによらない）
+  function tokyoParts(){
+    try{
+      var parts = new Intl.DateTimeFormat("en-US",{
+        timeZone:"Asia/Tokyo", year:"numeric", month:"numeric", day:"numeric",
+        hour:"numeric", minute:"numeric", second:"numeric", hourCycle:"h23"
+      }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function(part){ o[part.type] = +part.value; });
+      if (o.year && o.month && o.day) return o;
+    }catch(e){}
+    var d = new Date();
+    return { year:d.getFullYear(), month:d.getMonth()+1, day:d.getDate(),
+             hour:d.getHours(), minute:d.getMinutes(), second:d.getSeconds() };
+  }
+  function todayJST(){
+    var p = tokyoParts();
+    return new Date(p.year, p.month-1, p.day);
+  }
+
+  // イベント名から個別ページへのリンク先を探す。ページがない名前は null（リンクなし）。
+  // EVENT_PAGES はこの下で定義されるので、最初の描画では null になり、
+  // 定義後に renderNow() を呼び直してリンクを付ける。
+  function periodEventLink(name){
+    if (typeof EVENT_PAGES === "undefined" || !EVENT_PAGES) return null;
+    for (var i = 0; i < EVENT_PAGES.length; i++){
+      var p = EVENT_PAGES[i];
+      if (p.name.split("/").indexOf(name) !== -1)
+        return p.musou ? "#/event/"+p.musou : "#/events/"+p.slug;
+    }
+    return null;
+  }
+
+  function periodCard(p, isNext, today){
+    var start = parse(p.start), end = parse(p.end);
+    var status, cls;
+    if (today >= start && today <= end){ status = "開催中"; cls = ""; }
+    else if (today < start){ status = isNext ? "次のイベント" : "まもなく"; cls = " soon"; }
+    else { status = "終了"; cls = " done"; }
+    var html = '<article class="period-card'+(isNext ? " next-card" : "")+'">'+
+      '<div class="period-top"><span class="period-when">'+fmtRange(p)+
+      '</span><span class="status'+cls+'">'+status+'</span></div>'+
+      '<h3>イベント</h3><ul class="ev-list">'+
+      p.events.map(function(e){
+        var href = periodEventLink(e.name);
+        var name = href ? '<a class="ev-link" href="'+href+'">'+e.name+'</a>' : e.name;
+        return "<li>"+name+(e.detail ? "<small>"+e.detail+"</small>" : "")+"</li>";
+      }).join("")+"</ul>";
+    if (p.banpu && p.banpu.length){
+      html += '<h3>番付</h3><div class="banpu">'+
+        p.banpu.map(function(b){ return "<span>"+b+"</span>"; }).join("")+"</div>";
+    }
+    if (p.weekend && p.weekend.length){
+      html += '<h3>週末イベント</h3><ul class="ev-list">'+
+        p.weekend.map(function(w){
+          var m = w.match(/^([^（]+)(（.*）)?$/);
+          var href = m ? periodEventLink(m[1]) : null;
+          return "<li>"+(href
+            ? '<a class="ev-link" href="'+href+'">'+m[1]+'</a>'+(m[2] || "")
+            : w)+"</li>";
+        }).join("")+"</ul>";
+    }
+    return html+"</article>";
+  }
+
+  function unknownCard(isNext, note){
+    return '<article class="period-card'+(isNext ? " next-card" : "")+'">'+
+      '<div class="period-top"><span class="period-when">'+
+        (isNext ? "次の期間" : "いまの期間")+'</span>'+
+      '<span class="status soon">未定</span></div>'+
+      '<p class="unknown">'+(isNext
+        ? "次のイベントはまだわからないよ。<br>楽しみだね"
+        : "いまのイベントはまだわからないよ。<br>楽しみだね")+
+      (note ? "<br>"+note : "")+'</p></article>';
+  }
+
+  var nowGrid = document.getElementById("nowGrid");
+  function renderNow(){
+    var today = todayJST();
+    var list = PERIODS.slice().sort(function(a,b){
+      return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0);
+    });
+    var current = null, next = null, lastEnded = null;
+    list.forEach(function(p){
+      if (parse(p.start) <= today && today <= parse(p.end)) current = p;
+      else if (parse(p.start) > today && !next) next = p;
+      else if (parse(p.end) < today) lastEnded = p;
+    });
+    // いまの期間が過ぎていたら、次の期間が「いま」に繰り上がる。
+    // その先がまだ分かっていなければ、未定のカードを出す。
+    var left = current ? periodCard(current, false, today)
+      : unknownCard(false, lastEnded
+          ? "直近で分かっていた"+fmtRange(lastEnded)+"の期間は終了しています。"
+          : "");
+    var right = next ? periodCard(next, true, today) : unknownCard(true, "");
+    nowGrid.innerHTML = left + right;
+  }
+  renderNow();
+
+  // ページを開いたまま日付が変わっても切り替わるように、日本時間の0時に描き直す
+  (function scheduleMidnight(){
+    var p = tokyoParts();
+    var elapsed = (((p.hour||0) % 24)*3600 + (p.minute||0)*60 + (p.second||0)) * 1000;
+    setTimeout(function(){ renderNow(); scheduleMidnight(); }, 86400000 - elapsed + 1000);
+  })();
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) renderNow();
+  });
+
+  /* ---- トップ：無双イベント予想3回分（予想の早い順に上位3つ） ---- */
+  var FORECAST_NOTES = {
+    "海神島": {
+      when:"12月24日か27日ごろ",
+      sub:"平均では12月13日ごろ。12月21日〜23日に無双がないため、次の期間が有力。",
+      note:"前回8月30日。最も長く来ていません。"
+    },
+    "木蘭戦記": { note:"前回10月1日。間隔の振れ幅が大きく、予想期間も広め。" },
+    "宋の相棒": { note:"前回10月7日。記録はまだ2回だけなので目安程度。" }
+  };
+  document.getElementById("forecast3").innerHTML =
+    forecastOrder.slice(0,3).map(function(ev, i){
+      var over = FORECAST_NOTES[ev.name] || {};
+      var when = over.when || (fmtShort(ev.center)+"ごろ");
+      var sub = over.sub || (ev.gaps.length > 1
+        ? "予想期間は"+fmt(ev.from)+"〜"+fmt(ev.to)+"（平均間隔"+ev.avg.toFixed(1)+"日）"
+        : "平均間隔"+ev.avg.toFixed(1)+"日からの予想");
+      return '<a class="f-card" href="#/event/'+ev.id+'">'+
+        '<span class="f-rank">'+(i+1)+'</span>'+
+        '<span class="f-main"><span class="f-name">'+ev.name+'</span>'+
+        '<span class="f-target">対象家来：'+ev.target+'</span></span>'+
+        '<span class="f-when">'+when+'</span>'+
+        '<p class="f-sub">'+sub+(over.note ? ' '+over.note : '')+'</p>'+
+        '</a>';
+    }).join("");
+
+  /* ---- 予想カレンダーチャート ---- */
+  var RANGE_START = parse("2026-11-24"), RANGE_END = parse("2027-04-12");
+  var span = RANGE_END - RANGE_START;
+  function pct(d){ return ((d-RANGE_START)/span*100).toFixed(2)+"%"; }
+
+  var scale = document.getElementById("chartScale");
+  ["2026-12-01","2027-01-01","2027-02-01","2027-03-01","2027-04-01"].forEach(function(s){
+    var d = parse(s), el = document.createElement("span");
+    el.style.left = pct(d);
+    el.textContent = (d.getMonth()+1)+"月";
+    scale.appendChild(el);
+  });
+
+  var rows = document.getElementById("chartRows");
+  var today = parse("2026-12-20");
+  var line = document.createElement("div");
+  line.className = "today-line";
+  line.style.left = "calc(150px + (100% - 150px) * " + ((today-RANGE_START)/span) + ")";
+  rows.appendChild(line);
+
+  forecastOrder.forEach(function(ev, idx){
+    var row = document.createElement("div"); row.className = "crow";
+    var left = Math.max(0,(ev.from-RANGE_START)/span*100);
+    var width = Math.max(1.5,(ev.to-ev.from)/span*100);
+    row.innerHTML =
+      '<div class="cname"><a class="ev-link" href="#/event/'+ev.id+'">'+ev.name+'</a><small>対象：'+ev.target+'</small></div>'+
+      '<div class="track">'+
+        '<div class="window'+(idx<2?" hot":"")+'" style="left:'+left+'%;width:'+width+'%"></div>'+
+        '<div class="avg-dot" style="left:'+pct(ev.center)+'"></div>'+
+      '</div>'+
+      '<div class="cdate">中心 <b>'+fmtShort(ev.center)+'ごろ</b>（'+fmt(ev.from)+'〜'+fmt(ev.to)+'）</div>';
+    rows.appendChild(row);
+  });
+
+  /* ---- イベントカード ---- */
+  var cardsEl = document.getElementById("cards");
+  var sortSel = document.getElementById("sortSel");
+  var soonChip = document.getElementById("soonChip");
+  var soonOnly = false;
+  var SOON_LIMIT = parse("2027-01-31");
+
+  function cardHTML(ev){
+    var badge = ev.isNew ? '<span class="badge new">NEW</span>'
+      : (forecastOrder[0]===ev ? '<span class="badge">次に来そう</span>'
+      : (forecastOrder[1]===ev ? '<span class="badge">次点</span>' : ""));
+    var pred, stats, history;
+    if (ev.center){
+      pred = '<div class="pred"><span class="k">次回予想</span><span class="v">'+fmtShort(ev.center)+'ごろ'+
+             '<small>'+fmt(ev.from)+' 〜 '+fmt(ev.to)+'</small></span></div>';
+      stats = '<div class="stats">'+
+        '<div><div class="n">'+ev.avg.toFixed(1)+'日</div><div class="l">平均間隔</div></div>'+
+        '<div><div class="n">'+fmt(ev.last)+'</div><div class="l">前回開催</div></div></div>';
+      history = '<div class="history"><p class="dates"><b>開催日：</b>'+
+        ev.parsed.map(fmt).join("、")+'（2026年）</p>'+
+        '<p class="gaps">間隔：'+ev.gaps.join("日、")+'日</p></div>';
+    } else {
+      pred = '<div class="pred"><span class="k">次回予想</span><span class="v">初開催待ち'+
+             '<small>2回目以降に予想可能</small></span></div>';
+      stats = '<div class="stats">'+
+        '<div><div class="n">—</div><div class="l">平均間隔</div></div>'+
+        '<div><div class="n">—</div><div class="l">前回開催</div></div></div>';
+      history = '<div class="history"><p class="dates"><b>開催日：</b>まだありません</p></div>';
+    }
+    return '<article class="card">'+
+      '<div class="card-top"><div><h3><a class="ev-link" href="#/event/'+ev.id+'">'+ev.name+'</a></h3><p class="target">対象家来：'+ev.target+'</p></div>'+badge+'</div>'+
+      pred + stats + history +
+      (ev.note ? '<p class="note">'+ev.note+'</p>' : '') +
+      '<a class="card-link" href="#/event/'+ev.id+'">進行アイテムの元宝数を見る →</a>' +
+      '</article>';
+  }
+
+  function renderCards(){
+    var list = EVENTS.slice();
+    var mode = sortSel.value;
+    list.sort(function(a,b){
+      if (mode==="forecast"){
+        if (!a.center) return 1; if (!b.center) return -1;
+        return a.center-b.center;
+      }
+      if (mode==="last"){
+        if (!a.last) return 1; if (!b.last) return -1;
+        return b.last-a.last;
+      }
+      if (mode==="avg"){
+        if (a.avg==null) return 1; if (b.avg==null) return -1;
+        return a.avg-b.avg;
+      }
+      if (!a.center) return 1; if (!b.center) return -1;
+      return a.center-b.center;
+    });
+    if (soonOnly){
+      list = list.filter(function(ev){ return ev.center && ev.center<=SOON_LIMIT; });
+    }
+    cardsEl.innerHTML = list.map(cardHTML).join("");
+    document.getElementById("emptyMsg").hidden = list.length>0;
+  }
+  sortSel.addEventListener("change", renderCards);
+  soonChip.addEventListener("click", function(){
+    soonOnly = !soonOnly;
+    soonChip.setAttribute("aria-pressed", String(soonOnly));
+    renderCards();
+  });
+  renderCards();
+
+  /* ---- 間隔の分布 ---- */
+  var all = [];
+  EVENTS.forEach(function(ev){
+    ev.parsed.forEach(function(d){ all.push({d:d, id:ev.id, name:ev.name, target:ev.target}); });
+  });
+  all.sort(function(a,b){return a.d-b.d;});
+  var dist = {};
+  for (var i=1;i<all.length;i++){
+    var g = Math.round((all[i].d-all[i-1].d)/DAY);
+    dist[g] = (dist[g]||0)+1;
+  }
+  var maxCount = Math.max.apply(null, Object.keys(dist).map(function(k){return dist[k];}));
+  var distEl = document.getElementById("distRows");
+  Object.keys(dist).map(Number).sort(function(a,b){return a-b;}).forEach(function(g){
+    var row = document.createElement("div"); row.className="drow";
+    row.innerHTML = '<span class="dl">'+g+'日あき</span>'+
+      '<div class="dbar'+(dist[g]===1?" rare":"")+'" style="width:'+(dist[g]/maxCount*100)+'%"></div>'+
+      '<span class="dc">'+dist[g]+'回</span>';
+    distEl.appendChild(row);
+  });
+
+  /* ---- タイムライン ---- */
+  var tl = document.getElementById("timeline");
+  all.forEach(function(item, idx){
+    var li = document.createElement("li");
+    var gap = idx===0 ? "" :
+      '<span class="gap">＋'+Math.round((item.d-all[idx-1].d)/DAY)+'日</span>';
+    li.innerHTML = '<span class="d">'+fmt(item.d)+'</span><span class="dot"></span>'+
+      '<span class="e"><a class="ev-link" href="#/event/'+item.id+'">'+item.name+'</a><small>'+item.target+'</small>'+gap+'</span>';
+    tl.appendChild(li);
+  });
+
+  /* ---- 各イベント個別ページ：進行アイテムをフルで買う場合の元宝数 ----
+     対象は、体力を回復したり、消費してイベントを進めたりするアイテム
+     （160円パックに入っているのと同じアイテム）の元宝商店パックだけ。
+     「フル」＝そのパックを毎日上限まで買う場合。対決用パックなど、
+     進行アイテム以外のパックは含めない。現金パックと、元宝価格が
+     載っていない毎日購入VIPパックも含めない。
+     参考：商人放浪記wiki（w.atwiki.jp/kisaame）、2026年12月19〜20日に確認。 */
+  var COSTS = {
+    kaishinto: {
+      total:"26,640", totalSub:"1日8,880元宝 × 3日",
+      item:"望穿秋水露（海域探索の体力を2回復）",
+      packs:[["小パック","1個",388,5],["大パック","2個",988,3],["超お得パック","4個",1988,2]],
+      notes:[
+        "wikiのページに合計の記載はないため、パック価格×毎日上限で計算しています。",
+        "商会で探索するイベントなので、進行や報酬は商会の探索・海神得点・ガチャにも左右されます。パックを全部買えばすべて完了するわけではありません。",
+        "毎日購入VIPパック（6／30／98／198VIP）は元宝価格が載っていないため含めていません。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/23.html", updated:"2026年8月30日更新"
+    },
+    shosai: {
+      total:"22,440", totalSub:"前半3日分のみ（1日7,480元宝 × 3日）",
+      item:"酥油茶（前半・塞北の生活。体力を1回復）", no160:true,
+      packs:[["遊覧小パック","3個",388,4],["遊覧大パック","6個",988,6]],
+      notes:[
+        "このイベントは前半3日（塞北の生活）＋後半3日（龍城盛会）の全6日開催です。上の金額は前半3日分だけです。",
+        "後半の盛会パックは宴会を開催するための道具で、体力回復アイテムではないため含めていません。",
+        "このイベントには160円パックがなく、酥油茶は元宝商店と現金パック（1,600円から）で買う形です。前任の甄嬛伝では、初入内が3日で20,640元宝、凰権の路が前半と同じ22,440元宝でした。",
+        "元宝商店だけでは地位は『農耕胡に通ず』までしか上がらず、番付上位30名に入らないと後半へ進めないとwikiにあります。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/197.html", updated:"2026年11月20日更新"
+    },
+    houshin: {
+      total:"12,384", totalSub:"VIP7未満の場合（1日4,128元宝 × 3日）／VIP7以上なら42,204元宝（1日14,068元宝 × 3日）",
+      totals:[["VIP7未満・1日分","4,128元宝"],["VIP7未満・3日分","12,384元宝"],["VIP7以上・1日分","14,068元宝"],["VIP7以上・3日分","42,204元宝"]],
+      item:"復活金丹（行動力を5回復）",
+      packs:[["封神小パック","復活金丹1個＋低級妖魔晶石1個",388,3],["封神大パック","復活金丹2個＋低級妖魔晶石1個",988,3],["超お得パック","復活金丹4個＋低級妖魔晶石1個・VIP7以上",1988,5]],
+      notes:[
+        "諸神対決で使う神将挑戦札のパックは、進行アイテムではないため含めていません。各パックには低級妖魔晶石も1個ずつ入っていますが、復活金丹だけのパックはないため、パック価格そのままで計算しています。",
+        "楊戩の無双昇格には封神ガチャでの衣装入手が必要で、パックを全部買っても保証されません。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/39.html", updated:"2026年12月14日更新"
+    },
+    shochi: {
+      total:"21,348", totalSub:"3日日程なら（1日7,116元宝 × 3日）。いまの開催は2日日程で14,232元宝",
+      item:"学業行程表（行程手配で消費して進める）",
+      packs:[["小パック","3個",388,3],["大パック","6個",988,2],["超お得パック","12個",1988,2]],
+      notes:[
+        "wikiには「実施日程：2日日程」とあるため、現在の開催で全部買うと7,116×2＝14,232元宝です。21,348元宝は3日日程だった場合の計算です。",
+        "wikiのページ名は《小柒育成記》です。",
+        "元宝商店と行事任務を最大まで進めた場合の到達目安は天資成就328,000ほどとwikiにあります。小柒の入手と服装の入手は別です。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/43.html", updated:"2026年12月9日更新"
+    },
+    mokuran: {
+      total:"21,348", totalSub:"1日7,116元宝 × 3日",
+      item:"雷鳴の太鼓バチ（行動力を2回復）",
+      packs:[["小パック","3個",388,3],["大パック","5個",988,2],["超お得パック","9個",1988,2]],
+      notes:[
+        "wikiのページは入力作業中・仮置きで、開催日数と合計の記載がありません。3日日程と載っている毎日上限を前提に計算しています。",
+        "無双昇格や衣装は指名台ガチャからで、パックだけでは完了が保証されません。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/112.html", updated:"2026年10月4日更新"
+    },
+    sou: {
+      total:"21,348", totalSub:"1日7,116元宝 × 3日",
+      item:"開業許可（店舗経営の開始に消費して進める）",
+      packs:[["小パック","3個",388,3],["大パック","6個",988,2],["超お得パック","12個",1988,2]],
+      notes:[
+        "wikiには「元宝パック三日分で取れます」と3日前提の目安が載っています（手動プレイで財商値約10.4万、八郎獲得に必要な玲瓏の巾着150／130など）。合計金額の記載はないため計算しています。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/200.html", updated:"2026年10月8日更新"
+    },
+    kaisenka: {
+      total:"24,312", totalSub:"1日8,104元宝 × 3日（wikiに「一日合計8,104元宝、三日買うと24,312元宝」と記載）",
+      item:"神仙美酒（修練「飲酒」に消費して進める）",
+      packs:[["懐仙歌小パック","2個",388,3],["懐仙歌大パック","4個",988,3],["懐仙歌超お得パック","7個",1988,2]],
+      notes:[
+        "元宝商店を全部買うと華麗服「将進酒」の段階（修仙の道・仙力5,789,000）に届き、その後数回の摘星が可能とwikiにあります。結果は法宝やパラメータの選び方にも左右されます。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/100.html", updated:"2026年10月19日更新"
+    },
+    sanga: {
+      total:"24,312", totalSub:"1日8,104元宝 × 3日（wikiに「元宝パック購入最大：24,312元宝」と記載）",
+      item:"酣歌宴帳（消費して博識を上げて進める）",
+      packs:[["小パック","2個",388,3],["大パック","4個",988,3],["超お得パック","7個",1988,2]],
+      notes:[
+        "wikiでは開始前に32冊ほど全部買っておくことが勧められています。フル購入して才力を集中させると五岳ランダム宝箱に届き、山河の夢高級宝箱2個目まで届くこともあるそうです。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/93.html", updated:"2026年11月4日更新"
+    },
+    kokufusai: {
+      total:"32,076", totalSub:"1日10,692元宝 × 3日",
+      item:"仙豆（体力を3回復）",
+      packs:[["黒風砦小パック","1個",588,3],["黒風砦パック","1個",988,3],["黒風砦大パック","2個",1988,3]],
+      notes:[
+        "wikiのページに合計の記載はないため計算しています。",
+        "青藤lv19（瓢箪仙人宝箱）に届く最小構成の試算は、小パックだけを3日買う5,292元宝とwikiにあります。全部買っても最大まで進むわけではなく、月華水や林廟ガチャ、現金パックも関わります。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/pages/192.html", updated:"2026年11月30日更新"
+    },
+    hourento: {
+      total:null, totalSub:"まだ分かりません",
+      item:null, packs:[],
+      notes:[
+        "2026年12月17日のメンテナンスで追加された新行事で、まだ初開催前です（12月20日時点）。",
+        "参考にしているwiki（w.atwiki.jp/kisaame）にも、2026年12月19日時点で宝蓮灯のページがありませんでした。開催されてパック内容が分かったら、ここに金額を載せます。"
+      ],
+      source:"https://w.atwiki.jp/kisaame/", updated:"2026年12月19日確認"
+    }
+  };
+
+  var MARK_STAR = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6l5 11.5L41 18l-9 8.5 3 12L24 32l-11 6.5 3-12L7 18l12-.5Z" fill="#ffb36b" stroke="#ef8f4b" stroke-width="3" stroke-linejoin="round"/><circle cx="20.5" cy="22" r="1.5" fill="#8a4b1e"/><circle cx="27.5" cy="22" r="1.5" fill="#8a4b1e"/><path d="M21 26q3 2.6 6 0" stroke="#8a4b1e" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="24" cy="13.5" r="1.6" fill="#ffe3c2"/><circle cx="14.5" cy="27.5" r="1.5" fill="#ffe3c2"/><circle cx="33.5" cy="27.5" r="1.5" fill="#ffe3c2"/></svg>';
+  var MARK_WAVE = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 33c5.5-1.5 8-13.5 18-15.5 8-1.6 14 4 13 11-.8 6-8 8.2-12.2 5.2-3.4-2.5-2.5-7.8 1.4-9.3" fill="none" stroke="#0b8fb0" stroke-width="4" stroke-linecap="round"/><path d="M5 40.5q6-5 12 0t12 0 12 0" fill="none" stroke="#2ec4b6" stroke-width="3.6" stroke-linecap="round"/><circle cx="38.5" cy="11" r="2.6" fill="#7fd0e8"/><circle cx="43.5" cy="17.5" r="1.9" fill="#a8dcff"/><circle cx="32.5" cy="7.5" r="1.7" fill="#a8dcff"/></svg>';
+
+  function num(n){ return n.toLocaleString("ja-JP"); }
+
+  function packRow(p){
+    return '<div class="pack-row"><span class="pn">'+p[0]+
+      (p[1] ? '<small>'+p[1]+'</small>' : '')+'</span>'+
+      '<span class="pp">'+num(p[2])+'元宝 × '+(p[4] || '毎日'+p[3])+'</span>'+
+      '<span class="pt">'+num(p[2]*p[3])+'元宝'+(p[5] || '/日')+'</span></div>';
+  }
+  function packTotalsHTML(c, perDay){
+    var rows = c.totals || [["1日分", num(perDay)+"元宝"],
+      [(c.days || 3)+"日分", num(perDay*(c.days || 3))+"元宝"]];
+    return rows.map(function(r){
+      return '<div class="pack-total"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>';
+    }).join("");
+  }
+
+  function renderEvent(ev){
+    var c = COSTS[ev.id];
+    var perDay = c.packs.reduce(function(a,p){return a+p[2]*p[3];},0);
+    var html = '<div class="detail-hero">'+
+      '<p class="game">無 双 イ ベ ン ト</p>'+
+      '<h1>'+ev.name+'</h1>'+
+      '<p class="target">対象家来：'+ev.target+'</p>' +
+      (function(){
+        var p = null;
+        EVENT_PAGES.forEach(function(x){ if (x.musou === ev.id) p = x; });
+        return p ? '<p class="ev-meta-small">'+esc(p.cat)+'／'+esc(p.type)+
+          (p.karaiMark ? '　<span class="karai-mark" aria-hidden="true">家</span> 家来あり' : '')+
+          '　<a href="#/events">イベント一覧</a>にものってるよ</p>' : '';
+      })() +
+      '<div class="cost-big"><div class="k">進行アイテムをフルで買う元宝数</div>'+
+      (c.total
+        ? '<div class="v">'+c.total+'<small> 元宝</small></div><p class="sub">'+c.totalSub+'</p>'
+        : '<div class="v" style="font-size:clamp(1.4rem,4.5vw,2rem)">'+c.totalSub+'</div>')+
+      '</div></div>';
+
+    if (c.packs.length){
+      html += '<section><div class="sec-head"><span class="no m-star" aria-hidden="true">'+MARK_STAR+'</span><h2>パックの内訳</h2></div>'+
+        '<p class="sec-sub">対象は、体力を回復したり消費してイベントを進めたりするアイテム'+(c.item ? '（'+c.item+'）' : '')+'のパックだけです。'+(c.no160 ? 'このイベントには160円パックがありません。' : '160円パックに入っているのと同じアイテムです。')+'元宝商店で毎日上限まで買う場合の内訳です。対決用など進行アイテム以外のパック、現金パック、元宝価格が載っていない毎日購入VIPパックは含めていません。</p>'+
+        '<div class="notes"><div class="pack-rows">'+
+        c.packs.map(packRow).join("")+
+        packTotalsHTML(c, perDay)+
+        '</div></div></section>';
+    }
+
+    // イベント一覧側のメモ（イベント時間・家来・メモ）を追記する
+    EVENT_PAGES.forEach(function(p){
+      if (p.musou === ev.id) html += evSectionsHTML(p, true);
+    });
+
+    var hist = ev.center
+      ? '<p class="sec-sub">前回開催は'+fmtY(ev.last)+'、平均間隔は'+ev.avg.toFixed(1)+'日、次回予想は'+fmtShort(ev.center)+'ごろ（'+fmt(ev.from)+'〜'+fmt(ev.to)+'）です。開催日：'+ev.parsed.map(fmt).join("、")+'（2026年）。</p>'
+      : '<p class="sec-sub">まだ初開催前です。2回目の開催以降に間隔と次回予想を計算できるようになります。</p>';
+    html += '<section><div class="sec-head"><span class="no m-wave" aria-hidden="true">'+MARK_WAVE+'</span><h2>開催履歴と次回予想</h2></div>'+
+      hist+
+      '<p class="sec-sub"><a href="#/musou">無双イベント10種の履歴と予想を見る →</a></p>'+
+      '<h3 style="margin-top:22px">ほかのイベント</h3>'+
+      '<div class="other-events">'+
+      EVENTS.map(function(o){
+        return '<a href="#/event/'+o.id+'"'+(o===ev ? ' aria-current="page"' : '')+'>'+o.name+'</a>';
+      }).join("")+'</div></section>';
+
+    document.getElementById("eventDetail").innerHTML = html;
+  }
+
+
+
+  /* ---- イベント一覧・各イベントページ ----
+     カテゴリ順はメモ通り、カテゴリ内は五十音順（yomi で並べ替え済み）。
+     直近の開始日は、番付履歴で拾えたものだけ（2026年12月21日時点）。
+     無双イベント9件は musou の id を持ち、一覧からは無双の個別ページへ飛び、
+     そのページにイベント時間・家来・メモを追記している。 */
+  var EVENT_PAGES = [{"slug":"ijyuu","name":"異獣降臨","cat":"商会で参加","type":"回数制","yomi":"いじゅうこうりん","last":"2026-11-06","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["珍獣最強王。","出現している敵に自分の珍獣で攻撃して、ダメージに応じて次の対戦に進める感じ。","初回の時、ボーダーから漏れてたはずなのになぜか参加できた。どういうことなの。","基本的に強い商会しか参加できないので、2回目以降は出てません。"],"link":null},{"slug":"idai","name":"偉大航路","cat":"商会で参加","type":"時間制","yomi":"いだいこうろ","last":"2026-12-15","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["港で安い品物を買って高く売れる港に行ってから売って儲ける。","スタート地点や行った港で高く売れるものを報告してリストに載せることができる。埋めると報酬あり。","だいたい行チャでどこに行けば何が高く売れるかみんな報告してくれるので、まずはそこに行けばいいと思う。","帆8枚で即到着。","商会メンバー全員で参加、妨害もないのでまったりできていいね。","どうやら商会の総資金によって次の在庫の最大値が増える仕組みのようで、スタートダッシュした方がお得みたい。","全ての港を枯らすほど買うべし…？"],"link":null},{"slug":"uma","name":"馬さん走れ","cat":"商会で参加","type":"アイテム制","yomi":"うまさんはしれ","last":"2026-10-19","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":["20:05～ 試合"],"note":"","tip":""},"karai":[],"body":["🐎さんを自由に着せ替えて遊ぶ…じゃなくて、育ててレースさせる。","育てるには旅に出して経験値を稼ぐ。時間経過でも経験値もらえる。","その場のみのバフと、永続する経験値のどちらかを選べるけど、日数を競うのでない限り経験値でいいと思う。","レースは育てた馬の特性を見て決める。数十キロを数秒で駆け抜ける馬とは。","スキルは最初だと+2000の方が強いけど、育ってくると+10%の方が強い。","元宝溶ける原因。でもやっちゃう。"],"link":null},{"slug":"eirei","name":"英霊の試練","cat":"商会で参加","type":"回数制","yomi":"えいれいのしれん","last":"2026-12-06","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["家来のびゅーん","商チャでだれかいるのを確認してからやると、誰かがボタンを押してくれるよ。","なんか紹介文で強い人がわかる。",{"table":{"caption":"メッセージと出現英霊（戦力バフ15%以上のみ）","head":["出現英霊","表示メッセージ","戦力バフ"],"rows":[["大禹","門で止まらず。塗山の婿養子","20%"],["后羿","九日を射る。凶獣の天敵","20%"],["伏犧","文明の火種。八卦創作","20%"],["蚩尤","九黎の元凶。凶神。涿鹿の殤","20%"],["項羽","囚われの獣。頑固な独善者。無謀な勇気","15%"],["呂布","不義不忠。好色大胆。野蛮男","15%"],["始皇帝","仙人を苦しめ逆襲される。書を燃やし儒者を埋める。暴虐苦民","15%"],["哪吒","災の星。荒海民災。肉切り骨削ぐ","15%"],["白起","暴虐。功績は主の脅威。兵の犠牲で趙を滅す","15%"]]}},"無料回数は蓄積するから、最終日にまとめてやった方が家来も育っててポイントが増える。","番付とかはないと思っていいほど家来がすごく強くないと何もできないけど。"],"link":null},{"slug":"kaishinto","name":"海神島","cat":"商会で参加","type":"体力制","yomi":"かいしんとう","last":"2026-08-30","lastNote":"","musou":"kaishinto","karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":["随時 ボス出現"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["舞：聖魂草"],"body":["島を探索して隠れているボスを倒していくイベント。","倒せなかったら容赦なく救援要請出しておけばいい模様。","あと、勝手に援護依頼しても問題ない。回数は十分あるし、人もいる。","家来解放アイテムがとにかく集まらないので、もっと開催してほしい。","ボスは4マスサイズなので、4マスないところには絶対にいない。","6x4サイズの宝の山がどこかにあって、それを引き当てた人は3つあけられる。ほかの人は1つ。","24個しかないので、32人埋まってるところだともらえない人が出てくる。","全体の進行度と時間経過で、左上にあるボスが現れる。","ボスが出てきたらいるだけで攻撃できるので、とりあえず参加しとけばいい。番付は無理。"],"link":null},{"slug":"kaniki","name":"漢域烽歌","cat":"商会で参加","type":"兵力制","yomi":"かんいきほうか","last":"2026-12-03","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"27日間","subs":[],"note":"","tip":"27日間続く長期イベントだよ。3日で終わる前提じゃないので、無料更新分の受け取り忘れに注意。"},"karai":[],"body":["みんな大好き漢域…というのは参加できない人が言っている。参加できたらすごい大変らしい（軍師が）","どちらかといえば本命は龍の秘宝。","開始後、7日後、14日後、21日後に無料更新分が5回分もらえる。","アイテムリストを更新して、天井までにほしいものが出たら交換しようね。","最初に左上の更新回数アイテムに向かうと、最初楽しい反面、3週間くらい我慢の子になるので計画的に。","緑の宝箱はすぐ開ける。白（金？）の箱はずっと取っておく。足りなくなったら使う。","道具交換にたまーに数が増えるやつが出てくるので、それは交換しておくといいね。","他の交換は道具数調整に使うといいかも。","刺史就任は毎日10回分まで使えるアイテム回収イベント。","基本的にはほかで手に入らない勲章もらっておくといいと思ってる。"],"link":null},{"slug":"gunyuu","name":"群雄争覇","cat":"商会で参加","type":"時間制","yomi":"ぐんゆうそうは","last":"2026-07-16","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"前日に準備期間があって、3日間の対戦＋決勝トーナメント","subs":[],"note":"","tip":"準備期間と決勝トーナメントがあるので、3日きっかりで終わる前提じゃないよ。"},"karai":[],"body":["商会同士で対戦する。","前日から準備期間があって、3日間全24試合分の対戦表が出されて、どの商会とどう対戦するか、商会内で相談できる。","3日間戦って上位になると、決勝トーナメントに行って、戦うことができる。","なお、得点戦から決勝まで、メンバーごとに1家来1回しか使えない。回復不能。","弱いところには弱め、ぎりぎり勝てるかどうかのところには強いのを持っていく感じ。絶対負けるならネタ編成とかもある。","1回ごとに他の対戦がハイライトで見れることがあり、次以降で戦う商会がどういう編成しているかみて作戦を練り直すなんてことも。","商会の誰かが指揮を執って配置したりすると思うので、みんなで相談しましょうね。"],"link":null},{"slug":"koushuu","name":"紅袖女事","cat":"商会で参加","type":"回数制","yomi":"こうしゅうおんなごと","last":"2026-11-24","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["美女のびゅーん","商チャでだれかいるのを確認してからやると、誰かがボタンを押してくれるよ。","無料回数は蓄積するから、最終日にまとめてやった方が美女も育っててポイントが増える。","番付とかはないと思っていいほど美女がすごく強くないと何もできないけど。"],"link":null},{"slug":"goyuu","name":"五雄争覇","cat":"商会で参加","type":"体力制","yomi":"ごゆうそうは","last":"2026-09-28","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":[],"body":["HEX状の盤面を1マスずつ奪い合うやつ。","とりあえず戦っておけば強いところが勝手に攻めてるんじゃないかな。","真ん中空いたらとりあえず突撃しておけば稼げる。","最近順位厳しくなって参加できない。そもそもあんまりなくなった。"],"link":null},{"slug":"shika","name":"鹿追隋唐/頂上鹿追","cat":"商会で参加","type":"兵力制","yomi":"しかおいずいとう ちょうじょうしかおい","last":"2026-12-21","lastNote":"頂上鹿追","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":["秦叔宝・尉遅敬徳：隋唐物語"],"body":["みんな大好き鹿追。","戦略は兵力でつぶされる。力isパワー。","1日目は頂点に向かう強い人たち、3日目は陰山狙ってる強い人たちがいるので、2日目がんばって2番目の戦場に行くのが精神衛生上よろしい気がする。","交換商店で募集令を交換しておこうね。"],"link":{"href":"#/memo/senryoku-douki","label":"戦力同期どうすればいいの？のメモを見る →"}},{"slug":"shikoutei","name":"始皇帝陵","cat":"商会で参加","type":"体力制","yomi":"しこうていりょう","last":"2026-11-03","lastNote":"","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["始皇帝：泰阿剣"],"body":["洞窟掘ってお宝さがし。","罠に引っ掛かったら助けてもらおう。人がいればだけど。いなかったら5分待つ。","他の人に倒されることもある。あまりすぐに復活するとすぐまたやられることもあるので復活せずに少し待つといいかも。","復活するたびに商会のポイントが減るのでやられすぎないように時間おこうね。","強い敵にあったら無理に挑まなくても誰かが倒してくれる…というかアイテムほしいからって横取りに来ることも。","だいたい敵が強くてまともに倒せないので、サクサク進む感じではないかな。","強い人が倒すのを待つ感じ。ボス出たらつついてもいいとは思う。","フロアごとに家来強化ポイントが3つあって、強くできる。なんなら最深部までスキップしたら途中の分勝手に家来強化してくれる。でも倒せない。","200元宝で自動化できる。ほかの人も使ってるので、同じとこ探索しちゃってやられやすくなるなんてうわさも。","掘る場所を自分で探すのが面倒なら買えばいいと思う。高くはないし。"],"link":null},{"slug":"kyoten","name":"商会拠点戦/頂上拠点戦","cat":"商会で参加","type":"体力制","yomi":"しょうかいきょてんせん ちょうじょうきょてんせん","last":"2026-11-30","lastNote":"商会拠点戦","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":[],"body":["体力制だけど使った家来がやられたら使えなくなる。","野外戦ではお宝手に入れたあとあけるまでお祈りするしか…","野外戦で上位だと拠点戦へ。そうそう行けない。","拠点戦はおうち焼かれる前に家来全部使うくらいの勢いで。家来の数だけスコップがもらえる。"],"link":null},{"slug":"shosai","name":"昭塞行","cat":"商会で参加","type":"体力制","yomi":"しょうさいこう","last":"2026-11-15","lastNote":"","musou":"shosai","karaiMark":true,"genpo":[],"yen":[],"time":{"main":"初日0:00開始以降はいつでもできる。","subs":["14:00～ 篝火の夜会","4～6日目 龍城盛会"],"note":"体力制なので、0時に開始したい。","tip":"前半3日＋後半3日の、全6日開催だよ。"},"karai":["王昭君：鳴雁琵琶"],"body":[{"alert":"0時スタートの体力制なので注意！"},{"alert":"元宝で買うアイテムがイベントの交換商店の中にあるので買い忘れ注意！"},"体力で行き先ガチャをして、運が良ければ家来アイテム貰える。薪も欲しい。","王昭君の見た目は甄嬛に変えられる。","篝火の夜会は薪を使って開催、馬乳酒を使ってほかの人の会に参加。","称号が低いときの夜会は5分くらいで締め切られるので、人がいないと参加できなくて路頭に迷う。","使い切りたいなら14:00すぎすぐに行く。","座っても蹴られることはあるけど、着席報酬はもらえてるので、ちょっともらえるポイントが減る程度。どうしようもないからしょうがない。","基本的に上位に行かない限りはここまでがアイテム獲得チャンス。","龍城盛会は3日目までの上位の人たちで宴会が開かれる。全国宴会と似た感じ。","いちいち参加押して次へ…とかやってると厳しいので、少し待って、イベントページの赤ぽちある人のところで下にあるボタンおして一括参加すると楽。","30分と40分と1時間のどれかになるので、開催されて30分以内ならおいしくいただけます。","参加しなくても、その人の開催回数でもらえるアイテムはもらえるので、参加者的にはおいしいイベント。","開催側は元宝消費地獄らしい。お洋服まで9.5万元宝ぐらいですって。こわい。"],"link":null},{"slug":"sou","name":"宋の相棒","cat":"商会で参加","type":"アイテム制","yomi":"そうのあいぼう","last":"2026-10-07","lastNote":"","musou":"sou","karaiMark":true,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":["交引風雲は3時間ごとに相場が変動（10:00・13:00・16:00・19:00）","18:00～ 馬車競走"],"note":"","tip":""},"karai":["八郎：玲瓏の巾着"],"body":["交引風雲は22:00～10:00の間お休み。","開封は個人戦だけど、交引があるので商会単位になってる。","各種商店の売り上げ目標が提示されるので、それが達成できるようにお店を配置していく。","毎ターンバフカードみたいなのを選んで、足りないものとかを保管していく感じ。","各ターン終了時に確率で達成になるやつ引いたらうきうき気分になれます。","全部達成するのは最初あたりを除いて結構大変なので、高すぎる1つを捨ててでも粗末にならないよう達成数を増やした方がいい。","規定ターン数前に全部達成すると、その時点で次に進めるのでお得に進める。だいたい無理。","全達成か規定ターンで決算して、達成数に応じた数の卵を割れる。いっぱいアイテム出ると嬉しい。","八郎くんは手に入れるときに好きな属性にできるけど、変えられない。","師匠を一人選べる。特質で師匠と一緒に強くなれる。","お洋服ガチャは1回引けるくらいかな。","交引風雲は株で儲けるイベント。","3時間ごとに値が変わるので、増えると思ったところに投資すればいいと思う。","商会メンバーごとに独占情報があるので、人がいっぱいいた方が値動き情報は手に入る。","行事グループ内の値動き情報は共通であるものの、確実性がないからか情報交換はされない。","上昇傾向が強いものが共有されて、そこに人が集まると値崩れするイメージ。","安は下がることはないけど、2.5%くらいしか上がらない。平は上下30%、危は上下60%する。","個人的には危だけで勝負したい。","これまで2回、神鹿茶房が安定上昇した後急落してたけど、次回はどうなることやら。","千刻地政も似た感じで、基本的に下落傾向だった。","値段が1まで下がるとそこからは絶対に下がらないので、買い得状態になる。ただし上がるとは限らない。","レッサーパンダかわいい。","馬車競走は、パーツを選んで作った馬車を走らせる。","一定間隔で補充される手札からポーカーして、フラッシュとかフルハウスとかだすとすごく加速する。","爆走サンタさん。"],"link":null},{"slug":"sokan","name":"楚漢戦争/頂上楚漢","cat":"商会で参加","type":"兵力制","yomi":"そかんせんそう ちょうじょうそかん","last":"2026-12-12","lastNote":"楚漢戦争","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":["項羽：覇王槍"],"body":["これはみんな大好きって言われないね。","楚と漢の2チームに分かれて拠点を奪い合うやつ。楚で漢を滅ぼすことも可能。","人がいっぱいいたら戦闘待ちが発生するやつとか、橋で戦うやつとか言うといいのかも。","ポイントを稼ぐなら一番強い1部隊だけを戦場に送り続けるほうがいい。","守兵がいるところにいくと、倒されるまでの時間が長いので、相手の足止めとかに使ったりもする。","基本的には行チャの指示とかに従って進む方向決めればOK。","守りが薄いところに行くと喜ばれる（と思う）。","演武とはほぼチーム数違うだけなんだけど、2チームしかないので、こっちはわりと好き。"],"link":{"href":"#/memo/senryoku-douki","label":"戦力同期どうすればいいの？のメモを見る →"}},{"slug":"tenkaichi","name":"天下一鏢局","cat":"商会で参加","type":"時間制","yomi":"てんかいちひょうきょく","last":"2026-11-15","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["提示された荷物の中から好きなのを選んでお届けしていく。","お届けすると経験値がたまって称号が上がっていき、高い称号ほど経験値がたくさんもらえる荷物が出てくる。","もちろんお高い荷物ほど失敗率が高い。","成功判定は1回のお届け中に3回発生して、後半ほど成功率が低くなっているので、全部失敗するのはよっぽど無理してる時くらい。","失敗すると経験値は減るので、2回は成功してほしい。お祈り力が試される。",{"alert":"設定の中に同行許可があるので、開始直後にチェックを入れて、ほかの人が自分を連れて行ってくれるようにする。"},"スタートダッシュを決めて、なるべく初期に称号を上げておくと、ほかのみんなが助かる。自分も助かる。","みんなで最初に走って質の高いお届けをたくさんすると幸せになれるね。失敗率高いやつはお祈りだけど。"],"link":null},{"slug":"tougun","name":"統軍演武/頂上演武戦","cat":"商会で参加","type":"兵力制","yomi":"とうぐんえんぶ ちょうじょうえんぶせん","last":"2026-11-12","lastNote":"頂上演武戦","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":["呂布：方天画戟"],"body":["これはみんな大好きって言われないね。","三国志よろしく魏呉蜀の3チームに分かれて拠点を奪い合うやつ。","人がいっぱいいたら戦闘待ちが発生するやつとか、橋で戦うやつとか言うといいのかも。","ポイントを稼ぐなら一番強い1部隊だけを戦場に送り続けるほうがいい。","守兵がいるところにいくと、倒されるまでの時間が長いので、相手の足止めとかに使ったりもする。","基本的には行チャの指示とかに従って進む方向決めればOK。","守りが薄いところに行くと喜ばれる（と思う）。","主城の周りでNPCがイベント発生させてることがある。","楚漢とはほぼチーム数違うだけなんだけど、3チーム見るの面倒なので、こっちはあんまり好きじゃない。"],"link":{"href":"#/memo/senryoku-douki","label":"戦力同期どうすればいいの？のメモを見る →"}},{"slug":"dotou","name":"怒涛斬魁","cat":"商会で参加","type":"体力制","yomi":"どとうざんかい","last":"2026-11-27","lastNote":"","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":["18:00～ ボス出現","19:00～20:00 貿易入札"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["鄭和：成祖の勅令"],"body":["自動でお舟を進めて、強化できたら強化していく感じで進めてる。","基本オートで進めてて火山は全チャレンジ。","だいたい勝てないのでお願いするしかない…！","ボス戦は進めているうちに手に入るかもしれない手形がいるので、各ボス1回使えればいい感じかも。","貿易入札は忘れがちだけど、そこまで何かに影響するものではないので、やれればやるくらいでいいかも。","元宝使ってがんばる感じじゃないかな。"],"link":null},{"slug":"machikado","name":"街角迎春","cat":"商会で参加","type":"体力制","yomi":"まちかどげいしゅん","last":"2026-11-24","lastNote":"","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":["～20:00 花火の追加"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["龍驤：龍舞繍球"],"body":["すごろくで花火と食材となんか3種類の道具集めるイベント。","🦀ちゃん","普段は3つの食材を3つずつ集めると商会内で宴会が開けます。あたりを引くとたくさん元宝がもらえるよ。","初回だけ🦀ちゃんで食材の種類と数違ったんだけど、もうないのかな…","花火は特に指示がない限り好きなだけ投入するといいと思う。","最終日の20:00以降に残った花火は勝手にアイテムになるので安心。","他のイベントより救援可能回数が明らかに少ない。もっとください。","欲しいアイテムの敵とか、強いプレイヤーでだけ助けを求めるのがリスト汚さなくていいかも。"],"link":null},{"slug":"kaiou","name":"海王食事処","cat":"部隊制","type":"体力制","yomi":"かいおうしょくじどころ","last":"2026-12-18","lastNote":"","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":["20:30～ 資源争奪戦"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["羅海王：魚骨刀"],"body":["食い逃げイベント。","体力を使って営業し、一定回数営業すると漁に出れる。","漁では投網をぐりぐり動かして狙いを定めておさかなを捕獲する。","最初のうちは図鑑を全種類埋めるように狙っていくといい。","光ってるだけの魚は取るだけでボーナス。数字がついてるやつは、ほかの魚と一緒に取ると、数字分倍加する。単品だと無意味。","ほっといたらどこかで勝手に食い逃げしてつかまってるので、ほかの部隊メンバーに助けてもらおう。","つかまってる家来の分、戦力は減ります。","だいたい美食家オート最大で進めてる。最大じゃないと包丁もらえない。","資源争奪戦はアイテム綱引きイベント。","欲しいアイテムを自陣に引っ張って、引き寄せ切れれば獲得。","よその部隊の陣地に行って引き寄せることもできる。","相手と引っ張り合いになった場合、戦力の高い方に引っ張られる。勝てないと思ったら別のとこ行った方がいい。","道具札はあんまり有用性を感じなかったので、アイテム狙いでいいと思う。","上の方ではピラピラとか包丁がラインナップされてるから、道具札あると違うんだろうなあ。"],"link":null},{"slug":"sankai","name":"山海伏獣","cat":"部隊制","type":"体力制","yomi":"さんかいふくじゅう","last":"2026-12-03","lastNote":"","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["敖武：狩猟の骨刃"],"body":["体力を使って未開マスを開拓して、稼いだポイントが一定以上になるとボスと戦うイベント。","ボスを倒すと次の層へ行く。","強い人が一緒なら一緒にやらなくても援護射撃で倒してくれる。","卵は奪われちゃうね。しょうがない。","復活で部隊ポイント減るけど、よっぽど番付狙いじゃない限りはあまり気にしなくていいかもしれない。","体力回復するまで放置が安全といえばそう。"],"link":null},{"slug":"tonkou","name":"敦煌石窟","cat":"部隊制","type":"体力制","yomi":"とんこうせっくつ","last":"2026-12-06","lastNote":"","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["敦煌匠神：丹青盤"],"body":["毎回敵の強さの上下が激しいイベント。どういう基準なの…","1層で警察、2層で泥棒、3層で将軍かプレイヤーに出会って主に仲間に倒してもらう。","ソロで1層勝てるのには80億くらいいるんじゃないかな…","すごく強い人が一緒なら処理してくれるけど、そうでもなければお散歩するのがいいかも。","無理にナン(と鍵)買う必要はないと思う。","22時直前に3層に上がって落とされずに終わるとちょっとお得（ラスジャンって言われてる）","10時に体力全部使った後は16時ごろに全回復するので、そこで集まると（強い人がなんとかしてくれて）いいね","16時のあとは終わりまで全回復しないので、ラスジャン前に消費すればいいと思うよ。"],"link":null},{"slug":"houshin","name":"封神演義","cat":"部隊制","type":"体力制","yomi":"ほうしんえんぎ","last":"2026-12-12","lastNote":"","musou":"houshin","karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":["18:00～ 諸神対決"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["楊戩：なし（服で昇進）"],"body":["各階層で指定された強さの敵を一定数倒すと次の階層に進める。","先に進むと敵も強くなるし、ほかの人に倒されて下に落ちることもある。","倒せないうちは一番下でお散歩とか、行ける範囲で救援を呼びまくるといい。","上に行くほど消費体力も上がるけど、美女にも会いやすい。","美女にあったらガチャアイテムがもらえる。小鹿1つ、夜猫娘2つ、妖狐姫3つだったかな？数はうろ覚え。","楊戩を手に入れるにはガチャページの右下からガチャアイテムを16個使う。ガチャと別にしてほしい。","お洋服ガチャには25個いる。そんなに美女と出会えない。","次郎真君楊戩は宝貝(ぱおぺえ)も持ってない(と思う)し夢の国も探してない。","諸神対決は家来を一人選んでほかの人の家来たちを倒していく。","1人倒すごとに家来をどのくらい強くするか選択できる。無料が安く、元宝5で最大効果。","3人候補が出てくるので、最初のうちは弱いと思った相手に挑んで自分の戦力を強化してから強そうな家来に行くのがいい。","相手がいっぱいいると大変な反面、いっぱいいないとポイントが稼げない。","あと、ランダムで相手が決まるので、勝手に挑まれて撃破されてよくポイントがマイナスになるね。しょうがないね。","自動ボタンあるじゃないと思って押すとVIP6からって言われるのでないと思っていい。"],"link":null},{"slug":"mokuran","name":"木蘭戦記","cat":"部隊制","type":"体力制","yomi":"もくらんせんき","last":"2026-10-01","lastNote":"","musou":"mokuran","karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":["18:00～21:50 燕山夜戦"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["花木蘭：射虜弓"],"body":["太鼓をたたいて兵を召喚、いっぱい集まるとレベルアップする兵を使ってタワーディフェンスする。","体力を使うのは太鼓のガチャのみ。タワーディフェンスはステージの戦力制限だけで解放できれば何度もできる。","燕山夜戦は部隊の他の人がお出ししているユニットと、自分のユニットでタワーディフェンスする。","木蘭の優先順位下げておかないと強化吸われて悲惨なことになりかねないやつ。ほんとははずしたい。","旋風は強いけどクールタイムもあり、狙いもランダムなので、入れすぎ注意","投槍が爆発つけば地味に強い。2つなげて爆発範囲広がると制圧力が高め","象さんは回復スキル覚えるまで置物に近いけど、回復できるようになると先に進みやすくなる。","レベルアップで初期スキル回復がない場合は自分だけで1体編成して回復スキルをきちんととるべき。","斧と投石ははまれば強い。ただ、投石はかなりムラがある。斧は強くするのがなかなかそろわない。","分裂からの回転斧で千破連斬すると画面が斧で埋まる。たのしい。","遊撃騎兵（横向きの馬）も育てばかなり強い部類。","他はお好みで…かな。","燕山夜戦やるまえに部隊の人に自分の好きな編成出してもらうには、コミュニケーション取れないとどうしようもないよ。部隊選びは慎重に…"],"link":null},{"slug":"kaisenka","name":"懐仙歌","cat":"個人戦","type":"体力制","yomi":"かいせんか","last":"2026-10-19","lastNote":"","musou":"kaisenka","karaiMark":true,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":["20:05～ 論道大会"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["李白：酔仙酒"],"body":["ほとんど山河の饗宴と一緒なので、内容はだいたい同じ。こちらは寄り道あり。","何秒かごとに勝手に経験値がたまっていくけど、上限解放アイテムがないと無駄になってしまうレベルがあるので実は管理が面倒なイベント。","しかも、初動である程度上げないとバフももらえないので、初動が特に大事というイベント。","とはいえ、あまり気にしなくても先には進めるし、李白もすぐお迎えできる。","ステージを進むのに、適当に装備を選ぶと詰むことがある。","最終的には仙力を上げないとアイテムがもらえないけど。","とにかく回避優先で命中もそれなりに上げたら、ステージ進めやすいので、ステージクリアが進んだら仙力上げに切り替えるのでもいいかもね。","論道大会はとりあえず参加できるならしておけばいいかな。倒せればラッキーくらいで。"],"link":null},{"slug":"kyuudou","name":"弓道大会","cat":"個人戦","type":"アイテム制","yomi":"きゅうどうたいかい","last":"2026-06-04","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日0:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["弓で矢を射て的に当てる。シンプルに弓道。","的も動くし風もある。特に風向き見落としがち。","家来とかの服がもらえたりもらえなかったり。","あんまりこない。"],"link":null},{"slug":"genya","name":"元夜の開封","cat":"個人戦","type":"回数制","yomi":"げんやのかいふう","last":"2026-11-09","lastNote":"","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":["2日目18:00～ 蔡京戦","3日目18:00～ 徽宗戦"],"note":"","tip":""},"karai":["蔡京：宰相の冠","宗徽宗：宣和七璽"],"body":["回数制と言っても、1日ごとに家来の数だけ攻撃できるという意味の回数。全部使っても他力本願で進める。","ちゃんと追えば家来状がたくさん(10枚くらい)手に入るから、育成チャンス。","他のアイテムもいろいろと手に入るけど、どれが欲しいか次第のものもあり。","とりあえず200元宝で鹿を買っておけばほぼオートでいいけど、放置してたら止まってたりするから注意。","あまりにも遅くなると、箱が全部売り切れてるので、適度に先頭についていくと取り逃しなくて幸せになる。","家来を使うほどスコップが手に入るので、日ごとに使い切るのが一番いい。","途中階段がないと思って苦労して進んでいったら9階に階段しかなかった？あるある…","鹿のスキップと優先順位はお好みで。","その時次第だけど貿易>宝箱>商店>旅籠>怪物でやったりしてる。","デバフだけ自動オフでスキップ待ちもできるね。旅籠のデバフやだ。","貿易用のアイテムはすぐ足りなくなるね。","2日目と3日目のボスは道中で家来全部使っていても全員1回は攻撃できるので、スコップ欲しいなら18:00過ぎに攻撃しに行くといい。","30分持たないんじゃないかな…","2日目は倒されても先の道があるけど、3日目は倒したら終わりなので、家来使ってない分は無駄になる。ボス出る前に使い切るのがいい。"],"link":null},{"slug":"shochi","name":"小柒育生記","cat":"個人戦","type":"アイテム制","yomi":"こしちいくせいき","last":"2026-12-06","lastNote":"","musou":"shochi","karaiMark":true,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":["20:00～ 弁論大会"],"note":"","tip":""},"karai":["小柒：玉葉金花"],"body":["KAWAIIこしちちゃんを育てる。すごく育つ。でも無双は遠い。","ランダムで配られる手札でどうにかして各種ゲージをためていく。","評価が粗末にならないようにすればなんとかなる。","虹色札は欲しいものが来なくなるようなものとかがあるので、ちゃんと見て選ぼうね。","こしちちゃんは手に入れるときに好きな属性にできるけど、変えられない。","江南美人が連携対象に選べるけど、属性が違ってもできる。メリットはわかんないけど。","たぶん江南美人いなくても選べる。強くはならないと思う。","お洋服ガチャは1開催1回引ける程度。進行次第で端数が出るので2回引けるときもあるかも？","ただ、お洋服と無双化アイテムが半分ずつくらいの確率で出る。","無双化アイテムもたくさんほしいけど、お洋服もください。","弁論大会は言霊（セリフ的には呪詛に見える）でバフをかける以外オート進行。","マッチングもランダムで、できることがあまりにもなさすぎるので、ほぼ見てるだけ。","出場するには結構課金しないといけないっぽいので、基本的に無理と思った方がいい。"],"link":null},{"slug":"gokou","name":"呉剛桂を切る","cat":"個人戦","type":"体力制","yomi":"ごこうかつらをきる","last":"2026-10-16","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":[],"body":["木こり。","木をたたいて落ちてきたランダムなアイテムたちでパワーを強化して木を切り倒す（倒せない）イベント。","美女のある153級はかなり運良くないと届かない。","進め方が悪いのか運が悪いのか、本気でやってみたけどうまくいかないこと多い。","2、3回で枠あけられそうならあけるのを優先した方がうまくいく気がする。","薬の材料はすごく偏るけど、基本的に作れるものは同時に飲んだ方がいい。","片方だけだだあまりしてるようならそっちだけ飲むのもあり。","あと10級くらいだからちょっとの課金で行けるでしょ、と思っても届かない程度に伸びないので手を出すのは割と危険。","沈万三の服はまあ取れるんじゃないかな？"],"link":null},{"slug":"sanga","name":"山河の饗宴","cat":"個人戦","type":"体力制","yomi":"さんがのきょうえん","last":"2026-11-03","lastNote":"","musou":"sanga","karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":["20:05～ 広逹楼戦"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":[],"body":["江南美人を無双化するためのアイテムが手に入る。","ほとんど懐仙歌と一緒なので、内容はだいたい同じ。こちらは寄り道なし。","何秒かごとに勝手に経験値がたまっていくけど、上限解放アイテムがないと無駄になってしまうレベルがあるので実は管理が面倒なイベント。","しかも、初動である程度上げないとバフももらえないので、初動が特に大事というイベント。","とはいえ、あまり気にしなくても先には進める。","ステージを進むのに、適当に装備を選ぶと詰むことがある。","最終的には才力を上げないとアイテムがもらえないけど。","とにかく回避優先で命中もそれなりに上げたら、ステージ進めやすいので、ステージクリアが進んだら才力上げに切り替えるのでもいいかもね。","課金しない場合は翰林までしかたどり着けないので、困難2で看板が立ちふさがって進めないので、ここまで来たら才力上げでもいいと思う。","広逹楼戦は個人戦。最初の1段か2段くらいがんばって、あとは端っこで見つからないようにこそこそ逃げ回っておくといいかもしれない。","実はボタンを押すと一定時間ダッシュできるスキルもある。右手でやると指で隠れるから忘れがち。"],"link":null},{"slug":"hyakka","name":"百花競艶","cat":"個人戦","type":"回数制","yomi":"ひゃっかきょうえん","last":"2026-09-19","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["美女コンテスト。","美女が強いと勝てる。","珍宝でボーナスつけることができるみたい。","美女が育ってなかったらあんまり意味ないけど。","とりあえず全員使いきっておけば交換商店で何かは買えると思う。"],"link":null},{"slug":"manten","name":"満天の花","cat":"ペア戦","type":"アイテム制","yomi":"まんてんのはな","last":"2026-08-15","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日0:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["織姫彦星って言ってるからたぶん七夕の年1行事。","他の人にアイテムを贈って、贈られた人の点が伸びるので、組織立ってるかカリスマ性のある人気者がぶっちぎる行事。","贈られた時のポイントが番付になる。","贈る方は一定数送れば織姫か彦星（かその服）と、主人スキンがもらえるので、贈りたい人に贈る。",{"alert":"元宝で買うアイテムがイベントの交換商店の中にあるので買い忘れ注意！"},"フルに元宝で買わなくてももらえる程度にはゆるい。"],"link":null},{"slug":"oobare","name":"大暴れ孫悟空","cat":"パズル","type":"体力制","yomi":"おおあばれそんごくう","last":"2026-11-21","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":[],"body":["体力制といっても、ガチャを引く体力なので、パズル部分に体力はないやつ。","赤い瓢箪がいっぱい出ると美女がもらえるかもしれない。",{"alert":"元宝で買うアイテムがイベントの交換商店の中にあるので買い忘れ注意！"},"上の方に行くと主人スキンあるからほしいけどあの階数は無理かな。","とにかくガチャしたいので、いっぱい炎を拾っちゃう。","意識してても忘れるけど、レベルアップすると、同じ段にある強化アイテム全部吸い寄せられる。（x2とかは除く）","上のやつ倒せるようになっても、同じ段に強化アイテム2つあるようなところは止まって、レベルアップまでガチャ引くのも結構あり。","美女は赤瓢箪運次第なので、課金はお勧めできないかな。天井ないし。"],"link":null},{"slug":"kaijou","name":"海上争覇/頂上海戦","cat":"パズル","type":"体力制","yomi":"かいじょうそうは ちょうじょうかいせん","last":"2026-10-29","lastNote":"海上争覇","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできるけど、パズルは2日目まで。","subs":["3日目 南海航路"],"note":"体力制なので、10時に開始したい。","tip":""},"karai":[],"body":["家来の属性ごとに、強いほどHPが増えるので、パズルの難易度は家来が育てば下がっていく。","農がやられると回復できなくなるけど、狙って守る手段はない。職の必殺技でダメージ抑えるか、速攻で倒すか。","商の大砲・剣生成は強いように見えて連鎖でなくなるかもしれない欠点もある。","敵がいない場所で消してもダメージにならないので注意したいけど、そもそもそこで消せない事態が発生する可能性あり。","士が使えるなら使ってからほかのスキル使うといいかも。侠なら狙い撃ちできるし。","ところであの海賊見たことあるんですけど。","南海航路は妨害ありのレースする感じかも。参加したことないからよくわからない。"],"link":null},{"slug":"gakubou","name":"楽坊","cat":"パズル","type":"体力制","yomi":"がくぼう","last":"2026-11-15","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":[],"body":["パズルボブルっぽい。","うねうね波みたいな形で玉の束が下りてくるので、少ない回数でたくさん落とせるように狙っていく。","体力制だけど、上限が少ないのか、いつの間にかいっぱいになってたり、すぐ尽きたりする。"],"link":null},{"slug":"kigen","name":"紀元狭間行","cat":"パズル","type":"回数制","yomi":"きげんはざまこう","last":"2026-10-29","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["日付が変わったら回数回復。1日3回。","元宝で買ったやつと最終点数の報酬でガチャする。","ガチャの天井回数は持ち越し。ほしいものの時を狙って天井叩ける…けどほしいのどれだ？ってなるやつ。","神話になったら使えるアイテムばっかりだね。","ゲームとしては好き。","秘宝とか回復とか、自分にメリットをもたらすカードは右にスワイプと捨てることになるので注意。","残り回数が足りないときとかには使える機能。","基本は全カードめくる。","出てきたら最優先で処理する対象：暗殺、酔生夢死、混沌の長夜","反乱は放置して、レベルアップで1回で倒せるようにすること多い。","台風もだいたい放置。","霹靂とかはそれを使っても倒せないようなやつに撃っておく。","次の紀元に行ったら消える杖は基本取らない。最後のとこはいいかもしれないけど。"],"link":null},{"slug":"kishi","name":"棋士との遭遇","cat":"パズル","type":"回数制","yomi":"きしとのそうぐう","last":"2026-12-18","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日0:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["しゃんちーっていう中国将棋の駒を使ったパズル。","最初のあたり終わったらガイドなくなるからすぐ間違って死ぬ。","ほしょうのできないなにかをつくった。強化札？知らない子ですね…"],"link":{"href":"https://hiyorino.github.io/kishi/kishi.html","label":"棋士メモを別窓で開く ↗","note":"盤面を再現して攻撃範囲やおすすめの手を確認できるメモだよ。ただの目安で、結果の保証はできないから、そのつもりで使ってね。"}},{"slug":"geishou","name":"霓裳舞団","cat":"パズル","type":"体力制","yomi":"げいしょうぶだん","last":"2026-11-09","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["スライドパズルで同じ色の子を3つ縦か横に並べると消えるやつ。","各駒の動かせる回数に制限があって、動かすたびにカウントダウン、!になると移動方向制限、そこから動かすと動かせなくなる。","赤い子を消すと動かせる回数が1回復する。!でもxでも1になる。"],"link":null},{"slug":"kokufusai","name":"黒風砦","cat":"パズル","type":"体力制","yomi":"こくふうさい","last":"2026-11-30","lastNote":"","musou":"kokufusai","karaiMark":true,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["瓢箪仙人：なし（服で昇進）"],"body":["瓢箪（と石）と仙人をスライドして動かし、その2つが合体すると攻撃！なパズル。","初期配置しだいだけど、瓢箪は右半分、仙人は左半分みたいに決めて、次が瓢箪なら←、仙人なら→って動かすと割とうまくいく。","瓢箪と石と仙人がそれぞれ8個合体した状態で合体させると一番強いので、それで倒せないなら追加攻撃がいる。","できるだけ失敗少なく9-3まで行ったら、ずっと9-3でクリア（できれば一掃）すればガチャはできる。","でも無課金だと1回しかできないんだよね。衣装いっぱいあるのに…"],"link":null},{"slug":"gouma","name":"降魔護世","cat":"パズル","type":"体力制","yomi":"ごうまごせ","last":"2026-12-09","lastNote":"","musou":null,"karaiMark":true,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"体力制なので、10時に開始したい。","tip":""},"karai":["哪吒：火尖槍"],"body":["同じ色の敵を指定数以上つないで、ボス敵に行くと倒せる。","ボスや水晶(?)のあとは別の色に切り替えもできるけど、ないと切り替えられない。","ギミックのせいですごくクリアが面倒だったり、できない配置になったりする。","とりあえず普通モードを全部クリアして、試練モードを1回やればもらえるものが増える。","試練モードやってる人少ないのか、割と上位になれる可能性あり。","困難モードは困難なので（あたりまえ）気軽に行くと返り討ちにされます。"],"link":null},{"slug":"shuuseki","name":"秋夕雅宴","cat":"パズル","type":"回数制","yomi":"しゅうせきがえん","last":"2026-11-27","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日0:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["ねこあつめ。人によってはしかあつめ？","盤面に駒を置いていって、その合計点数を獲得、一定ターンで指定点数以上集めれば先に進めるパズル。","パズルと言ってもほぼほぼ運ゲー。","早々に夜猫娘、妖狐姫、軒轅鏡をそろえると幸せになれるのでねこあつめで得点が伸びやすい。","できたら姫と鏡以外の盤面を料理猫とお手伝い猫だけで埋めたい。無理。","夜猫娘はほっとくと猫増やすので、盤面分埋まったら削除するといい。","会計猫はコインないと何もない、雑用猫もほかの動物が必要、用心棒猫は黒影専門なので、削除回数あるなら猫娘消す前にこっち消した方がいいかも。","しかあつめは増産を簡単に止められないので、盤面にずっと小鹿がいなくなる困った事態になる可能性も。","他のはなんか伸びにくい気がする。"],"link":null},{"slug":"daishouto","name":"大商途","cat":"パズル","type":"回数制","yomi":"だいしょうと","last":"2026-10-13","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["1ターン1年で進んでいって、年を取ると体力の減りが大きくなり、死ぬまでにいくら稼げるかのパズル。","基本は安く買って高く売るだけ。","外出は回復残して名声を稼ぐのがいいんじゃないかな。百人一首だし、覚えてる率高いと思う。","闇市でギャンブルしてもいいけど。","花とカニが出てきたら値動き幅が大きくなる。そこまで行くのに時間かかりすぎることも普通にある。","塩場は雪山の少女育ってないと差し押さえられる可能性が高いところがある。","最初の方で猫に会えないとだいぶ厳しい。","夜猫娘、花嫁の妹、船漕ぎ娘、雪山の少女あたりを育てておけばいいと思う。ねこちゃんこないね。","回数が2回は少ないよね。","標準価格がいつもわからなくなるから書いとく。これ基準で安ければマーク無くても買っていいことにしてる。",{"table":{"caption":"標準価格","head":["品物","標準価格"],"rows":[["たれ","80"],["杯","250"],["頬紅","500"],["工芸品","1000"],["装飾品","2920"],["人参","5000"],["宝の地図","10000"],["天灯","20500"],["上海蟹","35000"],["雪蓮","54250"]]}},"事件の回答もわからなくなるから書いとく。",{"table":{"caption":"事件の回答","head":["事件","回答①","回答②"],"rows":[["悪徳商人","世論を誘導/名声50","秘密裡に協力/銀子50万"],["市場の潮流","絵画を買い溜め/銀子5万","流行に乗らない/外出回数2"],["危機的状況","素手で山登り/人参20","救護を待つ/銀子-10万､名声50"],["旧友の困難","助ける/名声10","断る/銀子2万､名声-5"],["偶然の発見","一人で捜索/たれ100","役所に報告/名声10"],["黒雲白雨","複雑な小道/外出回数1","明るい表通り/工芸品30"],["混沌の商界","商人召集/名声20､銀子−1万","鳩で通知/名声5"],["仕事と恋愛","美女を追う/銀子10万","北上を続ける/倉庫上限100､名声20"],["失意の主人","宴会に招待/装飾品20","嘲笑する/名声−5､健康10"],["主役は私","史書編纂家/名声50","文字大家/銀子−50万､名声100"],["女装の達人","女装する/銀子1万､名声−10","断固拒否/名声15"],["人材輩出","教えを乞う/名声30","無視する/銀子1万､名声−10"],["善行の結果","お金を寄付/銀子−5万､名声100","炊き出し/銀子−3万､名声50"],["祖霊祭","懐かしむ曲/銀子10万","追悼の曲/銀子1万､名声30"],["当意即妙","人脈を駆使/工芸品100","静観する/銀子−2万､健康10"],["南海の好機","南海に行く/倉庫上限50","行かない/銀子＋5万､健康−10"],["野良猫出現","餌を与える/銀子−3万､健康20","靴を投げる/名声30､健康−10"],["秘密の貨物","売却/銀子30万､名声−50","役所に渡す/名声＋20"],["未来人","嘘を暴く/名声40","傍観する/名声60､健康−15"],["雪山の来客","接待する/雪蓮20","駆逐する/名声−5､健康15"]]}}],"link":null},{"slug":"chouon","name":"暢音閣","cat":"パズル","type":"回数制","yomi":"ちょうおんかく","last":"2026-12-03","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["仮面パズル。","演目ごとに違うルールで、仮面の効果を受けながら3つ並べて消していく。","基本的に音痴っていわれる。がんばったのに。","4面あって、得点足りないと先に進めないのに回数が2回なので増やしてほしい。"],"link":null},{"slug":"hanafuda","name":"花札の恋","cat":"パズル","type":"回数制","yomi":"はなふだのこい","last":"2026-11-06","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["神経衰弱。","バラで特殊効果をつけて札をめくっていく。","上にいる美女と同じ柄を、怒って帰るまでにそろえたら残りて数が増える。","あとに出てくる美女の柄がそろうなんてことがしょっちゅうあるのでだいぶ運ゲー。","おすすめされてる組み合わせがあるけど、お好みで。","青・桃・紫：3枚開けられてとにかく透視する。すぐに見えればとてもいいけど、2枚目行方不明になりがち。","青・赤・橙：3枚開けられて、選んだ札以外が手数を消費することなくホイホイ開く。勝手にそろってることも。ただしすぐ3枚超えてひっくり返ることもあるので、ちゃんと見て覚えられるならいいかも。四隅をめくるのはあと回し。"],"link":null},{"slug":"bijin","name":"美人大会","cat":"パズル","type":"体力制","yomi":"びじんたいかい","last":"2026-07-13","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["同じ数字の人をくっつけたら1つ数字が増えるスライドパズル。","上下左右のどこかに一番高い数字追い詰めてどんどん合成していく感じ。","下に貯めるなら、上方向への移動はそうせざるを得ないとき以外使わないようにする。","早送りにしないと、1から始まるので枠が足りない。激早できるならそれがいいけどVIP6は…"],"link":null},{"slug":"bokujou","name":"牧場点呼","cat":"パズル","type":"回数制","yomi":"ぼくじょうてんこ","last":"2026-12-15","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"10:00～22:00","subs":[],"note":"","tip":""},"karai":[],"body":["いろんな動物が出てくる落ちものスライドパズル。","うしがきえない。","スキルは蛇🐍とかシロクマ🐻‍が強いと思ってる。うしすぐけせる。","下の方が詰まないように消していくのがいいらしいんだけど、ちょっと苦手気味。","おしえてつよいひと。"],"link":null},{"slug":"mokin","name":"摸金宝探し","cat":"パズル","type":"アイテム制","yomi":"もきんたからさがし","last":"2026-11-24","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日0:00開始以降はいつでもできる（最終日22:00まで）。","subs":["20:05～ 雲頂の戦い"],"note":"","tip":""},"karai":[],"body":["アイテム制といっても、買えるのは宝箱で、戦力を満たせるような宝物引けないと先には進めない。","ヴァンサバ。","だいたい摸金校尉で追尾剣、魚（龍）、鐘（音波のやつ）、斧、短剣あたりを取って楽しようとしてる。","雲頂の戦いは個人戦。とにかく敵(notプレイヤー)を倒してレベルを上げないと先に進めない。","個人的に強化するのは、剣の数=回復速度>移動速度>攻撃=防御>経験アップ","人が多いと経験アップ取らないと間に合わないことがあるかもしれない…","前は家来いたらしいけど、いまは特段元宝使うメリットないかもしれない。パズルはしたいから買ったりするんだけどさ。"],"link":null},{"slug":"yorokobi","name":"喜び火鍋","cat":"パズル","type":"回数制","yomi":"よろこびひなべ","last":"2026-10-30","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日0:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["ジャンプで敵を飛び越えて倒していくパズル。","いい調味料引けないと何もできなくなっていく…","ボスの攻撃力が強すぎでは？","香油、キノコ、胡麻、ネギ、ラー油or人参が好き。"],"link":null},{"slug":"enrei","name":"艶麗無双","cat":"ガチャだけ","type":"ガチャだけ","yomi":"えんれいむそう","last":"2026-12-18","lastNote":"","musou":null,"karaiMark":false,"genpo":["天井は100回だけど、フル元宝で30回。"],"yen":["70回分買うには9920円くらいいるらしいのでお高い。","美女ほしいならどこかのイベントで8000円で買った方が安い。"],"time":{"main":"初日0:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["えんれいむそう。","何人か対象の美女がいて、各美女のうちどれかを選んでガチャをしてお洋服貰うやつ。","本体は手に入らない。","豪華服がもらえたら交換で本体にすることはできる。","服の方が手に入りにくいから交換するかどうかは悩むところ。","そもそも服当たらないのはいつものことです。"],"link":null},{"slug":"kaifuu","name":"開封運動会","cat":"ガチャだけ","type":"ガチャだけ","yomi":"かいふううんどうかい","last":"2026-11-27","lastNote":"","musou":null,"karaiMark":false,"genpo":["フル元宝だと60枚チケットがもらえる。"],"yen":["天井まで2400円（毎日購入160円*4+超得パック160円を3日間）の課金で届くので、お安くすませたいならねらい目。"],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["ランダムで何かスポーツして、優勝したりするといいものがもらえる。","100回やると天井で、銀杯がもらえる。","優勝すると、無料で50回引ける（天井のカウント外）けど、チケット0枚だと引けないので、1枚用意する必要あり。","金だと美女もらえないので銀の方が欲しい。"],"link":null},{"slug":"kisshou","name":"吉祥開運","cat":"ガチャだけ","type":"ガチャだけ","yomi":"きっしょうかいうん","last":"2026-12-03","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["ピンボール。","3匹場に出ているモンスターに球を当てて倒せたら、上の残りモンスターが一定確率で再配置される。","真ん中のやつ出てきたためしがない。","場に出てきただけだとだめで、倒さないともらえないので、早くおりてきてください。","球が発射される場所の順番は固定されてて、途中でやめたらその続きからになるので、10連しようが1つずつやろうが出てくるところは一緒。","球が当たるかどうかにかかっているので、天井はない。","最後に美女箱出てきたら最悪沼るので早く出てくるようお祈りするしか。","フリッパーとナッジ機能ください。"],"link":null},{"slug":"kouzan","name":"黄山の美","cat":"ガチャだけ","type":"ガチャだけ","yomi":"こうざんのび","last":"2026-12-15","lastNote":"","musou":null,"karaiMark":false,"genpo":["フル元宝で86個だけど、4周目終わりあたりまでは割と高い確率で行ける気がする。"],"yen":["毎日購入160円+お助けパック160円で7個、3日で960円21個と謳歌パック800円9個を1回で合わせて30個。(計1760円)","3日目で少し足りない程度なら毎日購入160円を3回足して、4個追加できる。(上と合わせて計2240円)"],"time":{"main":"初日10:00開始以降はいつでもできる（最終日22:00まで）。","subs":[],"note":"","tip":""},"karai":[],"body":["運が良ければすぐに先に進めるのでとてもお手軽。","確率も均等で極端に低いことはないのでやさしい。","階によって消費数が違うので、天井は160個。1周の天井は32個。","1日目で2周目3段以上に進めたら少ない課金で済む可能性高い。","割と失敗しても30個くらい買うと高確率で美女取れるはず。","2日目終わりで4周目クリア付近になるくらいに調整するとたぶん足りるので、3日目分を予備として2日目までに整える感じがいいかもね。"],"link":null},{"slug":"koorogi","name":"こおろぎ市場","cat":"ガチャだけ","type":"ガチャだけ","yomi":"こおろぎいちば","last":"2026-11-18","lastNote":"","musou":null,"karaiMark":false,"genpo":["フル元宝で50回引ける。"],"yen":["天井まで引こうとすると、2880円（毎日購入160円+超得パック800円を3日間）で引けるので、安くすむほう。ランダム性もないので安心。"],"time":{"main":"0:00～最終日22:00","subs":[],"note":"","tip":""},"karai":[],"body":["任務達成とかして、虫眼鏡を集めたらガチャする。","100回ガチャすると天井で、美女箱がある。","もちろん課金なしで引けるのが一番なんですけどね…"],"link":null},{"slug":"doubutsu","name":"動物けしけし","cat":"ガチャだけ","type":"ガチャだけ","yomi":"どうぶつけしけし","last":"2026-09-02","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"0:00～最終日22:00","subs":[],"note":"","tip":""},"karai":[],"body":["🐢ちゃん。","基本的にランダムにでてくる🐢ちゃんを見守ってるだけ。","幸運色は好きな色にするなり、今日のラッキーカラーで選ぶなり、すればいいと思う。","個人的には見てるの好き。"],"link":null},{"slug":"hanasaku","name":"花咲く春","cat":"ガチャだけ","type":"ガチャだけ","yomi":"はなさくはる","last":"2026-12-09","lastNote":"","musou":null,"karaiMark":false,"genpo":[],"yen":[],"time":{"main":"0:00～最終日22:00","subs":[],"note":"","tip":""},"karai":[],"body":["2ビンゴしたら次のシートに進むガチャ。ただし、右上から左下にかけてのナナメはハズレ。","10連してもそろった時点で消費が止まるのであんしん。",{"alert":"元宝で買うアイテムがイベントの交換商店の中にあるので買い忘れ注意！"},"とてもランダム性が高いので、うまくいけば美女まで行けることもごくわずかにあるみたい。","1日目で2シート目終わりそうとかまで行ったら課金してもいいんじゃないかなくらい。","他と比べたらお安く済む方ではあると思う。"],"link":null},{"slug":"majo","name":"魔女の夜","cat":"ガチャだけ","type":"ガチャだけ","yomi":"まじょのよる","last":"2026-12-21","lastNote":"","musou":null,"karaiMark":false,"genpo":["元宝なしで42回、フルで60回。"],"yen":[],"time":{"main":"0:00～最終日22:00","subs":[],"note":"","tip":""},"karai":[],"body":["任務で☆集めてガチャ引く。","美女とかに交換できるやつが出るのは1%。","正直0.5%の無料50回より1%のやつ2つほしい","天井まで160回（8000点）","100回分課金はつらいのでお勧めしないやつ。"],"link":null}];
+  var EVENT_CATS = ["商会で参加","部隊制","個人戦","ペア戦","パズル","ガチャだけ"];
+
+  /* ---- 各イベントの元宝コスト（無双9件は上の COSTS、宝蓮灯は未開催） ----
+     「フル」＝進行アイテム（効果が同じものも含む）の元宝商店パックを
+     毎日上限まで買う場合。交換商店で単品購入するものはその合計。
+     現金パック・商会購入・ランダム発生のポップアップは含めない。
+     VIP条件付きパックは含めるが、満たさない場合の金額を先に書く。
+     漢域烽歌と百花競艶、回数制パズルは元宝の項目を出さない。
+     参考：商人放浪記wiki（w.atwiki.jp/kisaame）、2026年12月22日に確認。 */
+  var EV_COSTS = {
+    ijyuu: { total:"なし", label:"元宝で買うもの", packs:[] },
+    idai: {
+      total:"2,964", totalSub:"1日988元宝 × 3日",
+      packs:[["出帆パック","順風帆8個",988,1]],
+      aside:{ title:"追加機能：商船のレベルアップ（積載量アップ）",
+        text:"レベルアップに元宝を使うよ。上の金額には含めてないよ。" }
+    },
+    uma: {
+      total:"2,964", totalSub:"1日988元宝 × 3日",
+      packs:[["馬さん走れパック","冒険携帯食3個＋馬鍛鍊丹5個",988,1]]
+    },
+    eirei: { total:"なし", label:"元宝で買うもの", packs:[] },
+    gunyuu: { total:"なし", label:"元宝で買うもの", packs:[] },
+    koushuu: {
+      total:"なし", label:"元宝で買うもの", packs:[],
+      notes:["元宝商店がないよ。"]
+    },
+    goyuu: {
+      total:"8,256", totalSub:"VIP7未満の場合（1日2,752元宝 × 3日）／VIP7以上なら20,184元宝（1日6,728元宝 × 3日）",
+      packs:[["小パック","探索令2個",388,2],["大パック","探索令5個",988,2],["超お得パック","探索令8個・VIP7以上",1988,2]],
+      totals:[["VIP7未満・1日分","2,752元宝"],["VIP7未満・3日分","8,256元宝"],["VIP7以上・1日分","6,728元宝"],["VIP7以上・3日分","20,184元宝"]]
+    },
+    shika: {
+      total:"12,384", totalSub:"VIP5未満の場合（1日4,128元宝 × 3日）／VIP5以上なら24,312元宝（1日8,104元宝 × 3日）",
+      packs:[["小パック","募集令",388,3],["大パック","募集令",988,3],["超お得パック","募集令・VIP5以上",1988,2]],
+      totals:[["VIP5未満・1日分","4,128元宝"],["VIP5未満・3日分","12,384元宝"],["VIP5以上・1日分","8,104元宝"],["VIP5以上・3日分","24,312元宝"]],
+      notes:["頂上鹿追も同じだよ。"]
+    },
+    shikoutei: {
+      total:"12,384", totalSub:"VIP5未満の場合（1日4,128元宝 × 3日）／VIP5以上なら24,312元宝（1日8,104元宝 × 3日）",
+      packs:[["小パック","鉄の鍬1個",388,3],["大パック","鉄の鍬3個＋神機石1個",988,3],["超お得パック","鉄の鍬5個・VIP5以上",1988,2]],
+      totals:[["VIP5未満・1日分","4,128元宝"],["VIP5未満・3日分","12,384元宝"],["VIP5以上・1日分","8,104元宝"],["VIP5以上・3日分","24,312元宝"]],
+      notes:["鉄の鍬が入ってるパックだけを数えてるよ。"],
+      aside:{ title:"追加機能：墨家弟子人形 200元宝",
+        text:"上の金額には含めてないよ。" }
+    },
+    kyoten: {
+      total:"4,128", totalSub:"野外戦1日分だけ。VIP7未満の場合／VIP7以上なら8,104元宝",
+      packs:[["小パック","探索令1個",388,3],["大パック","探索令1個",988,3],["超お得パック","探索令2個＋復活令1個・VIP7以上",1988,2]],
+      totals:[["VIP7未満・野外戦1日分","4,128元宝"],["VIP7以上・野外戦1日分","8,104元宝"]],
+      notes:["3日開催だけど、野外戦は1日目だけなので、探索令が買える野外戦1日分だけを数えてるよ。頂上拠点戦も同じだよ。"]
+    },
+    sokan: {
+      total:"26,784", totalSub:"VIP5未満の場合（1日8,928元宝 × 3日）／VIP5以上なら50,712元宝（1日16,904元宝 × 3日）",
+      packs:[["小パック","徴兵令260個",988,3],["大パック","徴兵令500個",1988,3],["超お得パック","徴兵令1,100個・VIP5以上",3988,2]],
+      totals:[["VIP5未満・1日分","8,928元宝"],["VIP5未満・3日分","26,784元宝"],["VIP5以上・1日分","16,904元宝"],["VIP5以上・3日分","50,712元宝"]],
+      notes:["徴兵令のパックだけを数えてるよ。時間パック・行軍パックは入れてないよ。頂上楚漢も同じだよ。"]
+    },
+    tenkaichi: {
+      total:"2,964", totalSub:"1日988元宝 × 3日",
+      packs:[["急行パック","駆け馬に鞭8個",988,1]]
+    },
+    tougun: {
+      total:"26,784", totalSub:"VIP7未満の場合（1日8,928元宝 × 3日）／VIP7以上なら50,712元宝（1日16,904元宝 × 3日）",
+      packs:[["小パック","兵符390（頂上演武戦は虎符390）",988,3],["大パック","兵符750（頂上演武戦は虎符750）",1988,3],["お得パック","兵符1,100（頂上演武戦は虎符1,100）・VIP7以上",3988,2]],
+      totals:[["VIP7未満・1日分","8,928元宝"],["VIP7未満・3日分","26,784元宝"],["VIP7以上・1日分","16,904元宝"],["VIP7以上・3日分","50,712元宝"]],
+      notes:["統軍演武は兵符、頂上演武戦は虎符のパックだけを数えてるよ。時間パック・行軍パックは入れてないよ。頂上演武戦も同じ金額だよ。"]
+    },
+    dotou: {
+      total:"8,256", totalSub:"VIP5未満の場合（1日2,752元宝 × 3日）／VIP5以上なら20,184元宝（1日6,728元宝 × 3日）",
+      packs:[["小パック","通航券2個",388,2],["大パック","通航券5個",988,2],["超お得パック","通航券8個・VIP5以上",1988,2]],
+      totals:[["VIP5未満・1日分","2,752元宝"],["VIP5未満・3日分","8,256元宝"],["VIP5以上・1日分","6,728元宝"],["VIP5以上・3日分","20,184元宝"]]
+    },
+    machikado: {
+      total:"8,256", totalSub:"VIP5未満の場合（1日2,752元宝 × 3日）／VIP5以上なら20,184元宝（1日6,728元宝 × 3日）",
+      packs:[["小パック","吉祥袋",388,2],["大パック","吉祥袋",988,2],["超お得パック","吉祥袋・VIP5以上",1988,2]],
+      totals:[["VIP5未満・1日分","2,752元宝"],["VIP5未満・3日分","8,256元宝"],["VIP5以上・1日分","6,728元宝"],["VIP5以上・3日分","20,184元宝"]]
+    },
+    kaiou: {
+      total:"8,256", totalSub:"VIP5未満の場合（1日2,752元宝 × 3日）／VIP5以上なら20,184元宝（1日6,728元宝 × 3日）",
+      packs:[["小パック","食事処案内2個",388,2],["大パック","食事処案内4個",988,2],["超お得パック","食事処案内6個・VIP5以上",1988,2]],
+      totals:[["VIP5未満・1日分","2,752元宝"],["VIP5未満・3日分","8,256元宝"],["VIP5以上・1日分","6,728元宝"],["VIP5以上・3日分","20,184元宝"]]
+    },
+    sankai: {
+      total:"8,256", totalSub:"VIP6以下の場合（1日2,752元宝 × 3日）／VIP7以上なら20,184元宝（1日6,728元宝 × 3日）",
+      packs:[["山海伏獣小パック","山海志怪4個",388,2],["山海伏獣大パック","山海志怪10個",988,2],["超お得パック","山海志怪16個・VIP7以上",1988,2]],
+      totals:[["VIP6以下・1日分","2,752元宝"],["VIP6以下・3日分","8,256元宝"],["VIP7以上・1日分","6,728元宝"],["VIP7以上・3日分","20,184元宝"]]
+    },
+    tonkou: {
+      total:"12,384", totalSub:"VIP7未満の場合（1日4,128元宝 × 3日）／VIP7以上なら42,204元宝（1日14,068元宝 × 3日）",
+      packs:[["小パック","白餅2個",388,3],["大パック","白餅4個",988,3],["超お得パック","白餅6個・VIP7以上",1988,5]],
+      totals:[["VIP7未満・1日分","4,128元宝"],["VIP7未満・3日分","12,384元宝"],["VIP7以上・1日分","14,068元宝"],["VIP7以上・3日分","42,204元宝"]]
+    },
+    kyuudou: {
+      total:"11,400", totalSub:"推定（1日3,800元宝 × 3日）",
+      packs:[["鉄の矢（交換商店）","1本",40,30],["柳の矢（交換商店）","1本",90,20],["将軍の矢（交換商店）","1本",160,5]],
+      notes:["交換商店で買う矢の合計だよ。木の矢は無料だよ。"]
+    },
+    genya: {
+      total:"12,384", totalSub:"VIP7未満の場合（1日4,128元宝 × 3日）／VIP7以上なら24,312元宝（1日8,104元宝 × 3日）",
+      packs:[["元夜小パック","携帯食2個＋銀の鍵1個",388,3],["元夜大パック","携帯食4個＋銀の鍵1個",988,3],["元夜超お得パック","携帯食6個＋銀の鍵1個・VIP7以上",1988,2]],
+      totals:[["VIP7未満・1日分","4,128元宝"],["VIP7未満・3日分","12,384元宝"],["VIP7以上・1日分","8,104元宝"],["VIP7以上・3日分","24,312元宝"]],
+      aside:{ title:"追加機能：巨角の白鹿 200元宝",
+        text:"上の金額には含めてないよ。" }
+    },
+    gokou: {
+      total:"5,820", totalSub:"1日1,940元宝 × 3日",
+      packs:[["呉剛桂を切るパック","広寒月餅2個",388,5]],
+      notes:["2日日程なら3,880元宝だよ。"]
+    },
+    manten: {
+      total:"21,270", totalSub:"推定（1日7,090元宝 × 3日）",
+      packs:[["小パック","桃バラ45本",520,1],["大パック","桃バラ105本",1314,5]],
+      aside:{ title:"美女箱を取る最小",
+        text:"無料分と組み合わせた最小は16,288元宝だよ。フルで買う21,270元宝とは別だよ。" }
+    },
+    oobare: {
+      total:"5,850", totalSub:"1日1,950元宝 × 3日",
+      packs:[["業火符（交換商店）","1枚",130,15]]
+    },
+    kaijou: {
+      total:"19,880", totalSub:"パズル分だけ（1日9,940元宝 × 2日）", days:2,
+      packs:[["討伐超お得パック","梶2個",1988,5]],
+      notes:["パズル分のフル元宝だよ。買えるのは最初の2日間だけで、3日目に買える分と航行パックは入れてないよ。頂上海戦も同じだよ。"]
+    },
+    gakubou: {
+      total:"8,892", totalSub:"1日2,964元宝 × 3日",
+      packs:[["楽坊大パック","龍井茶3個",988,3]]
+    },
+    geishou: {
+      total:"2,064", totalSub:"1日688元宝 × 3日",
+      packs:[["大パック","霓裳帖5個",688,1]]
+    },
+    gouma: {
+      total:"7,500", totalSub:"推定（1日2,500元宝 × 3日）",
+      packs:[["降魔パック","仙果1個",500,5]],
+      notes:["毎日5個買える前提の計算だよ。"]
+    },
+    bijin: {
+      total:"14,820", totalSub:"1日4,940元宝 × 3日",
+      packs:[["美人パック","豆菓子3個",988,5]]
+    },
+    mokin: {
+      total:"30,276", totalSub:"1日10,092元宝 × 3日",
+      packs:[["龍探し小パック","霊檀箱15個",388,3],["龍探し大パック","霊檀箱30個",988,3],["超お特パック","霊檀箱60個",1988,3]]
+    },
+    enrei: {
+      total:"2,064", totalSub:"1日688元宝 × 3日",
+      packs:[["艶麗無双パック","七しべ牡丹5個",688,1]]
+    },
+    kaifuu: {
+      total:"1,764", totalSub:"1日588元宝 × 3日",
+      packs:[["運動会パック","競技資格券5枚",588,1]]
+    },
+    kisshou: {
+      total:"2,328", totalSub:"1日776元宝 × 3日",
+      packs:[["祥瑞小パック","祈願券15枚",388,2]]
+    },
+    kouzan: {
+      total:"3,492", totalSub:"1日1,164元宝 × 3日",
+      packs:[["黄山の美パック","観光案内4冊",388,3]],
+      notes:["2日日程なら毎日5パックで3,880元宝だよ。"]
+    },
+    koorogi: {
+      total:"2,328", totalSub:"1日776元宝 × 3日",
+      packs:[["市場パック","拡大鏡2個",388,2]]
+    },
+    doubutsu: {
+      total:"1,200", totalSub:"期間中6回まで（毎日上限じゃないよ）",
+      packs:[["動物けしけしパック","カメカメ抽選券1枚",200,6,"期間中6回まで","（期間中）"]],
+      totals:[["期間中","1,200元宝"]]
+    },
+    hanasaku: {
+      total:"3,600", totalSub:"期間中36個分（2日日程でも3日日程でも同じ）",
+      packs:[["如雨露（交換商店）","1個",100,12]],
+      totals:[["1日分","1,200元宝"],["期間中36個分","3,600元宝"]],
+      notes:["2日日程のときは毎日18個まで買えて、合計は同じ3,600元宝だよ。"]
+    },
+    majo: {
+      total:"2,328", totalSub:"1日776元宝 × 3日",
+      packs:[["元宝商店","魔力水晶3個",388,2]],
+      notes:["天井は、首飾りの1個目が確実に手に入る160回で見てるよ。320回やると、確定でもう1個もらえるよ。"]
+    }
+  };
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;");
+  }
+  function evHref(p){ return p.musou ? "#/event/"+p.musou : "#/events/"+p.slug; }
+  function karaiMarkHTML(p){
+    return p.karaiMark
+      ? '<span class="karai-mark" aria-hidden="true">家</span><span class="sr-only">（家来あり）</span>'
+      : "";
+  }
+
+  function renderEventList(query){
+    var q = (query || "").replace(/[\s　]+/g, "");
+    var total = 0;
+    var html = EVENT_CATS.map(function(cat){
+      var items = EVENT_PAGES.filter(function(p){
+        if (p.cat !== cat) return false;
+        if (!q) return true;
+        return (p.name + p.yomi + p.cat + p.type).replace(/[\s　]+/g, "").indexOf(q) !== -1;
+      });
+      total += items.length;
+      if (!items.length) return "";
+      return '<section class="ev-cat"><div class="ev-cat-head"><h2>'+esc(cat)+'</h2>'+
+        '<span class="n">'+items.length+'件</span></div><div class="ev-rows">'+
+        items.map(function(p){
+          var tags = "";
+          if (p.type !== p.cat) tags += '<span class="ev-tag">'+esc(p.type)+'</span>';
+          if (p.musou) tags += '<span class="ev-tag musou">無双</span>';
+          return '<a class="ev-row" href="'+evHref(p)+'">'+
+            '<span class="ev-row-name">'+esc(p.name)+karaiMarkHTML(p)+'</span>'+
+            (tags ? '<span class="ev-tags">'+tags+'</span>' : '')+'</a>';
+        }).join("")+'</div></section>';
+    }).join("");
+    document.getElementById("eventList").innerHTML = html;
+    document.getElementById("evEmpty").hidden = total > 0;
+    document.getElementById("evCount").textContent = q
+      ? "「"+query+"」で絞り込み中："+total+"件"
+      : "全"+EVENT_PAGES.length+"件";
+  }
+  renderEventList("");
+  // EVENT_PAGES が揃ったので、トップの「いま／次」のイベント名にリンクを付けて描き直す
+  renderNow();
+  document.getElementById("evSearch").addEventListener("input", function(e){
+    renderEventList(e.target.value.trim());
+  });
+
+  function evTableHTML(t){
+    return '<h3 class="ev-table-cap">'+esc(t.caption)+'</h3>'+
+      '<div class="ev-table-wrap"><table class="ev-table"><thead><tr>'+
+      t.head.map(function(h){ return '<th scope="col">'+esc(h)+'</th>'; }).join("")+
+      '</tr></thead><tbody>'+
+      t.rows.map(function(r){
+        return '<tr>'+r.map(function(c, i){
+          return i === 0 ? '<th scope="row">'+esc(c)+'</th>' : '<td>'+esc(c)+'</td>';
+        }).join("")+'</tr>';
+      }).join("")+'</tbody></table></div>';
+  }
+
+  // メモ本文の体裁：数字・時刻・割合と「〜：」の見出し部分だけ少し目立たせる
+  function evMemoText(s){
+    var html = esc(s).replace(
+      /[0-9]+(?:[.,:][0-9]+)*(?:～[0-9]+(?:[.,:][0-9]+)*)?%?/g,
+      '<span class="ev-memo-num">$&</span>');
+    return html.replace(/^([^。]{2,18}：)/,
+      '<span class="ev-memo-label">$1</span>');
+  }
+  // メモは1項目ずつ箇条書きにし、最初の項目は概要として目立たせる。
+  // 重要ボックスと表はその位置のまま、箇条書きをいったん区切って挟む。
+  function evMemoHTML(p){
+    var html = "", inList = false;
+    p.body.forEach(function(b, i){
+      if (typeof b === "string"){
+        if (!inList){ html += '<ul class="ev-memo-list">'; inList = true; }
+        html += '<li'+(i === 0 ? ' class="ev-memo-lead"' : '')+'>'+
+          evMemoText(b)+'</li>';
+      } else {
+        if (inList){ html += '</ul>'; inList = false; }
+        if (b.alert) html += '<div class="ev-alert">'+esc(b.alert)+'</div>';
+        else if (b.table) html += evTableHTML(b.table);
+      }
+    });
+    if (inList) html += '</ul>';
+    return html;
+  }
+
+  // 元宝 → イベント時間 → 家来 → メモ の順。
+  // EV_COSTS にないもの（漢域烽歌・百花競艶・回数制パズル）は元宝の項目を出さない。
+  function evSectionsHTML(p, skipGenpo){
+    var html = "";
+    var c = EV_COSTS[p.slug];
+    if (!skipGenpo && (c || p.genpo.length || p.yen.length)){
+      html += '<section class="ev-sec"><h2>元宝</h2>';
+      if (c){
+        var perDay = c.packs.reduce(function(a,x){ return a + x[2]*x[3]; }, 0);
+        html += '<div class="cost-big"><div class="k">'+
+          esc(c.label || "進行アイテムをフルで買う元宝数")+'</div>'+
+          '<div class="v">'+esc(c.total)+
+          (c.total === "なし" ? '' : '<small> 元宝</small>')+'</div>'+
+          (c.totalSub ? '<p class="sub">'+esc(c.totalSub)+'</p>' : '')+'</div>';
+        html += p.genpo.map(function(s){
+          return '<p>'+esc(s)+'</p>'; }).join("");
+        if (c.packs.length){
+          html += '<div class="pack-rows">'+c.packs.map(packRow).join("")+
+            packTotalsHTML(c, perDay)+'</div>';
+        }
+        if (c.notes) html += c.notes.map(function(s){
+          return '<p class="ev-note">'+esc(s)+'</p>'; }).join("");
+        if (c.aside) html += '<div class="ev-aside"><h3>'+esc(c.aside.title)+
+          '</h3><p>'+esc(c.aside.text)+'</p></div>';
+      } else {
+        html += p.genpo.map(function(s){ return '<p>'+esc(s)+'</p>'; }).join("");
+      }
+      if (p.yen.length){
+        html += '<div class="ev-yen"><h3>課金額の目安</h3>'+
+          p.yen.map(function(s){ return '<p>'+esc(s)+'</p>'; }).join("")+'</div>';
+      }
+      html += '</section>';
+    }
+    html += '<section class="ev-sec"><h2>イベント時間</h2>'+
+      '<p class="ev-time-main">'+esc(p.time.main)+'</p>'+
+      (p.time.subs.length
+        ? '<ul class="ev-subs">'+p.time.subs.map(function(s){
+            return '<li>'+esc(s)+'</li>'; }).join("")+'</ul>'
+        : '')+
+      (p.time.note ? '<p class="ev-note">'+esc(p.time.note)+'</p>' : '')+
+      (p.time.tip ? '<div class="ev-tip"><b>Tips</b>　'+esc(p.time.tip)+'</div>' : '')+
+      '</section>';
+    if (p.karai.length){
+      html += '<section class="ev-sec"><h2>家来</h2><ul class="ev-karai-list">'+
+        p.karai.map(function(k){
+          var i = k.indexOf("：");
+          return i === -1
+            ? '<li><span class="kn">'+esc(k)+'</span></li>'
+            : '<li><span class="kn">'+esc(k.slice(0, i))+'</span>'+
+              '<span class="ki"> ― '+esc(k.slice(i + 1))+'</span></li>';
+        }).join("")+'</ul></section>';
+    }
+    html += '<section class="ev-sec ev-memo-sec"><h2>メモ</h2>'+
+      evMemoHTML(p)+
+      (p.link
+        ? '<div class="ev-linkbox"><a href="'+esc(p.link.href)+'"'+
+          (p.link.href.indexOf("http") === 0 ? ' target="_blank" rel="noopener noreferrer"' : '')+
+          '>'+esc(p.link.label)+'</a>'+
+          (p.link.note ? '<p>'+esc(p.link.note)+'</p>' : '')+'</div>'
+        : '')+
+      '</section>';
+    return html;
+  }
+
+  function renderEvPage(p){
+    var last = fmtY(parse(p.last)) + (p.lastNote ? "（"+p.lastNote+"）" : "");
+    document.getElementById("evPageDetail").innerHTML =
+      '<div class="detail-hero"><h1>'+esc(p.name)+'</h1>'+
+      '<p class="ev-meta-small">'+esc(p.cat)+'／'+esc(p.type)+
+      (p.karaiMark ? '　<span class="karai-mark" aria-hidden="true">家</span> 家来あり' : '')+
+      '<br>直近の開始日：'+esc(last)+'</p></div>'+
+      evSectionsHTML(p, false);
+  }
+
+  /* ---- 番付予想 ----
+     番付は3日ごとに 親密→宴会→魅力→経験→家来 の順で回る。
+     経験の番付2（漢方屋→荘園→養生所）と番付3（売上→百花競艶）、
+     家来の番付2（孫→商戦）は、それぞれ独立した周期で進む。
+     宴会の番付2は酒坊で固定（wikiの酒屋/酒家は誤記）。
+     実績が増えたら BAN_HISTORY に1行追加するだけでよい。
+     形式: ["開始日", ["番付1","番付2","番付3"]] */
+  var BAN_HISTORY = [
+    ["2026-11-18", ["経験", "養生所", "売上"]],
+    ["2026-11-21", ["家来", "孫", "-"]],
+    ["2026-11-24", ["親密", "後継", "-"]],
+    ["2026-11-27", ["宴会", "酒坊", "元宝"]],
+    ["2026-11-30", ["魅力", "護送", "-"]],
+    ["2026-12-03", ["経験", "漢方屋", "百花競艶"]],
+    ["2026-12-06", ["家来", "商戦", "-"]],
+    ["2026-12-09", ["親密", "後継", "-"]],
+    ["2026-12-12", ["宴会", "酒坊", "元宝"]],
+    ["2026-12-15", ["魅力", "護送", "-"]],
+    ["2026-12-18", ["経験", "荘園", "売上"]],
+    ["2026-12-21", ["家来", "孫", "-"]]
+  ];
+  var BAN_ORDER = ["親密", "宴会", "魅力", "経験", "家来"];
+  var BAN_FIXED = {
+    "親密": ["親密", "後継", "-"],
+    "魅力": ["魅力", "護送", "-"],
+    "宴会": ["宴会", "酒坊", "元宝"]
+  };
+  var BAN_CYCLES = {
+    "経験": [["漢方屋", "荘園", "養生所"], ["売上", "百花競艶"]],
+    "家来": [["孫", "商戦"]]
+  };
+  function banNextIn(cycle, current){
+    var i = cycle.indexOf(current);
+    return cycle[(i + 1) % cycle.length];
+  }
+  function banMake(type, last){
+    if (BAN_FIXED[type]) return BAN_FIXED[type].slice();
+    var cycles = BAN_CYCLES[type], prev = last[type];
+    if (type === "経験"){
+      return ["経験",
+        prev ? banNextIn(cycles[0], prev[1]) : cycles[0][0],
+        prev ? banNextIn(cycles[1], prev[2]) : cycles[1][0]];
+    }
+    return [type, prev ? banNextIn(cycles[0], prev[1]) : cycles[0][0], "-"];
+  }
+  // 指定日が属する3日ブロックの開始日と、その番付を返す
+  function banEntryFor(target){
+    var anchor = BAN_HISTORY[0];
+    BAN_HISTORY.forEach(function(row){
+      if (parse(row[0]) <= target) anchor = row;
+    });
+    var anchorDate = parse(anchor[0]);
+    var steps = Math.floor(Math.round((target - anchorDate) / DAY) / 3);
+    var last = {};
+    BAN_HISTORY.forEach(function(row){
+      if (row[0] <= anchor[0]) last[row[1][0]] = row[1].slice();
+    });
+    var current = anchor[1].slice();
+    last[current[0]] = current.slice();
+    for (var i = 0; i < steps; i++){
+      var type = BAN_ORDER[(BAN_ORDER.indexOf(current[0]) + 1) % BAN_ORDER.length];
+      current = banMake(type, last);
+      last[type] = current.slice();
+    }
+    return { start: addDays(anchorDate, steps * 3), entry: current };
+  }
+  function banRows(count){
+    var first = banEntryFor(todayJST());
+    var rows = [];
+    for (var i = 0; i < count; i++){
+      var start = addDays(first.start, i * 3);
+      rows.push({
+        start: start, end: addDays(start, 2),
+        entry: banEntryFor(start).entry, isNow: i === 0
+      });
+    }
+    return rows;
+  }
+  var WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+  function banRange(r){
+    return (r.start.getMonth() + 1) + "月" + r.start.getDate() + "日〜<wbr>" +
+      (r.end.getMonth() !== r.start.getMonth() ? (r.end.getMonth() + 1) + "月" : "") +
+      r.end.getDate() + "日";
+  }
+  function banChips(entry){
+    return entry.filter(function(v){ return v !== "-"; }).map(function(v){
+      return '<span' + (v === "宴会" ? ' class="enkai"' : '') + '>' + v + "</span>";
+    }).join("");
+  }
+
+  /* ---- トップ：番付予想・次の3回分（今日を含む） ---- */
+  function renderBan3(){
+    var labels = ["いまの期間", "次の期間", "その次の期間"];
+    document.getElementById("ban3").innerHTML = banRows(3).map(function(r, i){
+      return '<a class="ban-card" href="#/tools/banpu">' +
+        '<span class="ban-top"><span class="ban-when">' + banRange(r) + "</span>" +
+        '<span class="status' + (i === 0 ? "" : " soon") + '">' + labels[i] + "</span></span>" +
+        '<span class="ban-names">' + banChips(r.entry) + "</span></a>";
+    }).join("");
+  }
+  renderBan3();
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) renderBan3();
+  });
+
+  /* ---- ツール一覧・番付予想ページ ----
+     ツールのページは検索避けのため、開いたときにだけ中身を描き、
+     離れたら消す。あわせて showRoute で robots メタも切り替える。 */
+  function renderToolList(){
+    document.getElementById("toolList").innerHTML =
+      '<a class="page-card" href="#/tools/banpu">' +
+      '<h3>番付予想</h3>' +
+      "<p>3日ごとの番付がこの先どう回っていくかを、今日を含む期間から30回分まで予想します。宴会の期間は色付きです。ただの予想なので、違うこともあります。そのつもりで見てね。</p>" +
+      '<p class="go">ツールを開く →</p></a>' +
+      '<a class="page-card" href="https://hiyorino.github.io/kishi/kishi.html" target="_blank" rel="noopener noreferrer">' +
+      '<h3>棋士メモ</h3>' +
+      "<p>棋士との遭遇の盤面を再現して、攻撃範囲やおすすめの手を確認できるメモだよ。ただの目安で、結果の保証はできないから、そのつもりで使ってね。</p>" +
+      '<p class="go">別窓で開く ↗</p></a>';
+  }
+  function renderBanGrid(){
+    document.getElementById("banGrid").innerHTML = banRows(30).map(function(r){
+      var cls = "ban-card" + (r.entry[0] === "宴会" ? " is-enkai" : "") +
+        (r.isNow ? " is-now" : "");
+      return '<div class="' + cls + '">' +
+        '<span class="ban-top"><span class="ban-when">' + banRange(r) + "</span>" +
+        (r.isNow ? '<span class="now-badge">いまの期間</span>' : "") + "</span>" +
+        '<span class="ban-days">' + WEEKDAYS[r.start.getDay()] + "曜〜" +
+        WEEKDAYS[r.end.getDay()] + "曜</span>" +
+        '<span class="ban-names">' + banChips(r.entry) + "</span></div>";
+    }).join("");
+  }
+  function clearToolPages(){
+    document.getElementById("toolList").innerHTML = "";
+    document.getElementById("banGrid").innerHTML = "";
+  }
+
+  /* ---- ページ切り替え（#/ トップ、#/musou 無双、#/event/<id> 各イベント、
+     #/memo 気になったことメモ、#/memo/<slug> メモの見出しリンク） ----
+     リンクのタップを直接拾って切り替える。表示環境によっては
+     ハッシュだけの遷移（hashchange）が起きないことがあるため、
+     ハッシュ変更に頼らず、タップ時点で画面を切り替える。
+     スクロール位置はページ（ルート）ごとに覚えておき、ブラウザの
+     戻る／進むと「← 〜へ戻る」リンクで戻ったときは、離れたときの
+     位置に戻す。それ以外の移動はトップから表示する。 */
+  var currentRouteKey = null;
+  var scrollPositions = {};
+  function scrollToInstant(y){
+    // html の scroll-behavior:smooth に引っ張られないよう、一瞬だけ切る
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    try{ window.scrollTo(0, y); }catch(e){}
+    root.style.scrollBehavior = prev;
+  }
+  function showRoute(key, restoreScroll){
+    // 離れるページのスクロール位置を覚えておく（画面を切り替える前に）
+    if (currentRouteKey !== null && currentRouteKey !== key){
+      scrollPositions[currentRouteKey] =
+        window.scrollY || window.pageYOffset || 0;
+    }
+    currentRouteKey = key;
+    var ev = null;
+    if (key.indexOf("event/")===0){
+      var id = key.slice(6);
+      EVENTS.forEach(function(e){ if (e.id===id) ev = e; });
+    }
+    var isEvents = key==="events";
+    var evPage = null;
+    if (key.indexOf("events/")===0){
+      var slug = key.slice(7);
+      EVENT_PAGES.forEach(function(p){ if (p.slug===slug && !p.musou) evPage = p; });
+    }
+    var isMemo = key==="memo" || key.indexOf("memo/")===0;
+    var isTools = key==="tools";
+    var isBanpu = key==="tools/banpu";
+    var isUpdate = key==="update";
+    var isUpdateDetail = key==="update/2026-12-17" || key==="update/2026-12-17/full";
+    var updateFull = key==="update/2026-12-17/full";
+    var memoSlug = key.indexOf("memo/")===0 ? key.slice(5) : "";
+    var memoTarget = memoSlug ? document.getElementById("memo-"+memoSlug) : null;
+    var view = ev ? "view-event"
+      : key==="musou" ? "view-musou"
+      : isEvents ? "view-events"
+      : evPage ? "view-evpage"
+      : isMemo ? "view-memo"
+      : isTools ? "view-tools"
+      : isBanpu ? "view-banpu"
+      : isUpdate ? "view-update"
+      : isUpdateDetail ? "view-update-detail"
+      : "view-home";
+    ["view-home","view-musou","view-event","view-events","view-evpage","view-memo","view-tools","view-banpu",
+     "view-update","view-update-detail"].forEach(function(v){
+      document.getElementById(v).hidden = (v !== view);
+    });
+    if (ev) renderEvent(ev);
+    if (evPage) renderEvPage(evPage);
+    // ページ全体が検索避け（robots メタは常に noindex のまま。
+    // ページ切り替えで index に戻らないよう、ここでも固定しておく）
+    var robots = document.getElementById("robotsMeta");
+    if (robots) robots.setAttribute("content",
+      "noindex, nofollow, noarchive, nosnippet, noimageindex");
+    if (isTools) renderToolList();
+    if (isBanpu) renderBanGrid();
+    if (!isTools && !isBanpu) clearToolPages();
+    if (isUpdateDetail){
+      document.getElementById("updateSummary").hidden = updateFull;
+      document.getElementById("updateFull").hidden = !updateFull;
+      var tabS = document.getElementById("tabSummary");
+      var tabF = document.getElementById("tabFull");
+      if (updateFull){ tabF.setAttribute("aria-current","page"); tabS.removeAttribute("aria-current"); }
+      else { tabS.setAttribute("aria-current","page"); tabF.removeAttribute("aria-current"); }
+    }
+    // ページタイトル：トップはサイト名だけ、それ以外は「ページ名 | サイト名」
+    var pageTitle = "";
+    if (ev) pageTitle = ev.name;
+    else if (key==="musou") pageTitle = "無双イベント 開催履歴と次回予想";
+    else if (isEvents) pageTitle = "イベント一覧";
+    else if (evPage) pageTitle = evPage.name;
+    else if (isMemo){
+      pageTitle = "気になったことメモ";
+      if (memoTarget){
+        var memoQ = memoTarget.querySelector(".memo-q-link");
+        if (memoQ) pageTitle = memoQ.textContent.replace(/#\s*$/, "").trim() || pageTitle;
+      }
+    }
+    else if (isTools) pageTitle = "ツール";
+    else if (isBanpu) pageTitle = "番付予想";
+    else if (isUpdate) pageTitle = "アップデート内容";
+    else if (isUpdateDetail) pageTitle = "2026年12月17日 メンテナンス内容";
+    document.title = pageTitle
+      ? pageTitle + " | ひよりのひみつのーと"
+      : "ひよりのひみつのーと";
+    var activeRoute = ev ? "musou" : key==="musou" ? "musou"
+      : (isEvents || evPage) ? "events" : isMemo ? "memo"
+      : (isTools || isBanpu) ? "tools"
+      : (isUpdate || isUpdateDetail) ? "update" : "home";
+    document.querySelectorAll(".sitenav nav a").forEach(function(a){
+      if (a.getAttribute("data-route")===activeRoute) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".memo-entry.is-target").forEach(function(el){
+      el.classList.remove("is-target");
+    });
+    if (memoTarget) memoTarget.classList.add("is-target");
+    var restoreY = restoreScroll ? scrollPositions[key] : undefined;
+    if (typeof restoreY === "number"){
+      // 戻ってきたとき：離れたときの位置に戻す
+      scrollToInstant(restoreY);
+      requestAnimationFrame(function(){ scrollToInstant(restoreY); });
+    } else if (memoTarget){
+      // 見出しリンク：メモページを開いたうえで、そのメモまでスクロールする
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requestAnimationFrame(function(){
+        try{
+          memoTarget.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
+        }catch(e){
+          try{ memoTarget.scrollIntoView(); }catch(e2){}
+        }
+      });
+    } else {
+      scrollToInstant(0);
+      requestAnimationFrame(function(){ scrollToInstant(0); });
+    }
+  }
+  function routeFromHash(){
+    // ブラウザの戻る／進む（popstate と hashchange の両方が来ることがある）
+    var key = location.hash.replace(/^#\/?/, "");
+    if (key === currentRouteKey) return;
+    showRoute(key, true);
+  }
+  document.addEventListener("click", function(e){
+    var el = e.target;
+    while (el && el !== document && !(el.tagName === "A" && el.getAttribute &&
+           (el.getAttribute("href") || "").indexOf("#/") === 0)){
+      el = el.parentNode;
+    }
+    if (!el || el === document || !el.getAttribute) return;
+    var href = el.getAttribute("href");
+    e.preventDefault();
+    // 「← 〜へ戻る」リンクは、戻り先で離れたときの位置に戻す
+    var isBackLink = /^\s*←/.test(el.textContent || "");
+    showRoute(href.replace(/^#\/?/, ""), isBackLink);
+    // アドレスのハッシュも合わせておく（戻るボタン用）。失敗しても表示は切り替え済み。
+    try{
+      if (location.hash !== href) history.pushState(null, "", href);
+    }catch(err){
+      try{ location.hash = href; }catch(err2){}
+    }
+  });
+  // ハンバーガーメニュー（狭い画面のみ。広い画面ではボタン自体が非表示）
+  var menuBtn = document.getElementById("menuBtn");
+  var menuNav = document.getElementById("siteMenu");
+  var menuScrim = document.getElementById("menuScrim");
+  var menuLabel = menuBtn.querySelector(".menu-btn-label");
+  var menuCloseTimer = null;
+  function setMenu(open){
+    if (menuCloseTimer){ clearTimeout(menuCloseTimer); menuCloseTimer = null; }
+    if (open){
+      document.body.classList.remove("menu-closing");
+      document.body.classList.add("menu-open");
+    } else if (document.body.classList.contains("menu-open")){
+      document.body.classList.remove("menu-open");
+      // 閉じるアニメーションの間だけ表示を残し、終わったら display:none に戻す
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+        document.body.classList.add("menu-closing");
+        menuCloseTimer = setTimeout(function(){
+          document.body.classList.remove("menu-closing");
+          menuCloseTimer = null;
+        }, 320);
+      }
+    }
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    menuLabel.textContent = open ? "閉じる" : "メニュー";
+  }
+  function menuIsOpen(){ return document.body.classList.contains("menu-open"); }
+  menuBtn.addEventListener("click", function(){ setMenu(!menuIsOpen()); });
+  menuScrim.addEventListener("click", function(){
+    setMenu(false);
+    menuBtn.focus({preventScroll:true});
+  });
+  menuNav.addEventListener("click", function(e){
+    var el = e.target;
+    while (el && el !== menuNav && el.tagName !== "A") el = el.parentNode;
+    if (el && el.tagName === "A"){
+      setMenu(false);
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if ((e.key === "Escape" || e.key === "Esc") && menuIsOpen()){
+      setMenu(false);
+      menuBtn.focus({preventScroll:true});
+    }
+  });
+  window.addEventListener("resize", function(){
+    if (window.innerWidth > 900 && menuIsOpen()) setMenu(false);
+  });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", routeFromHash);
+  window.addEventListener("popstate", routeFromHash);
+  routeFromHash();
+})();
+</script>
+</body>
+</html>
