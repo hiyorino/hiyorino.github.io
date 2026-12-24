@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花札の恋 記録ボード</title>
+
+<style>
+/* ========================================
+   共通設定
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --text: #24262d;
+  --muted: #626976;
+  --border: #b7bec9;
+  --accent: #243f65;
+  --accent-text: #ffffff;
+  --overlay: #0009;
+
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main {
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+/* ========================================
+   上部操作
+======================================== */
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.toolbar button {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: bold;
+}
+
+.toolbar button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.toolbar .reset {
+  color: #d14b55;
+}
+
+/* ========================================
+   盤面
+======================================== */
+
+.board {
+  display: grid;
+  margin: auto;
+}
+
+.cell {
+  position: relative;
+
+  /* 横3：縦4 */
+  aspect-ratio: 3 / 4;
+
+  min-width: 0;
+  padding: 4px;
+
+  border: 2px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  font-weight: bold;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.cell small {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 0.7rem;
+  color: inherit;
+  opacity: 0.75;
+}
+
+/* ========================================
+   絵柄カラー（ライトモード）
+======================================== */
+
+[data-id="0"]  { background: #ffb7bc; color: #65151d; }
+[data-id="1"]  { background: #a9d8ff; color: #143c6a; }
+[data-id="2"]  { background: #b8e8b3; color: #20562a; }
+[data-id="3"]  { background: #ffe28a; color: #654900; }
+[data-id="4"]  { background: #d9c0fa; color: #50267e; }
+[data-id="5"]  { background: #ffc49a; color: #773500; }
+[data-id="6"]  { background: #f5a9d0; color: #672046; }
+[data-id="7"]  { background: #a7e6df; color: #15564f; }
+[data-id="8"]  { background: #c7d5a1; color: #42551a; }
+[data-id="9"]  { background: #d4c0a8; color: #5d4027; }
+[data-id="10"] { background: #b8c8f5; color: #253d77; }
+[data-id="11"] { background: #f3b7a2; color: #7a3520; }
+[data-id="12"] { background: #b9e4ce; color: #245b46; }
+[data-id="13"] { background: #e8b9eb; color: #682b6b; }
+[data-id="14"] { background: #c4c4c4; color: #333333; }
+
+/* ========================================
+   絵柄選択ポップアップ
+======================================== */
+
+dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 14px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  box-shadow: 0 15px 55px #0005;
+}
+
+dialog::backdrop {
+  background: var(--overlay);
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.swatch {
+  /* 横3：縦4 */
+  aspect-ratio: 3 / 4;
+
+  min-width: 0;
+  padding: 4px;
+
+  border: 2px solid var(--border);
+  border-radius: 10px;
+
+  font-weight: bold;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.swatch strong {
+  font-size: 1.4rem;
+}
+
+.swatch.blank {
+  background: var(--surface);
+  color: var(--muted);
+  border-style: dashed;
+}
+
+/* ========================================
+   PC表示：1200px以上
+======================================== */
+
+@media (min-width: 1200px) {
+
+  main {
+    max-width: 1100px;
+    padding: 30px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .toolbar button {
+    min-height: 56px;
+    font-size: 1rem;
+  }
+
+  .board {
+    max-width: 620px;
+    gap: 12px;
+  }
+
+  .cell {
+    font-size: 3rem;
+  }
+
+  dialog {
+    width: 520px;
+  }
+
+  .swatch strong {
+    font-size: 1.8rem;
+  }
+
+}
+
+/* ========================================
+   スマホ・タブレット：1199px以下
+======================================== */
+
+@media (max-width: 1199px) {
+
+  main {
+    width: 100%;
+    max-width: 600px;
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+
+  .toolbar {
+    gap: 5px;
+  }
+
+  .toolbar button {
+    min-height: 48px;
+    padding: 6px 2px;
+    font-size: 0.8rem;
+  }
+
+  .board {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .cell {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+    border-radius: 10px;
+  }
+
+  dialog {
+    width: min(94vw, 420px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  .palette {
+    gap: 6px;
+  }
+
+  .swatch strong {
+    font-size: 1.3rem;
+  }
+
+}
+
+/* ========================================
+   小型スマホ
+======================================== */
+
+@media (max-width: 380px) {
+
+  main {
+    padding: 6px;
+  }
+
+  .board {
+    gap: 5px;
+  }
+
+  .toolbar button {
+    font-size: 0.7rem;
+  }
+
+  .palette {
+    gap: 5px;
+  }
+
+  .swatch strong {
+    font-size: 1.1rem;
+  }
+
+}
+
+/* ========================================
+   ダークモード
+======================================== */
+
+@media (prefers-color-scheme: dark) {
+
+  :root {
+    --bg: #12151b;
+    --surface: #242a34;
+    --text: #f0f2f5;
+    --muted: #c0c5cf;
+    --border: #555e6c;
+    --accent: #729ad1;
+    --accent-text: #101820;
+    --overlay: #000b;
+  }
+
+  .toolbar .reset {
+    color: #ff9299;
+  }
+
+  [data-id="0"]  { background: #9e3946; color: #fff0f1; }
+  [data-id="1"]  { background: #275e9b; color: #eef6ff; }
+  [data-id="2"]  { background: #326c3b; color: #efffee; }
+  [data-id="3"]  { background: #a17a19; color: #fff8d6; }
+  [data-id="4"]  { background: #67439a; color: #f7efff; }
+  [data-id="5"]  { background: #a45522; color: #fff3e7; }
+  [data-id="6"]  { background: #91446b; color: #fff0f7; }
+  [data-id="7"]  { background: #276c65; color: #eafffc; }
+  [data-id="8"]  { background: #637a31; color: #f5ffe5; }
+  [data-id="9"]  { background: #806044; color: #fff3e7; }
+  [data-id="10"] { background: #445f9f; color: #eef3ff; }
+  [data-id="11"] { background: #9d5039; color: #fff0e9; }
+  [data-id="12"] { background: #36745b; color: #effff7; }
+  [data-id="13"] { background: #824a86; color: #fff0ff; }
+  [data-id="14"] { background: #555555; color: #ffffff; }
+
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<h1>🎴 花札の恋 記録ボード</h1>
+
+<div class="toolbar">
+  <button type="button" data-size="6">6枚<br>(3×2)</button>
+  <button type="button" data-size="12">12枚<br>(4×3)</button>
+  <button type="button" data-size="16">16枚<br>(4×4)</button>
+  <button type="button" class="reset" id="reset">リセット</button>
+</div>
+
+<div class="board" id="board"></div>
+
+</main>
+
+<!-- 絵柄選択ポップアップ -->
+
+<dialog id="picker">
+  <div class="palette" id="palette"></div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "hanafuda-memory-v1";
+
+  // 15種類の絵柄
+  const labels = Array.from({ length: 30 }, (_, i) => i);
+
+  // 盤面サイズ
+  const dimensions = {
+    6: 3,
+    12: 4,
+    16: 4
+  };
+
+  let state = {
+    size: 6,
+    cells: Array(6).fill(null)
+  };
+
+  let target = null;
+
+  const board = document.getElementById("board");
+  const palette = document.getElementById("palette");
+  const picker = document.getElementById("picker");
+
+  // ========================================
+  // 保存データ読み込み
+  // ========================================
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    );
+
+    if (
+      saved &&
+      dimensions[saved.size] &&
+      Array.isArray(saved.cells) &&
+      saved.cells.length === saved.size &&
+      saved.cells.every(v =>
+        v === null ||
+        (
+          Number.isInteger(v) &&
+          v >= 0 &&
+          v < 30
+        )
+      )
+    ) {
+      state = saved;
+    }
+  } catch (e) {
+    console.warn("保存データを読み込めませんでした", e);
+  }
+
+  // ========================================
+  // 保存
+  // ========================================
+
+  function save() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(state)
+      );
+    } catch (e) {
+      console.warn("保存できませんでした", e);
+    }
+  }
+
+  // ========================================
+  // 盤面描画
+  // ========================================
+
+  function renderBoard() {
+
+    board.innerHTML = "";
+
+    board.style.gridTemplateColumns =
+      `repeat(${dimensions[state.size]}, minmax(0, 1fr))`;
+
+    state.cells.forEach((value, index) => {
+
+      const cell = document.createElement("button");
+
+      cell.type = "button";
+      cell.className = "cell";
+
+      if (typeof value === "number") {
+        cell.dataset.id = value;
+      }
+
+      // 札の位置番号
+
+      const number = document.createElement("small");
+      number.textContent = index + 1;
+
+      // 札の表示内容
+      // 将来的にはここを画像表示に変更可能
+
+      const symbol = document.createElement("span");
+
+      if (value === null) {
+        symbol.textContent = "？";
+      }
+
+      cell.appendChild(number);
+      cell.appendChild(symbol);
+
+      cell.addEventListener("click", () => {
+        openPicker(index);
+      });
+
+      board.appendChild(cell);
+
+    });
+
+    // サイズボタンの状態更新
+
+    document.querySelectorAll("[data-size]")
+      .forEach(button => {
+
+        button.classList.toggle(
+          "active",
+          Number(button.dataset.size) === state.size
+        );
+
+      });
+
+  }
+
+  // ========================================
+  // 選択肢の札を作成
+  // ========================================
+
+  function createSwatch(value, title, className = "") {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "swatch";
+
+    if (className) {
+      button.classList.add(className);
+    }
+
+    if (typeof value === "number") {
+      button.dataset.id = value;
+    }
+
+    const name = document.createElement("strong");
+    name.textContent = title;
+
+    button.appendChild(name);
+
+    button.addEventListener("click", () => {
+      applyValue(value);
+    });
+
+    palette.appendChild(button);
+
+  }
+
+  // ========================================
+  // 絵柄一覧描画
+  // ========================================
+
+  function renderPalette() {
+
+    palette.innerHTML = "";
+
+    // 左上：クリア（文字あり）
+    createSwatch(
+      null,
+      "クリア",
+      "blank"
+    );
+
+    // 15種類の絵柄（文字なし）
+    labels.forEach((label, index) => {
+
+      createSwatch(
+        index,
+        ""
+      );
+
+    });
+
+  }
+
+  // ========================================
+  // 絵柄選択を開く
+  // ========================================
+
+  function openPicker(index) {
+
+    target = index;
+
+    renderPalette();
+
+    picker.showModal();
+
+  }
+
+  // ========================================
+  // 記録を反映
+  // ========================================
+
+  function applyValue(value) {
+
+    if (target === null) {
+      return;
+    }
+
+    state.cells[target] = value;
+
+    target = null;
+
+    save();
+
+    picker.close();
+
+    renderBoard();
+
+  }
+
+  // ========================================
+  // サイズ変更
+  // ========================================
+
+  document.querySelectorAll("[data-size]")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const size = Number(button.dataset.size);
+
+        if (size === state.size) {
+          return;
+        }
+
+        const hasRecords =
+          state.cells.some(value => value !== null);
+
+        if (hasRecords) {
+
+          const ok = confirm(
+            "盤面サイズを変更すると現在の記録が消えます。変更しますか？"
+          );
+
+          if (!ok) {
+            return;
+          }
+
+        }
+
+        state = {
+          size: size,
+          cells: Array(size).fill(null)
+        };
+
+        save();
+        renderBoard();
+
+      });
+
+    });
+
+  // ========================================
+  // リセット
+  // ========================================
+
+  document.getElementById("reset")
+    .addEventListener("click", () => {
+
+      const ok = confirm(
+        "現在の盤面記録をすべて消去しますか？"
+      );
+
+      if (!ok) {
+        return;
+      }
+
+      state.cells.fill(null);
+
+      save();
+      renderBoard();
+
+    });
+
+  // ========================================
+  // ポップアップの外側をタップして閉じる
+  // ========================================
+
+  picker.addEventListener("click", (event) => {
+
+    const rect = picker.getBoundingClientRect();
+
+    const isOutside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+
+    if (isOutside) {
+      picker.close();
+    }
+
+  });
+
+  // ========================================
+  // ポップアップが閉じたとき
+  // ========================================
+
+  picker.addEventListener("close", () => {
+    target = null;
+  });
+
+  // ========================================
+  // 初期表示
+  // ========================================
+
+  renderBoard();
+
+})();
+</script>
+
+</body>
+</html>
