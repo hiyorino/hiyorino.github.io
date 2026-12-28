@@ -635,7 +635,48 @@ dialog::backdrop {
 
       });
 
+    // 盤面がウィンドウの高さからはみ出す場合だけ、
+    // 高さに合わせて盤面を小さくする
+    fitBoardToViewport();
+
   }
+
+  // ========================================
+  // 盤面をウィンドウの高さに合わせる
+  // 札がウィンドウからはみ出す場合だけ、盤面の幅を絞って
+  // 盤面全体がウィンドウの高さに収まるようにする。
+  // はみ出ていなければ何もしない（元の大きさのまま）。
+  // ========================================
+
+  function fitBoardToViewport() {
+
+    // いったん制限を外して、本来の大きさで測る
+    board.style.maxWidth = "";
+
+    // すき間は幅を絞っても変わらないため、1回では少し
+    // 足りないことがある。収まるまで最大3回まで繰り返す
+    for (let i = 0; i < 3; i++) {
+
+      const rect = board.getBoundingClientRect();
+
+      // 盤面の上端（画面外なら0）からウィンドウの下端までの高さ
+      const top = Math.max(rect.top, 0);
+      const available = window.innerHeight - top - 8;
+
+      if (rect.height <= available) {
+        break;
+      }
+
+      const scale = available / rect.height;
+
+      board.style.maxWidth =
+        (rect.width * scale) + "px";
+
+    }
+
+  }
+
+  window.addEventListener("resize", fitBoardToViewport);
 
   // ========================================
   // 選択肢の札を作成
