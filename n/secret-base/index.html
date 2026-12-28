@@ -1156,6 +1156,7 @@
   .ev-sec h2::before{content:"✦ ";color:var(--gold);font-size:.85em}
   .ev-sec p{margin:8px 0;line-height:1.85}
   .ev-time-main{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.15rem}
+  .ev-stamina-lines{font-family:"Zen Maru Gothic",sans-serif;font-weight:400;font-size:1rem}
   .ev-subs{list-style:none;margin:10px 0;padding:0}
   .ev-subs li{font-weight:800;padding:3px 0 3px 1.2em;position:relative;line-height:1.55}
   .ev-subs li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:.85em;top:.4em}
@@ -3145,7 +3146,7 @@
       '</section>';
     if (EV_STAMINA[p.slug]){
       html += '<section class="ev-sec"><h2>体力回復時間</h2>'+
-        '<p class="ev-time-main">'+
+        '<p class="ev-stamina-lines">'+
         EV_STAMINA[p.slug].map(function(s){ return esc(s); }).join('<br>')+
         '</p></section>';
     }
