@@ -1429,7 +1429,7 @@
       </a>
       <a class="page-card" href="#/musou">
         <h3>無双イベント 開催履歴と予想</h3>
-        <p>無双イベント10種の2026年の開催日と開催間隔から、次回時期を予想したまとめ。<span id="musouCardNext">次に来そうなのは海神島、候補は12月30日ごろです。</span>各イベントのページには、体力回復や進行に使うアイテムのパックをフルで買う場合の元宝数も載せています。</p>
+        <p>無双イベント10種の2026年の開催日と開催間隔から、次回時期を予想したまとめ。<span id="musouCardNext">次に来そうなのは海神島、候補は2027年1月2日ごろです。</span>各イベントのページには、体力回復や進行に使うアイテムのパックをフルで買う場合の元宝数も載せています。</p>
         <p class="go">ページを開く →</p>
       </a>
       <a class="page-card" href="#/events">
@@ -1474,14 +1474,14 @@
     <div class="next-main">
       <p class="next-label">次に来そうな無双</p>
       <p class="next-name" id="nextName"><a class="ev-link" href="#/event/kaishinto">海神島</a></p>
-      <p class="next-when" id="nextWhen">候補は <b>12月30日</b> ごろ</p>
+      <p class="next-when" id="nextWhen">候補は <b>2027年1月2日</b> ごろ</p>
       <p class="next-note" id="nextNote">
         平均間隔では12月13日ごろの開催でしたが、12月21日〜23日の期間に無双イベントがなく、
-        12月24日〜26日は懐仙歌、12月27日〜29日も無双イベントがないため、次の期間である12月30日が有力です。
+        12月24日〜26日は懐仙歌、12月27日〜29日も、12月30日〜1月1日も無双イベントがないため、次の期間である1月2日が有力です。
       </p>
     </div>
     <div class="next-side" id="nextSide">
-      <div class="row"><span class="k">次点</span><span class="v"><a class="ev-link" href="#/event/mokuran">木蘭戦記</a><small>12月31日ごろ</small></span></div>
+      <div class="row"><span class="k">次点</span><span class="v"><a class="ev-link" href="#/event/mokuran">木蘭戦記</a><small>2027年1月5日ごろ</small></span></div>
       <div class="row"><span class="k">その次</span><span class="v"><a class="ev-link" href="#/event/sou">宋の相棒</a><small>1月13日ごろ</small></span></div>
       <div class="row"><span class="k">新イベント</span><span class="v"><a class="ev-link" href="#/event/hourento">宝蓮灯</a><small>初開催待ち（対象：沈香）</small></span></div>
     </div>
@@ -2194,11 +2194,14 @@
   /* ---- 無双予想（固定表示） ----
      予想日は平均間隔の中心日が基本で、ページを開いた日付では変わらない。
      予想日を過ぎたら、ここを書き換えて反映する。
-     海神島だけ、平均では12月13日ごろでも、12月21日〜23日に無双がなく、
-     12月24日〜26日は懐仙歌、12月27日〜29日も無双がないため、12月30日に固定する。
+     海神島は、平均では12月13日ごろでも、12月21日〜23日に無双がなく、
+     12月24日〜26日は懐仙歌、12月27日〜29日も、12月30日〜1月1日も無双がないため、
+     次の期間の初日である2027年1月2日に固定する。
+     木蘭戦記は平均では12月31日ごろだが、その日は12月30日〜1月1日の期間中で、
+     次の期間は海神島が有力なため、その次の期間の初日である2027年1月5日に固定する。
      実際に開催されたら、上の EVENTS の dates に開始日を追加し、
      ここの固定日も見直す。 */
-  var FORECAST_FIXED = { kaishinto:"2026-12-30" };
+  var FORECAST_FIXED = { kaishinto:"2027-01-02", mokuran:"2027-01-05" };
   EVENTS.forEach(function(ev){
     if (!ev.center) return;
     ev.forecast = FORECAST_FIXED[ev.id] ? parse(FORECAST_FIXED[ev.id]) : ev.center;
@@ -2364,10 +2367,13 @@
   /* ---- トップ：無双イベント予想3回分（予想日の早い順に上位3つ） ---- */
   var FORECAST_NOTES = {
     "海神島": {
-      sub:"平均では12月13日ごろ。12月24日〜26日は懐仙歌で、12月27日〜29日も無双がないため、次の期間が有力。",
+      sub:"平均では12月13日ごろ。12月24日〜26日は懐仙歌で、12月27日〜29日も、12月30日〜1月1日も無双がないため、次の期間が有力。",
       note:"前回8月30日。最も長く来ていません。"
     },
-    "木蘭戦記": { note:"前回10月1日。間隔の振れ幅が大きく、予想期間も広め。" },
+    "木蘭戦記": {
+      sub:"平均では12月31日ごろ。12月30日〜1月1日の期間に無双がなく、次の期間は海神島が有力なため、その次の期間が候補。",
+      note:"前回10月1日。間隔の振れ幅が大きく、予想期間も広め。"
+    },
     "宋の相棒": { note:"前回10月7日。記録はまだ2回だけなので目安程度。" }
   };
   function renderForecast3(){
@@ -2399,7 +2405,7 @@
     var note;
     if (ev.id === "kaishinto"){
       note = "平均間隔では12月13日ごろの開催でしたが、12月21日〜23日の期間に無双イベントがなく、" +
-        "12月24日〜26日は懐仙歌、12月27日〜29日も無双イベントがないため、次の期間である12月30日が有力です。";
+        "12月24日〜26日は懐仙歌、12月27日〜29日も、12月30日〜1月1日も無双イベントがないため、次の期間である1月2日が有力です。";
     } else {
       note = "平均間隔"+ev.avg.toFixed(1)+"日からの予想です。予想期間は"+
         fmt(ev.from)+"〜"+fmt(ev.to)+"、前回開催は"+fmtY(ev.last)+"です。";
@@ -2775,7 +2781,7 @@
     });
 
     var hist = ev.center
-      ? '<p class="sec-sub">前回開催は'+fmtY(ev.last)+'、平均間隔は'+ev.avg.toFixed(1)+'日、次回予想は'+fmtShort(ev.forecast)+'ごろ（'+fmt(ev.from)+'〜'+fmt(ev.to)+'）です。'+(ev.id === "kaishinto" ? '平均では'+fmtShort(ev.center)+'ごろでしたが、12月27日〜29日の期間に無双イベントがなかったため、次の期間である12月30日ごろと予想しています。' : '')+'開催日：'+ev.parsed.map(fmt).join("、")+'（2026年）。</p>'
+      ? '<p class="sec-sub">前回開催は'+fmtY(ev.last)+'、平均間隔は'+ev.avg.toFixed(1)+'日、次回予想は'+fmtShort(ev.forecast)+'ごろ（'+fmt(ev.from)+'〜'+fmt(ev.to)+'）です。'+(ev.id === "kaishinto" ? '平均では'+fmtShort(ev.center)+'ごろでしたが、12月27日〜29日も12月30日〜1月1日も無双イベントがなかったため、次の期間である1月2日ごろと予想しています。' : '')+'開催日：'+ev.parsed.map(fmt).join("、")+'（2026年）。</p>'
       : '<p class="sec-sub">まだ初開催前です。2回目の開催以降に間隔と次回予想を計算できるようになります。</p>';
     html += '<section><div class="sec-head"><span class="no m-wave" aria-hidden="true">'+MARK_WAVE+'</span><h2>開催履歴と次回予想</h2></div>'+
       hist+
