@@ -461,6 +461,8 @@
 
   /* home: now / next period cards */
   .now-grid{gap:20px 14px;margin-top:16px}
+  /* 次の期間を非表示にしているときは、いまの期間のカードだけを元の幅で置く */
+  .now-grid.single{grid-template-columns:minmax(0,520px)}
   .period-card{padding:16px 18px 13px;border-radius:20px}
   .period-card::before,.f-card::before{width:64px;height:18px;top:-9px}
   .period-when{font-size:1.08rem}
@@ -1387,11 +1389,11 @@
     <p class="game">ひ よ り の ひ み つ の ー と</p>
     <h1>気になったことを、<br>こっそり記録するノート。</h1>
     <p class="lede">
-      商人放浪記の今開催中のイベント、次のイベント、無双イベントの予想、番付予想、イベント一覧、気になったことメモ、アップデート内容を置いています。<br>
+      商人放浪記の今開催中のイベント、<span id="ledeNext">次のイベント、</span>番付予想、無双イベントの予想、イベント一覧、気になったことメモ、アップデート内容を置いています。<br>
       攻略情報じゃないよ。個人的なメモだから、ただの感想みたいなもの。間違ってても責任は持てないので、そのつもりで見てね。
     </p>
     <div class="meta">
-      <span>最終更新 <b>2026年12月30日</b></span>
+      <span>最終更新 <b>2027年1月1日</b></span>
       <span>商人放浪記</span>
     </div>
   </div>
@@ -1402,6 +1404,14 @@
     <div class="now-grid" id="nowGrid"></div>
   </section>
 
+  <section aria-labelledby="ban3-h">
+    <div class="sec-head"><span class="no m-umbrella" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24a19 15 0 0 1 38 0q-4.7-4-9.5 0-4.7-4-9.5 0-4.7-4-9.5 0Q9.7 20 5 24Z" fill="#ff8a70" stroke="#e85d3f" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 9.5V24M14.5 12.5Q17 18 14.5 24M33.5 12.5Q31 18 33.5 24" stroke="#fff3e6" stroke-width="3" fill="none"/><path d="M24 24v13q0 5-5.5 4.5" stroke="#8a5a33" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M8 44.5q8-4 16 0t16 0" stroke="#e8b45a" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><h2 id="ban3-h">番付予想・次の3回分</h2></div>
+    <p class="sec-sub">
+      今日を含む3回分の予想です。先の分は<a href="#/tools/banpu">番付予想のツール</a>へ。
+    </p>
+    <div class="ban3" id="ban3"></div>
+  </section>
+
   <section aria-labelledby="forecast3-h">
     <div class="sec-head"><span class="no m-wave" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 33c5.5-1.5 8-13.5 18-15.5 8-1.6 14 4 13 11-.8 6-8 8.2-12.2 5.2-3.4-2.5-2.5-7.8 1.4-9.3" fill="none" stroke="#0b8fb0" stroke-width="4" stroke-linecap="round"/><path d="M5 40.5q6-5 12 0t12 0 12 0" fill="none" stroke="#2ec4b6" stroke-width="3.6" stroke-linecap="round"/><circle cx="38.5" cy="11" r="2.6" fill="#7fd0e8"/><circle cx="43.5" cy="17.5" r="1.9" fill="#a8dcff"/><circle cx="32.5" cy="7.5" r="1.7" fill="#a8dcff"/></svg></span><h2 id="forecast3-h">無双イベント予想・次の3回分</h2></div>
     <p class="sec-sub">
@@ -1409,14 +1419,6 @@
       10種すべては<a href="#/musou">無双イベントのページ</a>へ。
     </p>
     <div class="forecast3" id="forecast3"></div>
-  </section>
-
-  <section aria-labelledby="ban3-h">
-    <div class="sec-head"><span class="no m-umbrella" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24a19 15 0 0 1 38 0q-4.7-4-9.5 0-4.7-4-9.5 0-4.7-4-9.5 0Q9.7 20 5 24Z" fill="#ff8a70" stroke="#e85d3f" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 9.5V24M14.5 12.5Q17 18 14.5 24M33.5 12.5Q31 18 33.5 24" stroke="#fff3e6" stroke-width="3" fill="none"/><path d="M24 24v13q0 5-5.5 4.5" stroke="#8a5a33" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M8 44.5q8-4 16 0t16 0" stroke="#e8b45a" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><h2 id="ban3-h">番付予想・次の3回分</h2></div>
-    <p class="sec-sub">
-      今日を含む3回分の予想です。先の分は<a href="#/tools/banpu">番付予想のツール</a>へ。
-    </p>
-    <div class="ban3" id="ban3"></div>
   </section>
 
   <section aria-labelledby="pages-h">
@@ -1465,7 +1467,7 @@
     「次はどれが来そうか」「あのイベントは前回いつだったか」をひと目で確認できます。
   </p>
   <div class="meta">
-    <span>最終更新 <b>2026年12月30日</b></span>
+    <span>最終更新 <b>2027年1月1日</b></span>
     <span>対象 <b>無双イベント10種</b></span>
     <span>記録 <b>2026年2月〜12月・30回</b></span>
   </div>
@@ -2211,6 +2213,12 @@
   var forecastOrder = EVENTS.filter(function(e){return e.center;})
     .slice().sort(function(a,b){ return a.forecast - b.forecast; });
 
+  /* ---- 次の期間の表示スイッチ ----
+     予告ができなくなったため、2027年1月1日から次の期間のカードを非表示にしている。
+     戻すときは下の SHOW_NEXT_PERIOD を true にするだけでよい
+     （見出しとトップの説明文の「次のイベント」も自動で戻る）。 */
+  var SHOW_NEXT_PERIOD = false;
+
   /* ---- トップ：今開催中・次のイベント ----
      期間を古い順に並べておくと、今日の日付（日本時間）で自動で切り替わる。
      いまの期間が過ぎたら次の期間が「いま」に繰り上がり、その先の期間が
@@ -2351,7 +2359,13 @@
       : unknownCard(false, lastEnded
           ? "直近で分かっていた"+fmtRange(lastEnded)+"の期間は終了しています。"
           : "");
-    var right = next ? periodCard(next, true, today) : unknownCard(true, "");
+    var right = !SHOW_NEXT_PERIOD ? ""
+      : (next ? periodCard(next, true, today) : unknownCard(true, ""));
+    nowGrid.classList.toggle("single", !SHOW_NEXT_PERIOD);
+    document.getElementById("now-h").textContent =
+      SHOW_NEXT_PERIOD ? "いまのイベントと、次のイベント" : "いまのイベント";
+    var ledeNext = document.getElementById("ledeNext");
+    if (ledeNext) ledeNext.hidden = !SHOW_NEXT_PERIOD;
     nowGrid.innerHTML = left + right;
   }
   renderNow();
